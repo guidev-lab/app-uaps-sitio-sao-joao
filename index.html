@@ -135,6 +135,187 @@
   .nav-button.active .nav-icon{color:#E9B775!important;filter:drop-shadow(0 0 7px rgba(224,169,109,.36));transform:translateY(-1px)}
   @media(max-width:380px){.quick-grid{gap:9px!important}.quick-card{min-height:132px!important;padding:13px 12px!important}.quick-card strong{font-size:13px!important}.quick-card .quick-copy span{font-size:10px!important}.quick-icon{width:39px!important;height:39px!important}}
 
+
+  /* ===== HOME CLEAN LIGHT / ACESSIBILIDADE ===== */
+  :root{
+    --clean-bg:#F8FAFC;
+    --clean-line:#E2E8F0;
+    --clean-text:#0F172A;
+    --clean-muted:#475569;
+    --clean-blue:#2563EB;
+    --clean-blue-dark:#1D4ED8;
+    --clean-green:#047857;
+    --clean-amber:#B45309;
+  }
+  body{
+    background:#F8FAFC!important;
+    color:#0F172A!important;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important
+  }
+  .home-screen{
+    min-height:100dvh!important;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;
+    background:
+      radial-gradient(circle at 82% 3%,rgba(37,99,235,.055),transparent 23%),
+      radial-gradient(circle at 10% 30%,rgba(5,150,105,.035),transparent 20%),
+      #F8FAFC!important;
+    color:#0F172A!important
+  }
+  .home-content{max-width:480px!important}
+  .home-header{max-width:480px!important;margin:0 auto 22px!important;align-items:center!important}
+  .home-greeting small{color:#475569!important;font-size:13px!important;margin-bottom:5px!important}
+  .home-greeting h1{
+    color:#0F172A!important;font-size:28px!important;line-height:1.12!important;
+    font-weight:760!important;letter-spacing:-.035em!important;margin:0!important
+  }
+  .profile-circle,.premium-avatar{
+    width:46px!important;height:46px!important;
+    background:#EFF6FF!important;color:#1D4ED8!important;
+    border:1px solid #DBEAFE!important;box-shadow:0 1px 3px rgba(15,23,42,.06)!important;
+    font-size:14px!important;font-weight:800!important
+  }
+  .home-status-pills{display:none!important}
+
+  .child-selector.clean-child-selector{
+    width:100%!important;margin:0 0 18px!important;padding:17px!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+    color:#0F172A!important;text-align:left!important;
+    background:rgba(255,255,255,.90)!important;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid #E2E8F0!important;border-radius:18px!important;
+    box-shadow:0 1px 3px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.035)!important
+  }
+  .clean-child-selector:focus-visible{outline:3px solid rgba(37,99,235,.28)!important;outline-offset:2px!important}
+  .clean-child-selector .child-selector-copy{min-width:0;flex:1}
+  .clean-child-selector small{
+    display:block!important;margin-bottom:5px!important;
+    color:#475569!important;font-size:11px!important;font-weight:750!important;
+    letter-spacing:.075em!important;text-transform:uppercase!important
+  }
+  .clean-child-selector strong{
+    display:block!important;color:#0F172A!important;font-size:18px!important;font-weight:780!important;
+    letter-spacing:-.018em!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  .child-age-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:12px}
+  .clean-child-selector .child-age{margin:0!important;color:#334155!important;font-size:12px!important;font-weight:650}
+  .child-age-separator{color:#94A3B8}.child-stage-label{color:#475569;font-weight:520}
+  .child-selector-side{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+  .child-vaccine-status{
+    min-height:28px;padding:6px 9px;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap
+  }
+  .child-vaccine-status.is-success{color:#065F46;background:#D1FAE5;border:1px solid #A7F3D0}
+  .child-vaccine-status.is-warning{color:#92400E;background:#FEF3C7;border:1px solid #FDE68A}
+  .child-vaccine-status.is-review{color:#92400E;background:#FFF7ED;border:1px solid #FED7AA}
+  .clean-child-selector .selector-arrow{color:#64748B!important;font-size:22px!important;font-weight:400!important}
+
+  .status-summary{
+    margin:0 0 22px!important;padding:14px 15px!important;
+    border:1px solid #D1FAE5!important;border-radius:15px!important;
+    background:#F0FDF4!important;color:#065F46!important;box-shadow:none!important
+  }
+  .status-summary.warning{border-color:#FDE68A!important;background:#FFFBEB!important;color:#92400E!important}
+  .status-summary strong{color:inherit!important;font-size:13.5px!important}
+  .status-summary span{color:inherit!important;opacity:.92;font-size:12px!important}
+
+  .section-label.clean-section-label,.section-label{
+    margin:24px 0 11px!important;color:#334155!important;
+    font-size:12px!important;font-weight:800!important;letter-spacing:.075em!important;text-transform:uppercase!important
+  }
+  .next-vaccine-card.clean-next-vaccine-card{
+    position:relative!important;overflow:visible!important;padding:18px!important;
+    color:#0F172A!important;
+    background:rgba(255,255,255,.91)!important;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid #E2E8F0!important;border-radius:20px!important;
+    box-shadow:0 1px 3px rgba(15,23,42,.05),0 10px 26px rgba(15,23,42,.045)!important
+  }
+  .clean-next-vaccine-card:before,.clean-next-vaccine-card:after{display:none!important}
+  .next-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px}
+  .clean-next-vaccine-card .next-label{
+    color:#475569!important;font-size:10.5px!important;font-weight:800!important;
+    letter-spacing:.075em!important;text-transform:uppercase!important;margin-bottom:6px!important
+  }
+  .clean-next-vaccine-card .next-vaccine-name{
+    color:#0F172A!important;font-size:21px!important;font-weight:780!important;
+    letter-spacing:-.025em!important;margin:0 0 4px!important
+  }
+  .clean-next-vaccine-card .next-dose{color:#475569!important;font-size:12.5px!important;margin:0!important}
+  .next-vaccine-icon{
+    width:42px;height:42px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    border-radius:13px;background:#EFF6FF;border:1px solid #DBEAFE;color:#1D4ED8
+  }
+  .next-vaccine-icon svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .next-info-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;margin-bottom:14px}
+  .clean-next-vaccine-card .next-info-box{
+    min-width:0!important;padding:11px 12px!important;
+    border:1px solid #E2E8F0!important;border-radius:13px!important;
+    background:#F8FAFC!important;color:#0F172A!important
+  }
+  .clean-next-vaccine-card .next-info-box-wide{grid-column:1/-1}
+  .clean-next-vaccine-card .next-info-box small{
+    display:block!important;margin-bottom:4px!important;color:#64748B!important;
+    font-size:9.5px!important;font-weight:700!important;text-transform:uppercase!important
+  }
+  .clean-next-vaccine-card .next-info-box strong{color:#0F172A!important;font-size:12.5px!important;font-weight:720!important}
+  .next-vaccine-action{
+    width:100%;min-height:46px;border:1px solid #1D4ED8;border-radius:13px;
+    background:#2563EB;color:#FFFFFF;font-size:13px;font-weight:800;
+    box-shadow:0 4px 12px rgba(37,99,235,.18)
+  }
+  .next-vaccine-action:hover{background:#1D4ED8}
+  .next-vaccine-action:focus-visible{outline:3px solid rgba(37,99,235,.26);outline-offset:2px}
+  .next-vaccine-action:disabled{background:#CBD5E1;border-color:#CBD5E1;color:#475569;box-shadow:none}
+
+  .late-box{
+    margin-top:12px!important;padding:13px 14px!important;
+    border:1px solid #FECACA!important;border-radius:14px!important;
+    background:#FEF2F2!important;color:#991B1B!important;font-size:12.5px!important
+  }
+
+  .quick-access-section{margin-top:26px!important;padding:0 0 8px!important}.quick-access-section:before{display:none!important}
+  .quick-section-head{margin-bottom:11px!important}.quick-eyebrow{display:none!important}
+  .quick-section-head h2{color:#334155!important;font-size:12px!important;font-weight:800!important;letter-spacing:.075em!important;text-transform:uppercase!important}
+  .quick-section-line{background:#E2E8F0!important}
+  .quick-grid{gap:10px!important}
+  .quick-card{
+    min-height:126px!important;padding:14px!important;
+    border:1px solid #E2E8F0!important;border-radius:18px!important;
+    background:rgba(255,255,255,.86)!important;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:0 1px 3px rgba(15,23,42,.045)!important;color:#0F172A!important
+  }
+  .quick-card:before,.quick-card:after{display:none!important}
+  .quick-card:hover,.quick-card:focus-visible{transform:translateY(-1px)!important;border-color:#BFDBFE!important;background:#FFFFFF!important;box-shadow:0 6px 18px rgba(15,23,42,.065)!important}
+  .quick-icon{width:38px!important;height:38px!important;border:1px solid #DBEAFE!important;border-radius:12px!important;background:#EFF6FF!important;color:#1D4ED8!important;box-shadow:none!important}
+  .quick-icon svg .accent-line,.quick-icon svg .protect-line{stroke:#2563EB!important;filter:none!important}
+  .quick-card strong{color:#0F172A!important;font-size:13px!important}
+  .quick-card .quick-copy span{color:#475569!important;font-size:10.5px!important}
+  .quick-caret{color:#64748B!important}
+
+  .bottom-nav{
+    width:calc(100% - 24px)!important;max-width:492px!important;left:50%!important;
+    bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:6px!important;
+    border:1px solid #E2E8F0!important;border-radius:21px!important;
+    background:rgba(255,255,255,.94)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);
+    box-shadow:0 8px 28px rgba(15,23,42,.10),inset 0 1px rgba(255,255,255,.75)!important
+  }
+  .bottom-nav:before{display:none!important}
+  .nav-button{min-height:54px!important;color:#64748B!important;border-radius:15px!important;font-size:9.5px!important;font-weight:650!important}
+  .nav-button:hover{color:#334155!important;transform:none!important}
+  .nav-button.active{color:#1D4ED8!important;background:#EFF6FF!important;box-shadow:none!important}
+  .nav-button.active:after{display:none!important}
+  .nav-button.active .nav-icon{color:#2563EB!important;filter:none!important;transform:none!important}
+
+  @media(max-width:380px){
+    .home-greeting h1{font-size:25px!important}
+    .clean-child-selector{padding:15px!important}
+    .child-vaccine-status{font-size:9.5px;padding:5px 7px}
+    .next-info-grid{grid-template-columns:1fr!important}
+    .clean-next-vaccine-card .next-info-box-wide{grid-column:auto}
+  }
+
 </style>
 
 <style id="premium-glass-theme">
@@ -500,29 +681,53 @@
       <button class="profile-circle premium-avatar" id="profileInitial" type="button" onclick="openProfile()">R</button>
     </header>
     <main class="home-content">
-      <div class="home-status-pills" aria-label="Resumo rápido">
-        <span class="home-pill home-pill-pending"><span class="home-pill-dot"></span>Pendente</span>
-        <span class="home-pill home-pill-summary"><span class="home-pill-bars" aria-hidden="true"><i></i><i></i><i></i></span>Resumo vacinal</span>
-      </div>
-      <button class="child-selector premium-child-selector" type="button" onclick="openChildren()">
-        <div class="child-selector-copy"><small>Criança selecionada</small><strong id="homeChildName">-</strong><div class="child-age" id="homeChildAge">-</div></div>
-        <div class="child-protection-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" role="img" focusable="false">
-            <defs>
-              <linearGradient id="vialGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9D7A8"/><stop offset=".48" stop-color="#E0A96D"/><stop offset="1" stop-color="#B87544"/></linearGradient>
-              <linearGradient id="vialBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
-            </defs>
-            <rect x="23" y="9" width="18" height="7" rx="2.5" fill="url(#vialGold)"/>
-            <path d="M26 16h12v5c0 2 5 5 5 9v19c0 4-3 7-7 7h-8c-4 0-7-3-7-7V30c0-4 5-7 5-9z" fill="rgba(7,13,25,.62)" stroke="url(#vialGold)" stroke-width="2"/>
-            <path d="M22.5 36.5h19v12c0 3-2.2 5-5.4 5h-8.2c-3.2 0-5.4-2-5.4-5z" fill="url(#vialBlue)" opacity=".72"/>
-            <path d="M32 26c3 4 5 6.2 5 9a5 5 0 0 1-10 0c0-2.8 2-5 5-9z" fill="none" stroke="url(#vialGold)" stroke-width="2"/>
-          </svg>
+      <button class="child-selector clean-child-selector" type="button" onclick="openChildren()" aria-label="Abrir perfil da criança selecionada">
+        <div class="child-selector-copy">
+          <small>Perfil ativo</small>
+          <strong id="homeChildName">-</strong>
+          <div class="child-age-row">
+            <span class="child-age" id="homeChildAge">-</span>
+            <span class="child-age-separator" aria-hidden="true">•</span>
+            <span class="child-stage-label" id="homeChildStage">Primeira infância</span>
+          </div>
         </div>
-        <div class="selector-arrow">›</div>
+        <div class="child-selector-side">
+          <span class="child-vaccine-status is-success" id="homeChildVaccineBadge">Em dia</span>
+          <span class="selector-arrow" aria-hidden="true">›</span>
+        </div>
       </button>
       <div class="status-summary" id="statusSummary"><strong id="statusSummaryTitle">Calendário vacinal em dia!</strong><span id="statusSummaryText">Continue acompanhando as próximas doses.</span></div>
-      <div class="section-label">Próxima vacina</div>
-      <div class="next-vaccine-card"><div class="next-label">Próximo compromisso</div><div class="next-vaccine-name" id="nextVaccineName">-</div><div class="next-dose" id="nextVaccineDose">-</div><div class="next-info-row"><div class="next-info-box"><small>Data</small><strong id="nextVaccineDate">-</strong></div><div class="next-info-box"><small>Status</small><strong id="nextVaccineStatus">-</strong></div></div></div>
+      <div class="section-label clean-section-label">Próxima vacina</div>
+      <article class="next-vaccine-card clean-next-vaccine-card" aria-labelledby="nextVaccineName">
+        <div class="next-card-top">
+          <div>
+            <div class="next-label">Próximo compromisso vacinal</div>
+            <div class="next-vaccine-name" id="nextVaccineName">-</div>
+            <div class="next-dose" id="nextVaccineDose">-</div>
+          </div>
+          <span class="next-vaccine-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 3h8M9 3v4l-3.5 4.5a5.5 5.5 0 0 0 4.3 9h4.4a5.5 5.5 0 0 0 4.3-9L15 7V3"/>
+              <path d="M8 15h8"/>
+            </svg>
+          </span>
+        </div>
+        <div class="next-info-grid">
+          <div class="next-info-box">
+            <small>Data recomendada</small>
+            <strong id="nextVaccineDate">-</strong>
+          </div>
+          <div class="next-info-box">
+            <small>Status</small>
+            <strong id="nextVaccineStatus">-</strong>
+          </div>
+          <div class="next-info-box next-info-box-wide">
+            <small>Local de referência</small>
+            <strong>UAPS Sítio São João</strong>
+          </div>
+        </div>
+        <button class="next-vaccine-action" id="nextVaccineDetailButton" type="button">Ver detalhes</button>
+      </article></div>
       <div class="late-box hidden" id="lateBox"></div>
       <section class="quick-access-section" aria-labelledby="quickAccessTitle">
         <div class="quick-section-head">
@@ -2338,7 +2543,92 @@
     }
 
 
-    function buildHome(){const responsible=JSON.parse(localStorage.getItem('responsavel')),child=JSON.parse(localStorage.getItem('criancaAtual'));if(!responsible||!child)return;document.getElementById('homeResponsibleName').textContent=getFirstName(responsible.nome);document.getElementById('profileInitial').textContent=responsible.nome.charAt(0).toUpperCase();document.getElementById('homeChildName').textContent=child.nome;document.getElementById('homeChildAge').textContent=calculateAgeText(child.dataNascimento);const calendar=getCalendar(child).map(v=>({...v,status:getVaccineStatus(v,child)}));const late=calendar.filter(v=>v.status.key==='late');const issues=findConsistencyIssues(child);const summary=document.getElementById('statusSummary'),title=document.getElementById('statusSummaryTitle'),text=document.getElementById('statusSummaryText'),lateBox=document.getElementById('lateBox');if(issues.length){summary.classList.add('warning');title.textContent=`${issues.length} registro${issues.length>1?'s':''} precisa${issues.length>1?'m':''} de revisão`;text.textContent='Há doses posteriores concluídas sem registro de uma etapa anterior da sequência.';lateBox.classList.remove('hidden');lateBox.innerHTML=`<button type="button" style="border:0;background:transparent;color:inherit;font:inherit;font-weight:700" onclick="openConsistencyReview()">Revisar consistência ›</button>`}else if(late.length){summary.classList.add('warning');title.textContent=`${late.length} vacina${late.length>1?'s':''} precisa${late.length>1?'m':''} de atenção`;text.textContent='Consulte a unidade de saúde para regularizar as doses pendentes.';lateBox.classList.remove('hidden');lateBox.textContent=`${late.length} dose${late.length>1?'s':''} pendente${late.length>1?'s':''}.`}else{summary.classList.remove('warning');title.textContent='Calendário vacinal em dia!';text.textContent='Continue acompanhando as próximas doses.';lateBox.classList.add('hidden')}const today=startOfDay(new Date());const next=calendar.find(v=>v.dateObject>=today&&v.status.key!=='completed');if(next){document.getElementById('nextVaccineName').textContent=next.nome;document.getElementById('nextVaccineDose').textContent=next.dose;document.getElementById('nextVaccineDate').textContent=formatDateBR(next.dateObject);document.getElementById('nextVaccineStatus').textContent=next.status.label}else{document.getElementById('nextVaccineName').textContent='Calendário concluído';document.getElementById('nextVaccineDose').textContent='Não há novas doses previstas.';document.getElementById('nextVaccineDate').textContent='-';document.getElementById('nextVaccineStatus').textContent='Concluído'}}
+    function buildHome(){
+      const responsible=JSON.parse(localStorage.getItem('responsavel')),child=JSON.parse(localStorage.getItem('criancaAtual'));
+      if(!responsible||!child)return;
+      document.getElementById('homeResponsibleName').textContent=getFirstName(responsible.nome);
+      document.getElementById('profileInitial').textContent=responsible.nome.charAt(0).toUpperCase();
+      document.getElementById('homeChildName').textContent=child.nome;
+
+      const ageText=calculateAgeText(child.dataNascimento);
+      document.getElementById('homeChildAge').textContent=ageText;
+
+      const stage=document.getElementById('homeChildStage');
+      if(stage){
+        const birth=parseDate(child.dataNascimento),today=startOfDay(new Date());
+        const days=Math.max(0,Math.floor((today-birth)/86400000));
+        stage.textContent=days<=28?'Recém-nascido':'Primeira infância';
+      }
+
+      const calendar=getCalendar(child).map(v=>({...v,status:getVaccineStatus(v,child)}));
+      const late=calendar.filter(v=>v.status.key==='late');
+      const completed=calendar.filter(v=>v.status.key==='completed').length;
+      const issues=findConsistencyIssues(child);
+
+      const summary=document.getElementById('statusSummary'),
+            title=document.getElementById('statusSummaryTitle'),
+            text=document.getElementById('statusSummaryText'),
+            lateBox=document.getElementById('lateBox'),
+            vaccineBadge=document.getElementById('homeChildVaccineBadge');
+
+      if(issues.length){
+        summary.classList.add('warning');
+        title.textContent=`${issues.length} registro${issues.length>1?'s':''} precisa${issues.length>1?'m':''} de revisão`;
+        text.textContent='Há doses posteriores concluídas sem registro de uma etapa anterior da sequência.';
+        lateBox.classList.remove('hidden');
+        lateBox.innerHTML=`<button type="button" style="border:0;background:transparent;color:inherit;font:inherit;font-weight:700" onclick="openConsistencyReview()">Revisar consistência ›</button>`;
+        if(vaccineBadge){
+          vaccineBadge.textContent='Revisar';
+          vaccineBadge.className='child-vaccine-status is-review';
+        }
+      }else if(late.length){
+        summary.classList.add('warning');
+        title.textContent=`${late.length} vacina${late.length>1?'s':''} precisa${late.length>1?'m':''} de atenção`;
+        text.textContent='Consulte a unidade de saúde para regularizar as doses pendentes.';
+        lateBox.classList.remove('hidden');
+        lateBox.textContent=`${late.length} dose${late.length>1?'s':''} pendente${late.length>1?'s':''}.`;
+        if(vaccineBadge){
+          vaccineBadge.textContent=`${late.length} pendente${late.length>1?'s':''}`;
+          vaccineBadge.className='child-vaccine-status is-warning';
+        }
+      }else{
+        summary.classList.remove('warning');
+        title.textContent='Calendário vacinal em dia!';
+        text.textContent='Continue acompanhando as próximas doses.';
+        lateBox.classList.add('hidden');
+        const pct=calendar.length?Math.round((completed/calendar.length)*100):100;
+        if(vaccineBadge){
+          vaccineBadge.textContent=`${pct}% em dia`;
+          vaccineBadge.className='child-vaccine-status is-success';
+        }
+      }
+
+      const today=startOfDay(new Date());
+      const next=calendar.find(v=>v.dateObject>=today&&v.status.key!=='completed');
+      const detailBtn=document.getElementById('nextVaccineDetailButton');
+
+      if(next){
+        document.getElementById('nextVaccineName').textContent=next.nome;
+        document.getElementById('nextVaccineDose').textContent=next.dose;
+        document.getElementById('nextVaccineDate').textContent=formatDateBR(next.dateObject);
+        document.getElementById('nextVaccineStatus').textContent=next.status.label;
+        if(detailBtn){
+          detailBtn.disabled=false;
+          detailBtn.textContent='Ver detalhes';
+          detailBtn.onclick=()=>openVaccineDetail(next.id);
+        }
+      }else{
+        document.getElementById('nextVaccineName').textContent='Calendário concluído';
+        document.getElementById('nextVaccineDose').textContent='Não há novas doses previstas.';
+        document.getElementById('nextVaccineDate').textContent='-';
+        document.getElementById('nextVaccineStatus').textContent='Concluído';
+        if(detailBtn){
+          detailBtn.disabled=true;
+          detailBtn.textContent='Nenhuma próxima vacina';
+          detailBtn.onclick=null;
+        }
+      }
+    }
 
     function goHome(){refreshNotifications(false);buildHome();showScreen(homeScreen)}
     function openProfile(){refreshNotifications(false);buildProfilePage();showScreen(profileScreen)}
