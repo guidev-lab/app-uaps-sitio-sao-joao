@@ -793,6 +793,176 @@
     font-weight:700!important;
   }
 
+
+
+  /* ===== CALENDÁRIO — OLIVA + ACENTOS VIBRANTES ===== */
+  .calendar-screen{
+    background:
+      radial-gradient(circle at 88% 4%,rgba(255,255,255,.045),transparent 22%),
+      radial-gradient(circle at 8% 26%,rgba(242,169,72,.06),transparent 20%),
+      linear-gradient(180deg,#657052 0%,#4D563F 100%)!important;
+    color:#FFFFFF!important;
+  }
+
+  .calendar-header h1{
+    color:#FFFFFF!important;
+  }
+  .calendar-header p{
+    color:rgba(255,255,255,.74)!important;
+  }
+
+  /* Corrige a faixa clara/branca que aparecia dentro do card da criança */
+  .calendar-child{
+    position:relative!important;
+    overflow:hidden!important;
+    background:#667052!important;
+    background-image:none!important;
+    border:1px solid rgba(255,255,255,.20)!important;
+    box-shadow:0 10px 24px rgba(29,35,24,.16)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .calendar-child::before,
+  .calendar-child::after{
+    content:none!important;
+    display:none!important;
+  }
+  .calendar-child small{
+    color:rgba(255,255,255,.68)!important;
+  }
+  .calendar-child strong{
+    color:#FFFFFF!important;
+  }
+  .calendar-child-age{
+    color:rgba(255,255,255,.76)!important;
+  }
+
+  /* Filtros */
+  .filter-scroll{gap:9px!important}
+  .filter-btn{
+    background:rgba(55,64,43,.42)!important;
+    border:1px solid rgba(255,255,255,.20)!important;
+    color:rgba(255,255,255,.78)!important;
+    box-shadow:none!important;
+  }
+  .filter-btn:hover,
+  .filter-btn:focus-visible{
+    background:rgba(255,255,255,.10)!important;
+    border-color:rgba(255,255,255,.34)!important;
+    color:#FFFFFF!important;
+    outline:none!important;
+  }
+  .filter-btn.active{
+    background:linear-gradient(135deg,#F3A648 0%,#D98732 100%)!important;
+    border-color:#F7BC6E!important;
+    color:#FFFFFF!important;
+    box-shadow:0 7px 18px rgba(217,135,50,.28)!important;
+  }
+
+  /* Agrupadores de idade */
+  .calendar-age-title{
+    color:#FFFFFF!important;
+  }
+  .calendar-age-dot{
+    width:9px!important;
+    height:9px!important;
+    background:#FFB45B!important;
+    box-shadow:0 0 0 3px rgba(255,180,91,.10),0 0 14px rgba(255,180,91,.38)!important;
+  }
+
+  /* Cards de vacina */
+  .calendar-card{
+    background:linear-gradient(145deg,rgba(255,255,255,.115),rgba(255,255,255,.065))!important;
+    border:1px solid rgba(255,255,255,.19)!important;
+    box-shadow:0 9px 22px rgba(29,35,24,.13)!important;
+  }
+  .calendar-card:hover,
+  .calendar-card:focus-visible{
+    background:linear-gradient(145deg,rgba(255,255,255,.145),rgba(255,255,255,.085))!important;
+    border-color:rgba(255,255,255,.30)!important;
+    outline:none!important;
+  }
+  .calendar-card-title{
+    color:#FFFFFF!important;
+  }
+  .calendar-card-dose,
+  .calendar-card-date{
+    color:rgba(255,255,255,.70)!important;
+  }
+  .calendar-arrow{
+    color:rgba(255,255,255,.66)!important;
+  }
+
+  /* Ícones de status mais vivos */
+  .status-late{
+    background:rgba(239,68,68,.24)!important;
+    color:#FF8E8E!important;
+    border:1px solid rgba(255,112,112,.30)!important;
+  }
+  .status-completed{
+    background:rgba(34,197,94,.22)!important;
+    color:#7EF0A7!important;
+    border:1px solid rgba(126,240,167,.26)!important;
+  }
+  .status-review{
+    background:rgba(245,158,11,.24)!important;
+    color:#FFD166!important;
+    border:1px solid rgba(255,209,102,.28)!important;
+  }
+  .status-today{
+    background:rgba(56,189,248,.22)!important;
+    color:#7DD3FC!important;
+    border:1px solid rgba(125,211,252,.27)!important;
+  }
+  .status-upcoming{
+    background:rgba(59,130,246,.24)!important;
+    color:#93C5FD!important;
+    border:1px solid rgba(147,197,253,.28)!important;
+  }
+  .status-future{
+    background:rgba(255,255,255,.10)!important;
+    color:#E2E8F0!important;
+    border:1px solid rgba(255,255,255,.15)!important;
+  }
+
+  /* Badges mais vibrantes */
+  .badge-late{
+    background:#A93E3E!important;
+    color:#FFE2E2!important;
+    border-color:#D96868!important;
+  }
+  .badge-completed{
+    background:#2D7A4E!important;
+    color:#E5FFF0!important;
+    border-color:#4FAA73!important;
+  }
+  .badge-review{
+    background:#9B6B12!important;
+    color:#FFF1C2!important;
+    border-color:#D49A32!important;
+  }
+  .badge-today{
+    background:#246B8C!important;
+    color:#E0F6FF!important;
+    border-color:#4B9EC4!important;
+  }
+  .badge-upcoming{
+    background:#315FA7!important;
+    color:#E7F0FF!important;
+    border-color:#5E8EDB!important;
+  }
+  .badge-future{
+    background:#5F6855!important;
+    color:#F4F7F1!important;
+    border-color:#7D8870!important;
+  }
+
+  .calendar-empty-filter{
+    background:rgba(255,255,255,.08)!important;
+    border-color:rgba(255,255,255,.18)!important;
+    color:rgba(255,255,255,.80)!important;
+  }
+
 </style>
 
 <style id="premium-glass-theme">
