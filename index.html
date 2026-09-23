@@ -1051,6 +1051,160 @@
     display:none!important;
   }
 
+
+
+  /* ===== PROFILE SCREEN REFINO OLIVA ===== */
+  .profile-screen{
+    background:
+      radial-gradient(circle at 15% 18%, rgba(255,255,255,.045), transparent 22%),
+      radial-gradient(circle at 82% 10%, rgba(224,169,109,.08), transparent 22%),
+      linear-gradient(180deg,#596345 0%, #556043 38%, #505b3e 100%) !important;
+  }
+  .profile-container{max-width:480px!important}
+  .profile-header{margin-bottom:18px!important;align-items:flex-start!important}
+  .profile-header-text small{
+    color:rgba(255,255,255,.58)!important;
+    font-size:12px!important;
+    letter-spacing:.08em!important;
+    text-transform:uppercase!important;
+    margin-bottom:6px!important;
+  }
+  .profile-header-text h1{
+    color:#FFFFFF!important;
+    font-size:26px!important;
+    line-height:1.08!important;
+    letter-spacing:-.03em!important;
+    font-weight:780!important;
+  }
+  .profile-avatar{
+    width:52px!important;height:52px!important;border-radius:18px!important;
+    background:linear-gradient(145deg,rgba(224,169,109,.28),rgba(168,85,247,.20))!important;
+    color:#FFFFFF!important;border:1px solid rgba(255,255,255,.20)!important;
+    box-shadow:0 8px 24px rgba(0,0,0,.22), 0 0 0 1px rgba(224,169,109,.08) inset!important;
+  }
+
+  .profile-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.095),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+    border-radius:22px!important;
+    box-shadow:0 12px 28px rgba(31,39,24,.12), inset 0 1px 0 rgba(255,255,255,.045)!important;
+    backdrop-filter:blur(10px) saturate(120%)!important;
+    -webkit-backdrop-filter:blur(10px) saturate(120%)!important;
+    overflow:hidden!important;
+  }
+  .profile-card:before{display:none!important}
+  .profile-card-title{
+    color:#FFFFFF!important;
+    font-size:13px!important;
+    font-weight:780!important;
+    letter-spacing:.02em!important;
+    margin-bottom:14px!important;
+  }
+  .profile-user-main strong,
+  .profile-header-text strong,
+  .profile-field-value,
+  .profile-switch-copy strong,
+  .profile-action span:first-child,
+  .danger-btn,
+  .profile-note,
+  #profileName,
+  #profileEmail{
+    color:#FFFFFF!important;
+  }
+  .profile-user-main span,
+  .profile-field-label,
+  .profile-switch-copy span{
+    color:rgba(255,255,255,.68)!important;
+  }
+  .profile-field{border-bottom:1px solid rgba(255,255,255,.16)!important}
+  .profile-field-value{font-weight:600!important}
+
+  .profile-edit-btn,.profile-card .secondary-btn{
+    min-height:42px!important;padding:0 18px!important;
+    background:rgba(255,255,255,.08)!important;
+    border:1px solid rgba(255,255,255,.20)!important;
+    color:#FFFFFF!important;border-radius:16px!important;
+    box-shadow:none!important;
+  }
+  .profile-edit-btn:hover,.profile-card .secondary-btn:hover{
+    background:rgba(255,255,255,.12)!important;
+    border-color:rgba(255,255,255,.28)!important;
+  }
+
+  .profile-switch-row{
+    padding:14px 0!important;
+    align-items:center!important;
+  }
+  .profile-switch-row+.profile-switch-row{border-top:1px solid rgba(255,255,255,.16)!important}
+  .switch{width:54px!important;height:30px!important}
+  .slider{
+    background:rgba(18,20,18,.55)!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+  }
+  .slider:before{background:#FFFFFF!important}
+  .switch input:checked + .slider{
+    background:linear-gradient(90deg,rgba(224,169,109,.92),rgba(168,85,247,.88))!important;
+    border-color:rgba(255,255,255,.24)!important;
+  }
+
+  .profile-action{
+    width:100%!important;min-height:50px!important;padding:0 4px!important;
+    background:transparent!important;border:none!important;
+    color:#FFFFFF!important;box-shadow:none!important;border-radius:0!important;
+  }
+  .profile-action:hover{background:rgba(255,255,255,.035)!important}
+  .profile-action + .profile-action{border-top:1px solid rgba(255,255,255,.16)!important}
+  .profile-action span:last-child{color:rgba(255,255,255,.74)!important;font-size:20px!important}
+
+  .profile-card > .profile-action:first-of-type,
+  .profile-card .profile-switch-row:first-of-type{margin-top:2px!important}
+
+  #profileEditCard .input,
+  #profileEditCard .profile-readonly{
+    background:rgba(0,0,0,.10)!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    color:#FFFFFF!important;
+  }
+  #profileEditCard .field-group label{color:rgba(255,255,255,.72)!important}
+
+  .danger-btn{
+    background:linear-gradient(180deg,rgba(104,70,58,.28),rgba(94,60,51,.18))!important;
+    border:1px solid rgba(194,98,84,.48)!important;
+    border-radius:18px!important;
+    min-height:54px!important;
+    color:#FFB4B1!important;
+    box-shadow:none!important;
+  }
+
+  .profile-screen .bottom-nav{
+    background:#0E1412!important;
+    border:1px solid rgba(255,255,255,.08)!important;
+    box-shadow:0 18px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.03)!important;
+  }
+  .profile-screen .nav-button,
+  .profile-screen .nav-button .nav-icon{
+    color:rgba(255,255,255,.88)!important;
+  }
+  .profile-screen .nav-button.active{
+    color:#FFFFFF!important;
+    background:linear-gradient(145deg,rgba(224,169,109,.17),rgba(168,85,247,.14))!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.06)!important;
+  }
+  .profile-screen .nav-button.active .nav-icon{color:#FFFFFF!important;filter:none!important;text-shadow:none!important}
+
+  .profile-card:has(#adminProfileButton.hidden){display:none!important}
+  .profile-card:has(#adminProfileButton:not(.hidden)) #adminProfileButton{display:flex!important}
+  .profile-card:has(.profile-action),
+  .profile-card:has(.profile-switch-row){padding-bottom:16px!important}
+
+  /* remove faixas esfumaçadas / brancas nos grupos de ação */
+  .profile-card .profile-action,
+  .profile-card .profile-switch-row,
+  .profile-card .profile-field,
+  .profile-card .profile-user-row{
+    position:relative;z-index:1;
+  }
+
 </style>
 
 <style id="premium-glass-theme">
@@ -1368,6 +1522,160 @@
   .bottom-nav .nav-button:hover{
     transform:none!important;
   }
+
+
+  /* ===== PROFILE SCREEN REFINO OLIVA ===== */
+  .profile-screen{
+    background:
+      radial-gradient(circle at 15% 18%, rgba(255,255,255,.045), transparent 22%),
+      radial-gradient(circle at 82% 10%, rgba(224,169,109,.08), transparent 22%),
+      linear-gradient(180deg,#596345 0%, #556043 38%, #505b3e 100%) !important;
+  }
+  .profile-container{max-width:480px!important}
+  .profile-header{margin-bottom:18px!important;align-items:flex-start!important}
+  .profile-header-text small{
+    color:rgba(255,255,255,.58)!important;
+    font-size:12px!important;
+    letter-spacing:.08em!important;
+    text-transform:uppercase!important;
+    margin-bottom:6px!important;
+  }
+  .profile-header-text h1{
+    color:#FFFFFF!important;
+    font-size:26px!important;
+    line-height:1.08!important;
+    letter-spacing:-.03em!important;
+    font-weight:780!important;
+  }
+  .profile-avatar{
+    width:52px!important;height:52px!important;border-radius:18px!important;
+    background:linear-gradient(145deg,rgba(224,169,109,.28),rgba(168,85,247,.20))!important;
+    color:#FFFFFF!important;border:1px solid rgba(255,255,255,.20)!important;
+    box-shadow:0 8px 24px rgba(0,0,0,.22), 0 0 0 1px rgba(224,169,109,.08) inset!important;
+  }
+
+  .profile-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.095),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+    border-radius:22px!important;
+    box-shadow:0 12px 28px rgba(31,39,24,.12), inset 0 1px 0 rgba(255,255,255,.045)!important;
+    backdrop-filter:blur(10px) saturate(120%)!important;
+    -webkit-backdrop-filter:blur(10px) saturate(120%)!important;
+    overflow:hidden!important;
+  }
+  .profile-card:before{display:none!important}
+  .profile-card-title{
+    color:#FFFFFF!important;
+    font-size:13px!important;
+    font-weight:780!important;
+    letter-spacing:.02em!important;
+    margin-bottom:14px!important;
+  }
+  .profile-user-main strong,
+  .profile-header-text strong,
+  .profile-field-value,
+  .profile-switch-copy strong,
+  .profile-action span:first-child,
+  .danger-btn,
+  .profile-note,
+  #profileName,
+  #profileEmail{
+    color:#FFFFFF!important;
+  }
+  .profile-user-main span,
+  .profile-field-label,
+  .profile-switch-copy span{
+    color:rgba(255,255,255,.68)!important;
+  }
+  .profile-field{border-bottom:1px solid rgba(255,255,255,.16)!important}
+  .profile-field-value{font-weight:600!important}
+
+  .profile-edit-btn,.profile-card .secondary-btn{
+    min-height:42px!important;padding:0 18px!important;
+    background:rgba(255,255,255,.08)!important;
+    border:1px solid rgba(255,255,255,.20)!important;
+    color:#FFFFFF!important;border-radius:16px!important;
+    box-shadow:none!important;
+  }
+  .profile-edit-btn:hover,.profile-card .secondary-btn:hover{
+    background:rgba(255,255,255,.12)!important;
+    border-color:rgba(255,255,255,.28)!important;
+  }
+
+  .profile-switch-row{
+    padding:14px 0!important;
+    align-items:center!important;
+  }
+  .profile-switch-row+.profile-switch-row{border-top:1px solid rgba(255,255,255,.16)!important}
+  .switch{width:54px!important;height:30px!important}
+  .slider{
+    background:rgba(18,20,18,.55)!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+  }
+  .slider:before{background:#FFFFFF!important}
+  .switch input:checked + .slider{
+    background:linear-gradient(90deg,rgba(224,169,109,.92),rgba(168,85,247,.88))!important;
+    border-color:rgba(255,255,255,.24)!important;
+  }
+
+  .profile-action{
+    width:100%!important;min-height:50px!important;padding:0 4px!important;
+    background:transparent!important;border:none!important;
+    color:#FFFFFF!important;box-shadow:none!important;border-radius:0!important;
+  }
+  .profile-action:hover{background:rgba(255,255,255,.035)!important}
+  .profile-action + .profile-action{border-top:1px solid rgba(255,255,255,.16)!important}
+  .profile-action span:last-child{color:rgba(255,255,255,.74)!important;font-size:20px!important}
+
+  .profile-card > .profile-action:first-of-type,
+  .profile-card .profile-switch-row:first-of-type{margin-top:2px!important}
+
+  #profileEditCard .input,
+  #profileEditCard .profile-readonly{
+    background:rgba(0,0,0,.10)!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    color:#FFFFFF!important;
+  }
+  #profileEditCard .field-group label{color:rgba(255,255,255,.72)!important}
+
+  .danger-btn{
+    background:linear-gradient(180deg,rgba(104,70,58,.28),rgba(94,60,51,.18))!important;
+    border:1px solid rgba(194,98,84,.48)!important;
+    border-radius:18px!important;
+    min-height:54px!important;
+    color:#FFB4B1!important;
+    box-shadow:none!important;
+  }
+
+  .profile-screen .bottom-nav{
+    background:#0E1412!important;
+    border:1px solid rgba(255,255,255,.08)!important;
+    box-shadow:0 18px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.03)!important;
+  }
+  .profile-screen .nav-button,
+  .profile-screen .nav-button .nav-icon{
+    color:rgba(255,255,255,.88)!important;
+  }
+  .profile-screen .nav-button.active{
+    color:#FFFFFF!important;
+    background:linear-gradient(145deg,rgba(224,169,109,.17),rgba(168,85,247,.14))!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.06)!important;
+  }
+  .profile-screen .nav-button.active .nav-icon{color:#FFFFFF!important;filter:none!important;text-shadow:none!important}
+
+  .profile-card:has(#adminProfileButton.hidden){display:none!important}
+  .profile-card:has(#adminProfileButton:not(.hidden)) #adminProfileButton{display:flex!important}
+  .profile-card:has(.profile-action),
+  .profile-card:has(.profile-switch-row){padding-bottom:16px!important}
+
+  /* remove faixas esfumaçadas / brancas nos grupos de ação */
+  .profile-card .profile-action,
+  .profile-card .profile-switch-row,
+  .profile-card .profile-field,
+  .profile-card .profile-user-row{
+    position:relative;z-index:1;
+  }
+
 </style>
 
 </head>
