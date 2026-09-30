@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#4A5640" />
-  <title>Vacina em Dia</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#4A5640" name="theme-color"/>
+<title>Vacina em Dia</title>
+<style>
     *{margin:0;padding:0;box-sizing:border-box}
     html,body{width:100%;min-height:100%}
     body{font-family:Arial,Helvetica,sans-serif;background:#f4f9fc;color:#21384d;overflow-x:hidden}
@@ -1344,7 +1345,6 @@
   }
 
 </style>
-
 <style id="premium-glass-theme">
   :root{
     --bg:#0A0F1D;
@@ -1815,651 +1815,876 @@
   }
 
 </style>
+<style id="vacinsus-login-v3-layout">
+  /* ===== LOGIN VACINSUS+ V3 — 3 ZONAS VERTICAIS ===== */
 
-</head>
+  html, body{
+    width:100%;
+    min-height:100%;
+    background:#4A5640!important;
+  }
+
+  #loginScreen{
+    width:100%!important;
+    min-height:100dvh!important;
+    height:100dvh!important;
+    padding:0!important;
+    margin:0!important;
+    overflow:hidden!important;
+    background:#4A5640!important;
+  }
+
+  .vacinsus-login{
+    position:relative!important;
+    width:100%!important;
+    max-width:none!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    display:flex!important;
+    flex-direction:column!important;
+    background:#4A5640!important;
+    isolation:isolate!important;
+  }
+
+  /* Camada decorativa geral. Fica sempre atrás do conteúdo e nunca recebe toque. */
+  .vacinsus-decor{
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    overflow:hidden!important;
+    pointer-events:none!important;
+  }
+  .vacinsus-decor svg{
+    width:100%!important;
+    height:100%!important;
+    display:block!important;
+  }
+
+  /* ZONA 1 — TOPO */
+  .vacinsus-zone-top{
+    position:relative;
+    z-index:3;
+    flex:0 0 auto;
+    width:100%;
+    padding:
+      calc(18px + env(safe-area-inset-top))
+      20px
+      8px;
+  }
+  .vacinsus-top{
+    min-height:70px!important;
+    margin:0!important;
+  }
+  .vacinsus-copy{
+    width:min(330px,82%)!important;
+    margin-top:4px!important;
+  }
+
+  /* ZONA 2 — MEIO */
+  .vacinsus-zone-middle{
+    position:relative;
+    z-index:2;
+    flex:1 1 auto;
+    min-height:0;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    padding:2px 0 4px;
+  }
+
+  .vacinsus-watermark{
+    position:absolute!important;
+    inset:7% 6% 8%!important;
+    z-index:0!important;
+    height:auto!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,1fr)!important;
+    align-content:center!important;
+    justify-items:center!important;
+    gap:10px!important;
+    color:#FFFFFF!important;
+    font-size:clamp(25px,7vw,34px)!important;
+    font-weight:900!important;
+    letter-spacing:.06em!important;
+    opacity:.045!important;
+    transform:rotate(-7deg)!important;
+    pointer-events:none!important;
+  }
+
+  .vacinsus-footer-scene{
+    position:relative!important;
+    z-index:2!important;
+    flex:none!important;
+    width:min(100%,480px)!important;
+    height:auto!important;
+    max-height:43dvh!important;
+    margin:0 auto!important;
+    padding:0!important;
+    overflow:visible!important;
+    pointer-events:none!important;
+  }
+  .vacinsus-footer-scene svg{
+    width:100%!important;
+    height:auto!important;
+    max-height:43dvh!important;
+    display:block!important;
+    object-fit:contain!important;
+    filter:drop-shadow(0 12px 16px rgba(28,35,23,.16))!important;
+  }
+
+  /* ZONA 3 — BASE */
+  .vacinsus-zone-base{
+    position:relative;
+    z-index:6;
+    flex:0 0 auto;
+    width:100%;
+    padding:
+      30px
+      16px
+      calc(24px + env(safe-area-inset-bottom));
+    background:
+      linear-gradient(
+        180deg,
+        rgba(74,86,64,0) 0%,
+        rgba(74,86,64,.88) 20%,
+        #4A5640 42%,
+        #4A5640 100%
+      );
+  }
+
+  .vacinsus-login-actions{
+    position:relative!important;
+    z-index:7!important;
+    width:100%!important;
+    max-width:430px!important;
+    min-height:0!important;
+    margin:0 auto!important;
+    padding:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    gap:11px!important;
+  }
+
+  .vacinsus-support-copy{
+    position:relative!important;
+    z-index:8!important;
+    margin:0!important;
+    color:#D5DBCF!important;
+    text-align:center!important;
+    font-size:11.5px!important;
+    line-height:1.4!important;
+  }
+
+  .vacinsus-google-btn{
+    position:relative!important;
+    z-index:8!important;
+    min-height:54px!important;
+    width:100%!important;
+    border-radius:18px!important;
+  }
+
+  .vacinsus-terms{
+    position:relative!important;
+    z-index:8!important;
+    margin:0!important;
+    padding:0 5px!important;
+    font-size:10px!important;
+    line-height:1.48!important;
+  }
+
+  /* A zona de login cobre qualquer decoração que tente invadir a base. */
+  .vacinsus-zone-base::before{
+    content:"";
+    position:absolute;
+    inset:20px 0 0;
+    z-index:-1;
+    background:#4A5640;
+    pointer-events:none;
+  }
+
+  @media (max-width:430px){
+    .vacinsus-footer-scene{
+      width:100%!important;
+    }
+  }
+
+  @media (max-width:360px){
+    .vacinsus-zone-top{
+      padding-left:16px;
+      padding-right:16px;
+    }
+    .vacinsus-zone-base{
+      padding-left:16px;
+      padding-right:16px;
+    }
+    .vacinsus-copy h1{
+      font-size:29px!important;
+    }
+  }
+
+  /* Telas mais baixas: reduz a cena primeiro, sem criar rolagem. */
+  @media (max-height:760px){
+    .vacinsus-zone-top{
+      padding-top:calc(12px + env(safe-area-inset-top));
+      padding-bottom:4px;
+    }
+    .vacinsus-top{min-height:62px!important}
+    .vacinsus-mascot{
+      width:54px!important;
+      height:54px!important;
+      border-radius:17px!important;
+    }
+    .vacinsus-mascot svg{
+      width:42px!important;
+      height:42px!important;
+    }
+    .vacinsus-copy{
+      margin-top:0!important;
+    }
+    .vacinsus-copy h1{
+      margin-bottom:4px!important;
+      font-size:27px!important;
+    }
+    .vacinsus-copy p{
+      font-size:11.5px!important;
+      line-height:1.4!important;
+    }
+    .vacinsus-footer-scene,
+    .vacinsus-footer-scene svg{
+      max-height:37dvh!important;
+    }
+    .vacinsus-zone-base{
+      padding-top:24px;
+      padding-bottom:calc(18px + env(safe-area-inset-bottom));
+    }
+    .vacinsus-support-copy{
+      font-size:10.5px!important;
+    }
+    .vacinsus-google-btn{
+      min-height:52px!important;
+    }
+    .vacinsus-terms{
+      font-size:9px!important;
+      line-height:1.4!important;
+    }
+  }
+
+  @media (max-height:680px){
+    .vacinsus-zone-top{
+      padding-top:calc(9px + env(safe-area-inset-top));
+    }
+    .vacinsus-top{min-height:54px!important}
+    .vacinsus-mascot{
+      width:49px!important;
+      height:49px!important;
+    }
+    .vacinsus-mascot svg{
+      width:38px!important;
+      height:38px!important;
+    }
+    .vacinsus-brand{
+      margin-top:5px!important;
+      font-size:16px!important;
+    }
+    .vacinsus-copy h1{
+      font-size:24px!important;
+    }
+    .vacinsus-copy p{
+      font-size:10px!important;
+    }
+    .vacinsus-footer-scene,
+    .vacinsus-footer-scene svg{
+      max-height:32dvh!important;
+    }
+    .vacinsus-zone-base{
+      padding-top:20px;
+      padding-bottom:calc(14px + env(safe-area-inset-bottom));
+    }
+    .vacinsus-login-actions{
+      gap:7px!important;
+    }
+    .vacinsus-support-copy{
+      font-size:9.5px!important;
+    }
+    .vacinsus-google-btn{
+      min-height:52px!important;
+    }
+    .vacinsus-terms{
+      font-size:8.2px!important;
+      line-height:1.32!important;
+    }
+  }
+</style></head>
 <body>
-  <section class="screen splash-screen" id="splashScreen">
-    <div class="splash-content">
-      <div class="mascot-stage"><div class="glow"></div><div class="mascot"><div class="drop"></div><div class="eye eye-left"></div><div class="eye eye-right"></div><div class="mouth"></div></div></div>
-      <h1 class="app-name">Vacina em Dia</h1>
-      <p class="unit-name">UAPS Sítio São João</p>
-      <p class="splash-description">Acompanhe a vacinação infantil com mais praticidade, segurança e lembretes no momento certo.</p>
-      <div class="loader"></div>
-    </div>
-  </section>
+<section class="screen splash-screen" id="splashScreen">
+<div class="splash-content">
+<div class="mascot-stage"><div class="glow"></div><div class="mascot"><div class="drop"></div><div class="eye eye-left"></div><div class="eye eye-right"></div><div class="mouth"></div></div></div>
+<h1 class="app-name">Vacina em Dia</h1>
+<p class="unit-name">UAPS Sítio São João</p>
+<p class="splash-description">Acompanhe a vacinação infantil com mais praticidade, segurança e lembretes no momento certo.</p>
+<div class="loader"></div>
+</div>
+</section>
+<section class="screen standard-screen hidden" id="loginScreen">
+<main aria-labelledby="loginWelcomeTitle" class="vacinsus-login">
+<div aria-hidden="true" class="vacinsus-decor">
+<svg preserveaspectratio="none" viewbox="0 0 430 932">
+<defs>
+<lineargradient id="loginBlueOrb" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#B9E7F8"></stop>
+<stop offset="1" stop-color="#6DB7DF"></stop>
+</lineargradient>
+<lineargradient id="loginSyringe" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#A8DFF6"></stop>
+<stop offset="1" stop-color="#4D9DD1"></stop>
+</lineargradient>
+<lineargradient id="loginCard" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#6EB9EA"></stop>
+<stop offset="1" stop-color="#2F78C4"></stop>
+</lineargradient>
+<filter height="160%" id="loginSoftShadow" width="160%" x="-30%" y="-30%">
+<fedropshadow dx="0" dy="7" flood-color="#23301C" flood-opacity=".20" stddeviation="8"></fedropshadow>
+</filter>
+</defs>
+<!-- trilhas -->
+<path d="M132 72 C190 45 245 50 300 89 C337 116 352 145 342 185" fill="none" opacity=".62" stroke="#96D4ED" stroke-dasharray="7 10" stroke-linecap="round" stroke-width="3"></path>
+<path d="M342 185 C334 224 365 238 390 269 C408 291 404 322 381 346" fill="none" opacity=".54" stroke="#96D4ED" stroke-dasharray="7 10" stroke-linecap="round" stroke-width="3"></path>
+<path d="M70 310 C105 329 113 355 92 382 C75 403 68 431 82 451" fill="none" opacity=".47" stroke="#96D4ED" stroke-dasharray="7 10" stroke-linecap="round" stroke-width="3"></path>
+<!-- círculo azul da marca -->
+<circle cx="365" cy="42" fill="url(#loginBlueOrb)" opacity=".98" r="75"></circle>
+<!-- estetoscópio -->
+<g filter="url(#loginSoftShadow)" transform="translate(292 82) rotate(7)">
+<path d="M12 4v20c0 18 13 31 30 31s30-13 30-31V4" fill="none" stroke="#6AB7E2" stroke-linecap="round" stroke-width="6"></path>
+<circle cx="12" cy="4" fill="#EE7E86" r="6"></circle>
+<circle cx="72" cy="4" fill="#EE7E86" r="6"></circle>
+<path d="M42 55v20c0 15 12 26 27 26" fill="none" stroke="#6AB7E2" stroke-linecap="round" stroke-width="6"></path>
+<circle cx="76" cy="103" fill="#295F91" r="10"></circle>
+<circle cx="76" cy="103" fill="#9ED8F0" r="5"></circle>
+</g>
+<!-- termômetro -->
+<g filter="url(#loginSoftShadow)" transform="translate(361 158) rotate(28)">
+<rect fill="#F7B9C1" height="88" rx="9" width="18" x="0" y="0"></rect>
+<rect fill="#E5484D" height="50" rx="3" width="6" x="6" y="11"></rect>
+<circle cx="9" cy="74" fill="#E5484D" r="13"></circle>
+<path d="M18 13h10M18 25h8M18 37h10M18 49h8" opacity=".86" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2"></path>
+</g>
+<!-- seringa -->
+<g filter="url(#loginSoftShadow)" transform="translate(10 355) rotate(-22)">
+<rect fill="url(#loginSyringe)" height="20" rx="10" width="76" x="0" y="17"></rect>
+<rect fill="#2F78C4" height="36" rx="6" width="13" x="54" y="9"></rect>
+<rect fill="#CDEEFF" height="12" rx="5" width="22" x="70" y="21"></rect>
+<path d="M92 27h30" stroke="#7AC9EC" stroke-linecap="round" stroke-width="3"></path>
+<path d="M12 10v34" stroke="#2F78C4" stroke-linecap="round" stroke-width="4"></path>
+</g>
+<!-- corações -->
+<path d="M28 316c-7-8-4-18 4-22 7-3 12 0 16 5 4-5 10-8 16-5 8 4 11 14 4 22l-20 22-20-22Z" fill="#E5484D"></path>
+<path d="M66 340c-5-6-3-14 3-17 5-2 9 0 12 4 3-4 8-6 12-4 7 3 8 11 4 17l-16 17-15-17Z" fill="#F17D85"></path>
+<path d="M346 294c-5-6-3-14 3-17 5-2 9 0 12 4 3-4 8-6 12-4 7 3 8 11 4 17l-16 17-15-17Z" fill="#EE6A76"></path>
+<!-- cartão de vacinação -->
+<g filter="url(#loginSoftShadow)" transform="translate(334 365) rotate(10)">
+<rect fill="url(#loginCard)" height="102" rx="14" width="76"></rect>
+<rect fill="#DDF4FF" height="8" opacity=".96" rx="4" width="44" x="16" y="16"></rect>
+<rect fill="#DDF4FF" height="5" opacity=".82" rx="2.5" width="34" x="16" y="34"></rect>
+<rect fill="#DDF4FF" height="5" opacity=".82" rx="2.5" width="42" x="16" y="49"></rect>
+<rect fill="#DDF4FF" height="5" opacity=".82" rx="2.5" width="29" x="16" y="64"></rect>
+<path d="M47 80l7 7 14-17" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+</g>
+</svg>
+</div>
 
-  <section class="screen standard-screen hidden" id="loginScreen">
-    <main class="vacinsus-login" aria-labelledby="loginWelcomeTitle">
-      <div class="vacinsus-decor" aria-hidden="true">
-        <svg viewBox="0 0 430 932" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="loginBlueOrb" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#B9E7F8"/>
-              <stop offset="1" stop-color="#6DB7DF"/>
-            </linearGradient>
-            <linearGradient id="loginSyringe" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#A8DFF6"/>
-              <stop offset="1" stop-color="#4D9DD1"/>
-            </linearGradient>
-            <linearGradient id="loginCard" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#6EB9EA"/>
-              <stop offset="1" stop-color="#2F78C4"/>
-            </linearGradient>
-            <filter id="loginSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#23301C" flood-opacity=".20"/>
-            </filter>
-          </defs>
 
-          <!-- trilhas -->
-          <path d="M132 72 C190 45 245 50 300 89 C337 116 352 145 342 185" fill="none" stroke="#96D4ED" stroke-width="3" stroke-dasharray="7 10" stroke-linecap="round" opacity=".62"/>
-          <path d="M342 185 C334 224 365 238 390 269 C408 291 404 322 381 346" fill="none" stroke="#96D4ED" stroke-width="3" stroke-dasharray="7 10" stroke-linecap="round" opacity=".54"/>
-          <path d="M70 310 C105 329 113 355 92 382 C75 403 68 431 82 451" fill="none" stroke="#96D4ED" stroke-width="3" stroke-dasharray="7 10" stroke-linecap="round" opacity=".47"/>
 
-          <!-- círculo azul da marca -->
-          <circle cx="365" cy="42" r="75" fill="url(#loginBlueOrb)" opacity=".98"/>
 
-          <!-- estetoscópio -->
-          <g transform="translate(292 82) rotate(7)" filter="url(#loginSoftShadow)">
-            <path d="M12 4v20c0 18 13 31 30 31s30-13 30-31V4" fill="none" stroke="#6AB7E2" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="12" cy="4" r="6" fill="#EE7E86"/>
-            <circle cx="72" cy="4" r="6" fill="#EE7E86"/>
-            <path d="M42 55v20c0 15 12 26 27 26" fill="none" stroke="#6AB7E2" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="76" cy="103" r="10" fill="#295F91"/>
-            <circle cx="76" cy="103" r="5" fill="#9ED8F0"/>
-          </g>
 
-          <!-- termômetro -->
-          <g transform="translate(361 158) rotate(28)" filter="url(#loginSoftShadow)">
-            <rect x="0" y="0" width="18" height="88" rx="9" fill="#F7B9C1"/>
-            <rect x="6" y="11" width="6" height="50" rx="3" fill="#E5484D"/>
-            <circle cx="9" cy="74" r="13" fill="#E5484D"/>
-            <path d="M18 13h10M18 25h8M18 37h10M18 49h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".86"/>
-          </g>
-
-          <!-- seringa -->
-          <g transform="translate(10 355) rotate(-22)" filter="url(#loginSoftShadow)">
-            <rect x="0" y="17" width="76" height="20" rx="10" fill="url(#loginSyringe)"/>
-            <rect x="54" y="9" width="13" height="36" rx="6" fill="#2F78C4"/>
-            <rect x="70" y="21" width="22" height="12" rx="5" fill="#CDEEFF"/>
-            <path d="M92 27h30" stroke="#7AC9EC" stroke-width="3" stroke-linecap="round"/>
-            <path d="M12 10v34" stroke="#2F78C4" stroke-width="4" stroke-linecap="round"/>
-          </g>
-
-          <!-- corações -->
-          <path d="M28 316c-7-8-4-18 4-22 7-3 12 0 16 5 4-5 10-8 16-5 8 4 11 14 4 22l-20 22-20-22Z" fill="#E5484D"/>
-          <path d="M66 340c-5-6-3-14 3-17 5-2 9 0 12 4 3-4 8-6 12-4 7 3 8 11 4 17l-16 17-15-17Z" fill="#F17D85"/>
-          <path d="M346 294c-5-6-3-14 3-17 5-2 9 0 12 4 3-4 8-6 12-4 7 3 8 11 4 17l-16 17-15-17Z" fill="#EE6A76"/>
-
-          <!-- cartão de vacinação -->
-          <g transform="translate(334 365) rotate(10)" filter="url(#loginSoftShadow)">
-            <rect width="76" height="102" rx="14" fill="url(#loginCard)"/>
-            <rect x="16" y="16" width="44" height="8" rx="4" fill="#DDF4FF" opacity=".96"/>
-            <rect x="16" y="34" width="34" height="5" rx="2.5" fill="#DDF4FF" opacity=".82"/>
-            <rect x="16" y="49" width="42" height="5" rx="2.5" fill="#DDF4FF" opacity=".82"/>
-            <rect x="16" y="64" width="29" height="5" rx="2.5" fill="#DDF4FF" opacity=".82"/>
-            <path d="M47 80l7 7 14-17" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="vacinsus-watermark" aria-hidden="true">
-        <span>SUS+</span><span>SUS+</span><span>SUS+</span><span>SUS+</span>
-      </div>
-
-      <header class="vacinsus-top">
-        <div class="vacinsus-mascot" role="img" aria-label="Mascote em forma de gota branca com cruz médica">
-          <svg viewBox="0 0 70 70" aria-hidden="true">
-            <defs>
-              <linearGradient id="mascotWhite" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#FFFFFF"/>
-                <stop offset="1" stop-color="#EAF5F8"/>
-              </linearGradient>
-            </defs>
-            <path d="M35 5c10 14 22 23 27 37 5 15-7 28-27 28S3 57 8 42C13 28 25 19 35 5Z" fill="url(#mascotWhite)"/>
-            <circle cx="27" cy="41" r="3" fill="#5A674A"/>
-            <circle cx="43" cy="41" r="3" fill="#5A674A"/>
-            <path d="M27 51c5 5 12 5 17 0" fill="none" stroke="#5A674A" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="20" cy="45" r="3" fill="#F5AAB1" opacity=".72"/>
-            <circle cx="50" cy="45" r="3" fill="#F5AAB1" opacity=".72"/>
-            <rect x="45" y="13" width="19" height="19" rx="6" fill="#2E79C7"/>
-            <path d="M54.5 17v11M49 22.5h11" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="vacinsus-brand" aria-label="VacinSUS mais">
-          <span>VacinSUS</span><b>+</b>
-        </div>
-      </header>
-
-      <div class="vacinsus-copy">
-        <h1 id="loginWelcomeTitle">Bem-vindo!</h1>
-        <p>Acompanhe a vacinação da sua criança de forma simples e segura.</p>
-      </div>
-
-      <div class="vacinsus-login-actions">
-        <p class="vacinsus-support-copy">Carteira de vacinação digital, sempre com você.</p>
-        <button class="vacinsus-google-btn" type="button" onclick="loginSocial('google')" aria-label="Continuar com Google">
-          <span class="vacinsus-google-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.07H12v3.92h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.38Z"/>
-              <path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.39l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.13H3.04v2.6A10 10 0 0 0 12 22Z"/>
-              <path fill="#FBBC05" d="M6.39 13.93A6 6 0 0 1 6.08 12c0-.67.11-1.32.31-1.93v-2.6H3.04A10 10 0 0 0 2 12c0 1.61.39 3.13 1.04 4.53l3.35-2.6Z"/>
-              <path fill="#EA4335" d="M12 5.94c1.47 0 2.79.51 3.83 1.5l2.87-2.88C16.97 2.95 14.7 2 12 2a10 10 0 0 0-8.96 5.47l3.35 2.6C7.18 7.7 9.39 5.94 12 5.94Z"/>
-            </svg>
-          </span>
-          <span>Continuar com Google</span>
-        </button>
-
-        <p class="vacinsus-terms">
+<section class="vacinsus-zone-top"><header class="vacinsus-top">
+<div aria-label="Mascote em forma de gota branca com cruz médica" class="vacinsus-mascot" role="img">
+<svg aria-hidden="true" viewbox="0 0 70 70">
+<defs>
+<lineargradient id="mascotWhite" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF"></stop>
+<stop offset="1" stop-color="#EAF5F8"></stop>
+</lineargradient>
+</defs>
+<path d="M35 5c10 14 22 23 27 37 5 15-7 28-27 28S3 57 8 42C13 28 25 19 35 5Z" fill="url(#mascotWhite)"></path>
+<circle cx="27" cy="41" fill="#5A674A" r="3"></circle>
+<circle cx="43" cy="41" fill="#5A674A" r="3"></circle>
+<path d="M27 51c5 5 12 5 17 0" fill="none" stroke="#5A674A" stroke-linecap="round" stroke-width="2.8"></path>
+<circle cx="20" cy="45" fill="#F5AAB1" opacity=".72" r="3"></circle>
+<circle cx="50" cy="45" fill="#F5AAB1" opacity=".72" r="3"></circle>
+<rect fill="#2E79C7" height="19" rx="6" width="19" x="45" y="13"></rect>
+<path d="M54.5 17v11M49 22.5h11" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<div aria-label="VacinSUS mais" class="vacinsus-brand">
+<span>VacinSUS</span><b>+</b>
+</div>
+</header><div class="vacinsus-copy">
+<h1 id="loginWelcomeTitle">Bem-vindo!</h1>
+<p>Acompanhe a vacinação da sua criança de forma simples e segura.</p>
+</div></section><section class="vacinsus-zone-middle"><div aria-hidden="true" class="vacinsus-watermark">
+<span>SUS+</span><span>SUS+</span><span>SUS+</span><span>SUS+</span>
+</div><div aria-label="Ilustração de uma UBS com uma família em frente" class="vacinsus-footer-scene" role="img">
+<svg aria-hidden="true" preserveaspectratio="xMidYMax meet" viewbox="0 0 430 310">
+<defs>
+<lineargradient id="clinicBlue" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7AC7EE"></stop><stop offset="1" stop-color="#4E9CD2"></stop></lineargradient>
+<lineargradient id="skin1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#D68C5C"></stop><stop offset="1" stop-color="#B8653B"></stop></lineargradient>
+<lineargradient id="skin2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F3C39B"></stop><stop offset="1" stop-color="#D98D61"></stop></lineargradient>
+</defs>
+<ellipse cx="214" cy="290" fill="rgba(19,29,16,.22)" rx="188" ry="20"></ellipse>
+<!-- UBS -->
+<g transform="translate(124 76)">
+<rect fill="#F8FCFF" height="118" rx="15" width="200" x="18" y="64"></rect>
+<rect fill="url(#clinicBlue)" height="22" rx="10" width="224" x="6" y="52"></rect>
+<text fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle" x="118" y="67">UBS PÚBLICA CENTRAL</text>
+<rect fill="#BDE5F7" height="47" rx="8" width="56" x="39" y="89"></rect>
+<rect fill="#BDE5F7" height="47" rx="8" width="56" x="139" y="89"></rect>
+<rect fill="#5DA9DA" height="61" rx="5" width="39" x="99" y="121"></rect>
+<circle cx="128" cy="151" fill="#FFFFFF" r="3"></circle>
+<!-- SUS sign -->
+<rect fill="#2F78C4" height="52" rx="7" width="38" x="-26" y="100"></rect>
+<path d="M-7 109h10v10h10v10H3v10H-7v-10h-10v-10h10Z" fill="#FFFFFF"></path>
+<text fill="#FFFFFF" font-size="7" font-weight="800" text-anchor="middle" x="-7" y="147">SUS</text>
+<!-- bandeira Brasil -->
+<rect fill="#E6EDF0" height="124" rx="2" width="4" x="239" y="58"></rect>
+<rect fill="#229B57" height="30" rx="4" width="47" x="243" y="70"></rect>
+<path d="M266 76l16 9-16 9-16-9Z" fill="#F9D34E"></path>
+<circle cx="266" cy="85" fill="#2F67B1" r="5"></circle>
+</g>
+<!-- família esquerda -->
+<g transform="translate(12 155)">
+<circle cx="54" cy="45" fill="url(#skin1)" r="20"></circle>
+<path d="M34 43c1-18 10-29 22-29 13 0 22 11 23 29-6-8-13-11-23-11-9 0-16 3-22 11Z" fill="#2F211B"></path>
+<path d="M24 119c0-34 13-57 31-57 20 0 33 23 33 57Z" fill="#EC8E56"></path>
+<circle cx="48" cy="45" fill="#2F211B" r="2.2"></circle><circle cx="62" cy="45" fill="#2F211B" r="2.2"></circle>
+<path d="M48 55c5 4 10 4 15 0" fill="none" stroke="#7B3F2D" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="112" cy="48" fill="url(#skin2)" r="20"></circle>
+<path d="M91 42c5-16 13-23 24-23 10 0 18 7 22 23-9-6-18-8-24-8-7 0-14 2-22 8Z" fill="#33271F"></path>
+<path d="M82 119c0-34 13-56 31-56 20 0 33 22 33 56Z" fill="#4C94C8"></path>
+<circle cx="106" cy="48" fill="#2F211B" r="2.2"></circle><circle cx="119" cy="48" fill="#2F211B" r="2.2"></circle>
+<path d="M106 58c5 4 10 4 15 0" fill="none" stroke="#8C4E36" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="83" cy="83" fill="#D98D61" r="15"></circle>
+<path d="M67 82c2-12 8-19 16-19 9 0 15 7 16 19-6-4-11-6-16-6s-10 2-16 6Z" fill="#3A261D"></path>
+<path d="M63 127c0-22 8-34 20-34 13 0 21 12 21 34Z" fill="#F3C46D"></path>
+</g>
+<!-- família direita -->
+<g transform="translate(309 165)">
+<circle cx="34" cy="40" fill="#C77950" r="18"></circle>
+<path d="M17 37c3-15 9-23 18-23 10 0 17 8 20 23-6-5-12-7-19-7s-13 2-19 7Z" fill="#261A16"></path>
+<path d="M7 115c0-31 11-52 27-52 17 0 29 21 29 52Z" fill="#66A9D5"></path>
+<circle cx="83" cy="48" fill="#E7A378" r="17"></circle>
+<path d="M65 45c3-14 9-21 18-21 9 0 16 7 18 21-6-4-11-6-18-6-6 0-12 2-18 6Z" fill="#3B2A22"></path>
+<path d="M57 115c0-27 10-46 26-46 16 0 27 19 27 46Z" fill="#E87E59"></path>
+<circle cx="58" cy="83" fill="#D98D61" r="13"></circle>
+<path d="M44 82c2-10 7-16 14-16 8 0 13 6 15 16-4-3-9-5-15-5-5 0-10 2-14 5Z" fill="#31231D"></path>
+<path d="M42 119c0-17 6-28 16-28 10 0 17 11 17 28Z" fill="#F2C45F"></path>
+</g>
+</svg>
+</div></section><section class="vacinsus-zone-base"><div class="vacinsus-login-actions">
+<p class="vacinsus-support-copy">Carteira de vacinação digital, sempre com você.</p>
+<button aria-label="Continuar com Google" class="vacinsus-google-btn" onclick="loginSocial('google')" type="button">
+<span aria-hidden="true" class="vacinsus-google-icon">
+<svg viewbox="0 0 24 24">
+<path d="M21.6 12.23c0-.71-.06-1.4-.18-2.07H12v3.92h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.38Z" fill="#4285F4"></path>
+<path d="M12 22c2.7 0 4.97-.9 6.62-2.39l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.13H3.04v2.6A10 10 0 0 0 12 22Z" fill="#34A853"></path>
+<path d="M6.39 13.93A6 6 0 0 1 6.08 12c0-.67.11-1.32.31-1.93v-2.6H3.04A10 10 0 0 0 2 12c0 1.61.39 3.13 1.04 4.53l3.35-2.6Z" fill="#FBBC05"></path>
+<path d="M12 5.94c1.47 0 2.79.51 3.83 1.5l2.87-2.88C16.97 2.95 14.7 2 12 2a10 10 0 0 0-8.96 5.47l3.35 2.6C7.18 7.7 9.39 5.94 12 5.94Z" fill="#EA4335"></path>
+</svg>
+</span>
+<span>Continuar com Google</span>
+</button>
+<p class="vacinsus-terms">
           Ao continuar, você concorda com nossos
-          <button type="button" onclick="openLegal('terms')">Termos de Uso</button>
+          <button onclick="openLegal('terms')" type="button">Termos de Uso</button>
           e declara ter lido a
-          <button type="button" onclick="openLegal('privacy')">Política de Privacidade</button>.
+          <button onclick="openLegal('privacy')" type="button">Política de Privacidade</button>.
         </p>
-      </div>
-
-      <div class="vacinsus-footer-scene" aria-label="Ilustração de uma UBS com uma família em frente" role="img">
-        <svg viewBox="0 0 430 310" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          <defs>
-            <linearGradient id="clinicBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AC7EE"/><stop offset="1" stop-color="#4E9CD2"/></linearGradient>
-            <linearGradient id="skin1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D68C5C"/><stop offset="1" stop-color="#B8653B"/></linearGradient>
-            <linearGradient id="skin2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3C39B"/><stop offset="1" stop-color="#D98D61"/></linearGradient>
-          </defs>
-
-          <ellipse cx="214" cy="290" rx="188" ry="20" fill="rgba(19,29,16,.22)"/>
-
-          <!-- UBS -->
-          <g transform="translate(124 76)">
-            <rect x="18" y="64" width="200" height="118" rx="15" fill="#F8FCFF"/>
-            <rect x="6" y="52" width="224" height="22" rx="10" fill="url(#clinicBlue)"/>
-            <text x="118" y="67" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">UBS PÚBLICA CENTRAL</text>
-            <rect x="39" y="89" width="56" height="47" rx="8" fill="#BDE5F7"/>
-            <rect x="139" y="89" width="56" height="47" rx="8" fill="#BDE5F7"/>
-            <rect x="99" y="121" width="39" height="61" rx="5" fill="#5DA9DA"/>
-            <circle cx="128" cy="151" r="3" fill="#FFFFFF"/>
-
-            <!-- SUS sign -->
-            <rect x="-26" y="100" width="38" height="52" rx="7" fill="#2F78C4"/>
-            <path d="M-7 109h10v10h10v10H3v10H-7v-10h-10v-10h10Z" fill="#FFFFFF"/>
-            <text x="-7" y="147" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="800">SUS</text>
-
-            <!-- bandeira Brasil -->
-            <rect x="239" y="58" width="4" height="124" rx="2" fill="#E6EDF0"/>
-            <rect x="243" y="70" width="47" height="30" rx="4" fill="#229B57"/>
-            <path d="M266 76l16 9-16 9-16-9Z" fill="#F9D34E"/>
-            <circle cx="266" cy="85" r="5" fill="#2F67B1"/>
-          </g>
-
-          <!-- família esquerda -->
-          <g transform="translate(12 155)">
-            <circle cx="54" cy="45" r="20" fill="url(#skin1)"/>
-            <path d="M34 43c1-18 10-29 22-29 13 0 22 11 23 29-6-8-13-11-23-11-9 0-16 3-22 11Z" fill="#2F211B"/>
-            <path d="M24 119c0-34 13-57 31-57 20 0 33 23 33 57Z" fill="#EC8E56"/>
-            <circle cx="48" cy="45" r="2.2" fill="#2F211B"/><circle cx="62" cy="45" r="2.2" fill="#2F211B"/>
-            <path d="M48 55c5 4 10 4 15 0" fill="none" stroke="#7B3F2D" stroke-width="2" stroke-linecap="round"/>
-
-            <circle cx="112" cy="48" r="20" fill="url(#skin2)"/>
-            <path d="M91 42c5-16 13-23 24-23 10 0 18 7 22 23-9-6-18-8-24-8-7 0-14 2-22 8Z" fill="#33271F"/>
-            <path d="M82 119c0-34 13-56 31-56 20 0 33 22 33 56Z" fill="#4C94C8"/>
-            <circle cx="106" cy="48" r="2.2" fill="#2F211B"/><circle cx="119" cy="48" r="2.2" fill="#2F211B"/>
-            <path d="M106 58c5 4 10 4 15 0" fill="none" stroke="#8C4E36" stroke-width="2" stroke-linecap="round"/>
-
-            <circle cx="83" cy="83" r="15" fill="#D98D61"/>
-            <path d="M67 82c2-12 8-19 16-19 9 0 15 7 16 19-6-4-11-6-16-6s-10 2-16 6Z" fill="#3A261D"/>
-            <path d="M63 127c0-22 8-34 20-34 13 0 21 12 21 34Z" fill="#F3C46D"/>
-          </g>
-
-          <!-- família direita -->
-          <g transform="translate(309 165)">
-            <circle cx="34" cy="40" r="18" fill="#C77950"/>
-            <path d="M17 37c3-15 9-23 18-23 10 0 17 8 20 23-6-5-12-7-19-7s-13 2-19 7Z" fill="#261A16"/>
-            <path d="M7 115c0-31 11-52 27-52 17 0 29 21 29 52Z" fill="#66A9D5"/>
-
-            <circle cx="83" cy="48" r="17" fill="#E7A378"/>
-            <path d="M65 45c3-14 9-21 18-21 9 0 16 7 18 21-6-4-11-6-18-6-6 0-12 2-18 6Z" fill="#3B2A22"/>
-            <path d="M57 115c0-27 10-46 26-46 16 0 27 19 27 46Z" fill="#E87E59"/>
-
-            <circle cx="58" cy="83" r="13" fill="#D98D61"/>
-            <path d="M44 82c2-10 7-16 14-16 8 0 13 6 15 16-4-3-9-5-15-5-5 0-10 2-14 5Z" fill="#31231D"/>
-            <path d="M42 119c0-17 6-28 16-28 10 0 17 11 17 28Z" fill="#F2C45F"/>
-          </g>
-        </svg>
-      </div>
+</div></section></main>
+</section>
+<section class="screen standard-screen hidden" id="responsibleScreen">
+<header class="page-header"><div class="small-logo">U+</div><h1 class="page-title">Complete seu cadastro</h1><p class="page-subtitle">Precisamos de algumas informações para criar seu perfil de responsável.</p></header>
+<form class="form" id="responsibleForm" novalidate="">
+<div class="field-group"><label for="responsibleName">Nome completo</label><input class="input" id="responsibleName" type="text"/><span class="field-error" id="responsibleNameError">Informe nome e sobrenome válidos.</span></div>
+<div class="field-group"><label for="responsibleEmail">E-mail</label><input class="input" id="responsibleEmail" type="email"/><span class="field-error" id="responsibleEmailError">Informe um e-mail válido.</span></div>
+<div class="field-group"><label for="responsibleCpf">CPF</label><input class="input" id="responsibleCpf" maxlength="14" placeholder="000.000.000-00" type="text"/><span class="field-error" id="responsibleCpfError">Informe um CPF válido.</span></div>
+<div class="field-group"><label for="responsiblePhone">Telefone</label><input class="input" id="responsiblePhone" maxlength="15" placeholder="(85) 99999-9999" type="tel"/><span class="field-error" id="responsiblePhoneError">Informe um telefone válido.</span></div>
+<div class="field-group"><label for="responsibleAddress">Endereço</label><input class="input" id="responsibleAddress" type="text"/><span class="field-error" id="responsibleAddressError">Informe um endereço válido.</span></div>
+<button class="primary-btn" disabled="" id="responsibleContinue" type="submit">Continuar</button>
+</form>
+<div class="register-note">O e-mail é vinculado à conta autenticada pelo Google e não pode ser alterado nesta etapa.</div>
+</section>
+<section class="screen standard-screen hidden" id="childScreen">
+<button class="back-btn" onclick="handleChildBack()" type="button">‹</button>
+<header class="page-header"><div class="small-logo">U+</div><h1 class="page-title">Cadastre a criança</h1><p class="page-subtitle">Esses dados serão utilizados para gerar automaticamente o calendário vacinal.</p></header>
+<form class="form" id="childForm" novalidate="">
+<div class="field-group"><label for="childName">Nome completo</label><input class="input" id="childName" type="text"/><span class="field-error" id="childNameError">Informe nome e sobrenome válidos.</span></div>
+<div class="field-group"><label for="childCpf">CPF</label><input class="input" id="childCpf" maxlength="14" placeholder="000.000.000-00" type="text"/><span class="field-error" id="childCpfError">Informe um CPF válido.</span></div>
+<div class="field-group"><label for="childBirth">Data de nascimento</label><input class="input" id="childBirth" type="date"/><span class="field-error" id="childBirthError">A criança deve ter menos de 5 anos.</span></div>
+<div class="field-group"><label for="childAddress">Endereço</label><input class="input" id="childAddress" type="text"/><span class="field-error" id="childAddressError">Informe um endereço válido.</span></div>
+<button class="primary-btn" disabled="" id="childContinue" type="submit">Cadastrar criança</button>
+</form>
+</section>
+<section class="screen standard-screen hidden" id="vaccineHistoryScreen">
+<button class="back-btn" onclick="showScreen(childScreen)" type="button">‹</button>
+<header class="page-header"><h1 class="page-title">Histórico vacinal</h1><p class="page-subtitle">Informe quais vacinas anteriores já foram realizadas.</p></header>
+<div class="history-container">
+<div class="history-child-card"><span>Criança</span><strong id="historyChildName">-</strong></div>
+<div class="history-warning">Não marque uma vacina como realizada se você não tiver certeza. Também é possível selecionar “Não sei informar”.</div>
+<div id="historyVaccineList"></div>
+<div class="history-progress" id="historyProgress"></div>
+<button class="primary-btn" disabled="" id="historyContinue" onclick="saveVaccineHistory()" type="button">Continuar</button>
+</div>
+</section>
+<section class="screen home-screen hidden" id="homeScreen">
+<header class="home-header premium-home-header">
+<div class="home-greeting"><small>Olá,</small><h1 id="homeResponsibleName">Responsável</h1></div>
+<button class="profile-circle premium-avatar" id="profileInitial" onclick="openProfile()" type="button">R</button>
+</header>
+<main class="home-content">
+<button aria-label="Abrir perfil da criança selecionada" class="child-selector clean-child-selector" onclick="openChildren()" type="button">
+<div class="child-selector-copy">
+<small>Perfil ativo</small>
+<strong id="homeChildName">-</strong>
+<div class="child-age-row">
+<span class="child-age" id="homeChildAge">-</span>
+<span aria-hidden="true" class="child-age-separator">•</span>
+<span class="child-stage-label" id="homeChildStage">Primeira infância</span>
+</div>
+</div>
+<div class="child-selector-side">
+<span class="child-vaccine-status is-success" id="homeChildVaccineBadge">Em dia</span>
+<span aria-hidden="true" class="selector-arrow">›</span>
+</div>
+</button>
+<div class="status-summary" id="statusSummary"><strong id="statusSummaryTitle">Calendário vacinal em dia!</strong><span id="statusSummaryText">Continue acompanhando as próximas doses.</span></div>
+<div class="section-label clean-section-label">Próxima vacina</div>
+<article aria-labelledby="nextVaccineName" class="next-vaccine-card clean-next-vaccine-card">
+<div class="next-card-top">
+<div>
+<div class="next-label">Próximo compromisso vacinal</div>
+<div class="next-vaccine-name" id="nextVaccineName">-</div>
+<div class="next-dose" id="nextVaccineDose">-</div>
+</div>
+<span aria-hidden="true" class="next-vaccine-icon">
+<svg fill="none" viewbox="0 0 24 24">
+<path d="M8 3h8M9 3v4l-3.5 4.5a5.5 5.5 0 0 0 4.3 9h4.4a5.5 5.5 0 0 0 4.3-9L15 7V3"></path>
+<path d="M8 15h8"></path>
+</svg>
+</span>
+</div>
+<div class="next-info-grid">
+<div class="next-info-box">
+<small>Data recomendada</small>
+<strong id="nextVaccineDate">-</strong>
+</div>
+<div class="next-info-box">
+<small>Status</small>
+<strong id="nextVaccineStatus">-</strong>
+</div>
+<div class="next-info-box next-info-box-wide">
+<small>Local de referência</small>
+<strong>UAPS Sítio São João</strong>
+</div>
+</div>
+<button class="next-vaccine-action" id="nextVaccineDetailButton" type="button">Ver detalhes</button>
+</article>
+<div class="late-box hidden" id="lateBox"></div>
+<section aria-labelledby="quickAccessTitle" class="quick-access-section">
+<div class="quick-section-head">
+<div>
+<span class="quick-eyebrow">NAVEGAÇÃO</span>
+<h2 id="quickAccessTitle">Acesso rápido</h2>
+</div>
+<span aria-hidden="true" class="quick-section-line"></span>
+</div>
+<div class="quick-grid">
+<button class="quick-card quick-card-calendar" onclick="openCalendar()" type="button"><span aria-hidden="true" class="quick-icon quick-icon-calendar"><svg fill="none" viewbox="0 0 24 24"><path d="M7 3v3M17 3v3M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><path class="accent-line" d="M8 13h3M8 16h7"></path><path class="protect-line" d="M16.5 11.5c1.7.55 2.7 1.65 2.7 3.1 0 1.75-1.25 3.1-2.7 3.85-1.45-.75-2.7-2.1-2.7-3.85 0-1.45 1-2.55 2.7-3.1Z"></path></svg></span><div class="quick-copy"><strong>Calendário</strong><span>Veja todas as vacinas e próximas datas.</span></div><span aria-hidden="true" class="quick-caret">›</span></button>
+<button class="quick-card quick-card-history" onclick="openHistory()" type="button"><span aria-hidden="true" class="quick-icon quick-icon-history"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path class="accent-line" d="m8.5 12 2.2 2.2 4.8-5"></path><path d="M6.7 5.8 4.8 7.7"></path></svg></span><div class="quick-copy"><strong>Histórico</strong><span>Consulte as vacinas já registradas.</span></div><span aria-hidden="true" class="quick-caret">›</span></button>
+<button class="quick-card quick-card-children" onclick="openChildren()" type="button"><span aria-hidden="true" class="quick-icon quick-icon-children"><svg fill="none" viewbox="0 0 24 24"><path d="M12 20s-7-3.8-7-9.1A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.9C19 16.2 12 20 12 20Z"></path><circle class="accent-line" cx="10" cy="10.6" r="1.25"></circle><path class="accent-line" d="M8.1 15c.55-1.8 1.55-2.8 3-2.8 1.4 0 2.35.8 2.9 2.25"></path><path class="protect-line" d="M16.7 8.7c1.2.4 1.9 1.2 1.9 2.2 0 1.25-.9 2.2-1.9 2.75-1-.55-1.9-1.5-1.9-2.75 0-1 .7-1.8 1.9-2.2Z"></path></svg></span><div class="quick-copy"><strong>Minhas crianças</strong><span>Gerencie os perfis vinculados.</span></div><span aria-hidden="true" class="quick-caret">›</span></button>
+<button class="quick-card quick-card-guardians" onclick="openLinkedResponsibles()" type="button"><span aria-hidden="true" class="quick-icon quick-icon-guardians"><svg fill="none" viewbox="0 0 24 24"><circle cx="9" cy="8.5" r="2.3"></circle><path d="M4.8 17.5c.6-3 2-4.4 4.2-4.4s3.6 1.4 4.2 4.4"></path><circle class="accent-line" cx="16.3" cy="9.8" r="1.8"></circle><path class="accent-line" d="M14.4 14.2c.6-.7 1.35-1.05 2.25-1.05 1.7 0 2.8 1.05 3.25 3.2"></path><path class="protect-line" d="M12.5 7.3 14 8.8l-1.5 1.5L11 8.8l1.5-1.5Z"></path></svg></span><div class="quick-copy"><strong>Responsáveis</strong><span>Veja quem possui acesso à criança.</span></div><span aria-hidden="true" class="quick-caret">›</span></button>
+</div>
+</section>
 </main>
-  </section>
-
-  <section class="screen standard-screen hidden" id="responsibleScreen">
-    <header class="page-header"><div class="small-logo">U+</div><h1 class="page-title">Complete seu cadastro</h1><p class="page-subtitle">Precisamos de algumas informações para criar seu perfil de responsável.</p></header>
-    <form class="form" id="responsibleForm" novalidate>
-      <div class="field-group"><label for="responsibleName">Nome completo</label><input class="input" id="responsibleName" type="text"><span class="field-error" id="responsibleNameError">Informe nome e sobrenome válidos.</span></div>
-      <div class="field-group"><label for="responsibleEmail">E-mail</label><input class="input" id="responsibleEmail" type="email"><span class="field-error" id="responsibleEmailError">Informe um e-mail válido.</span></div>
-      <div class="field-group"><label for="responsibleCpf">CPF</label><input class="input" id="responsibleCpf" type="text" maxlength="14" placeholder="000.000.000-00"><span class="field-error" id="responsibleCpfError">Informe um CPF válido.</span></div>
-      <div class="field-group"><label for="responsiblePhone">Telefone</label><input class="input" id="responsiblePhone" type="tel" maxlength="15" placeholder="(85) 99999-9999"><span class="field-error" id="responsiblePhoneError">Informe um telefone válido.</span></div>
-      <div class="field-group"><label for="responsibleAddress">Endereço</label><input class="input" id="responsibleAddress" type="text"><span class="field-error" id="responsibleAddressError">Informe um endereço válido.</span></div>
-      <button class="primary-btn" id="responsibleContinue" type="submit" disabled>Continuar</button>
-    </form>
-    <div class="register-note">O e-mail é vinculado à conta autenticada pelo Google e não pode ser alterado nesta etapa.</div>
-  </section>
-
-  <section class="screen standard-screen hidden" id="childScreen">
-    <button class="back-btn" type="button" onclick="handleChildBack()">‹</button>
-    <header class="page-header"><div class="small-logo">U+</div><h1 class="page-title">Cadastre a criança</h1><p class="page-subtitle">Esses dados serão utilizados para gerar automaticamente o calendário vacinal.</p></header>
-    <form class="form" id="childForm" novalidate>
-      <div class="field-group"><label for="childName">Nome completo</label><input class="input" id="childName" type="text"><span class="field-error" id="childNameError">Informe nome e sobrenome válidos.</span></div>
-      <div class="field-group"><label for="childCpf">CPF</label><input class="input" id="childCpf" type="text" maxlength="14" placeholder="000.000.000-00"><span class="field-error" id="childCpfError">Informe um CPF válido.</span></div>
-      <div class="field-group"><label for="childBirth">Data de nascimento</label><input class="input" id="childBirth" type="date"><span class="field-error" id="childBirthError">A criança deve ter menos de 5 anos.</span></div>
-      <div class="field-group"><label for="childAddress">Endereço</label><input class="input" id="childAddress" type="text"><span class="field-error" id="childAddressError">Informe um endereço válido.</span></div>
-      <button class="primary-btn" id="childContinue" type="submit" disabled>Cadastrar criança</button>
-    </form>
-  </section>
-
-  <section class="screen standard-screen hidden" id="vaccineHistoryScreen">
-    <button class="back-btn" type="button" onclick="showScreen(childScreen)">‹</button>
-    <header class="page-header"><h1 class="page-title">Histórico vacinal</h1><p class="page-subtitle">Informe quais vacinas anteriores já foram realizadas.</p></header>
-    <div class="history-container">
-      <div class="history-child-card"><span>Criança</span><strong id="historyChildName">-</strong></div>
-      <div class="history-warning">Não marque uma vacina como realizada se você não tiver certeza. Também é possível selecionar “Não sei informar”.</div>
-      <div id="historyVaccineList"></div>
-      <div class="history-progress" id="historyProgress"></div>
-      <button class="primary-btn" id="historyContinue" type="button" disabled onclick="saveVaccineHistory()">Continuar</button>
-    </div>
-  </section>
-
-  <section class="screen home-screen hidden" id="homeScreen">
-    <header class="home-header premium-home-header">
-      <div class="home-greeting"><small>Olá,</small><h1 id="homeResponsibleName">Responsável</h1></div>
-      <button class="profile-circle premium-avatar" id="profileInitial" type="button" onclick="openProfile()">R</button>
-    </header>
-    <main class="home-content">
-      <button class="child-selector clean-child-selector" type="button" onclick="openChildren()" aria-label="Abrir perfil da criança selecionada">
-        <div class="child-selector-copy">
-          <small>Perfil ativo</small>
-          <strong id="homeChildName">-</strong>
-          <div class="child-age-row">
-            <span class="child-age" id="homeChildAge">-</span>
-            <span class="child-age-separator" aria-hidden="true">•</span>
-            <span class="child-stage-label" id="homeChildStage">Primeira infância</span>
-          </div>
-        </div>
-        <div class="child-selector-side">
-          <span class="child-vaccine-status is-success" id="homeChildVaccineBadge">Em dia</span>
-          <span class="selector-arrow" aria-hidden="true">›</span>
-        </div>
-      </button>
-      <div class="status-summary" id="statusSummary"><strong id="statusSummaryTitle">Calendário vacinal em dia!</strong><span id="statusSummaryText">Continue acompanhando as próximas doses.</span></div>
-      <div class="section-label clean-section-label">Próxima vacina</div>
-      <article class="next-vaccine-card clean-next-vaccine-card" aria-labelledby="nextVaccineName">
-        <div class="next-card-top">
-          <div>
-            <div class="next-label">Próximo compromisso vacinal</div>
-            <div class="next-vaccine-name" id="nextVaccineName">-</div>
-            <div class="next-dose" id="nextVaccineDose">-</div>
-          </div>
-          <span class="next-vaccine-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M8 3h8M9 3v4l-3.5 4.5a5.5 5.5 0 0 0 4.3 9h4.4a5.5 5.5 0 0 0 4.3-9L15 7V3"/>
-              <path d="M8 15h8"/>
-            </svg>
-          </span>
-        </div>
-        <div class="next-info-grid">
-          <div class="next-info-box">
-            <small>Data recomendada</small>
-            <strong id="nextVaccineDate">-</strong>
-          </div>
-          <div class="next-info-box">
-            <small>Status</small>
-            <strong id="nextVaccineStatus">-</strong>
-          </div>
-          <div class="next-info-box next-info-box-wide">
-            <small>Local de referência</small>
-            <strong>UAPS Sítio São João</strong>
-          </div>
-        </div>
-        <button class="next-vaccine-action" id="nextVaccineDetailButton" type="button">Ver detalhes</button>
-      </article></div>
-      <div class="late-box hidden" id="lateBox"></div>
-      <section class="quick-access-section" aria-labelledby="quickAccessTitle">
-        <div class="quick-section-head">
-          <div>
-            <span class="quick-eyebrow">NAVEGAÇÃO</span>
-            <h2 id="quickAccessTitle">Acesso rápido</h2>
-          </div>
-          <span class="quick-section-line" aria-hidden="true"></span>
-        </div>
-        <div class="quick-grid">
-          <button class="quick-card quick-card-calendar" type="button" onclick="openCalendar()"><span class="quick-icon quick-icon-calendar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="accent-line" d="M8 13h3M8 16h7"/><path class="protect-line" d="M16.5 11.5c1.7.55 2.7 1.65 2.7 3.1 0 1.75-1.25 3.1-2.7 3.85-1.45-.75-2.7-2.1-2.7-3.85 0-1.45 1-2.55 2.7-3.1Z"/></svg></span><div class="quick-copy"><strong>Calendário</strong><span>Veja todas as vacinas e próximas datas.</span></div><span class="quick-caret" aria-hidden="true">›</span></button>
-          <button class="quick-card quick-card-history" type="button" onclick="openHistory()"><span class="quick-icon quick-icon-history" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path class="accent-line" d="m8.5 12 2.2 2.2 4.8-5"/><path d="M6.7 5.8 4.8 7.7"/></svg></span><div class="quick-copy"><strong>Histórico</strong><span>Consulte as vacinas já registradas.</span></div><span class="quick-caret" aria-hidden="true">›</span></button>
-          <button class="quick-card quick-card-children" type="button" onclick="openChildren()"><span class="quick-icon quick-icon-children" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-3.8-7-9.1A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.9C19 16.2 12 20 12 20Z"/><circle class="accent-line" cx="10" cy="10.6" r="1.25"/><path class="accent-line" d="M8.1 15c.55-1.8 1.55-2.8 3-2.8 1.4 0 2.35.8 2.9 2.25"/><path class="protect-line" d="M16.7 8.7c1.2.4 1.9 1.2 1.9 2.2 0 1.25-.9 2.2-1.9 2.75-1-.55-1.9-1.5-1.9-2.75 0-1 .7-1.8 1.9-2.2Z"/></svg></span><div class="quick-copy"><strong>Minhas crianças</strong><span>Gerencie os perfis vinculados.</span></div><span class="quick-caret" aria-hidden="true">›</span></button>
-          <button class="quick-card quick-card-guardians" type="button" onclick="openLinkedResponsibles()"><span class="quick-icon quick-icon-guardians" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="2.3"/><path d="M4.8 17.5c.6-3 2-4.4 4.2-4.4s3.6 1.4 4.2 4.4"/><circle class="accent-line" cx="16.3" cy="9.8" r="1.8"/><path class="accent-line" d="M14.4 14.2c.6-.7 1.35-1.05 2.25-1.05 1.7 0 2.8 1.05 3.25 3.2"/><path class="protect-line" d="M12.5 7.3 14 8.8l-1.5 1.5L11 8.8l1.5-1.5Z"/></svg></span><div class="quick-copy"><strong>Responsáveis</strong><span>Veja quem possui acesso à criança.</span></div><span class="quick-caret" aria-hidden="true">›</span></button>
-        </div>
-      </section>
-    </main>
-    <nav class="bottom-nav"><button class="nav-button active"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"/></svg></span>Início</button><button class="nav-button" onclick="openCalendar()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></span>Calendário</button><button class="nav-button" onclick="openHistory()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Histórico</button><button class="nav-button" onclick="openProfile()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3"/><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"/></svg></span>Perfil</button></nav>
-  </section>
-
-  <section class="screen calendar-screen hidden" id="calendarScreen">
-    <main class="calendar-container">
-      <header class="calendar-header"><h1>Calendário vacinal</h1><p>Acompanhe as doses previstas, realizadas e que precisam de atenção.</p></header>
-      <div class="calendar-child"><div><small>Criança</small><strong id="calendarChildName">-</strong></div><div class="calendar-child-age" id="calendarChildAge">-</div></div>
-      <div class="filter-scroll"><button class="filter-btn active" data-filter="all" onclick="setCalendarFilter('all',this)">Todas</button><button class="filter-btn" onclick="setCalendarFilter('late',this)">Atrasadas</button><button class="filter-btn" onclick="setCalendarFilter('upcoming',this)">Próximas</button><button class="filter-btn" onclick="setCalendarFilter('completed',this)">Concluídas</button></div>
-      <div id="calendarList"></div>
-    </main>
-    <nav class="bottom-nav"><button class="nav-button" onclick="goHome()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"/></svg></span>Início</button><button class="nav-button active"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></span>Calendário</button><button class="nav-button" onclick="openHistory()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Histórico</button><button class="nav-button" onclick="openProfile()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3"/><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"/></svg></span>Perfil</button></nav>
-  </section>
-
-  <section class="screen records-history-screen hidden" id="recordsHistoryScreen">
-    <main class="records-history-container">
-      <header class="records-history-header">
-        <h1>Histórico</h1>
-        <p>Consulte as vacinas registradas como realizadas para a criança selecionada.</p>
-      </header>
-
-      <div class="records-child-card">
-        <div><small>Criança</small><strong id="recordsChildName">-</strong></div>
-        <div class="records-count" id="recordsCount">0</div>
-      </div>
-
-      <div class="records-info">Este histórico registra informações inseridas no aplicativo e não substitui a caderneta ou o registro oficial de vacinação.</div>
-
-      <div class="records-list" id="recordsHistoryList"></div>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-button" type="button" onclick="goHome()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"/></svg></span>Início</button>
-      <button class="nav-button" type="button" onclick="openCalendar()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></span>Calendário</button>
-      <button class="nav-button active" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Histórico</button>
-      <button class="nav-button" type="button" onclick="openProfile()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3"/><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"/></svg></span>Perfil</button>
-    </nav>
-  </section>
-
-  <section class="screen children-screen hidden" id="childrenScreen">
-    <main class="children-container">
-      <div class="children-top">
-        <button class="detail-back" type="button" onclick="goHome()">‹</button>
-        <div class="children-top-text"><small>Perfis vinculados</small><strong>Minhas crianças</strong></div>
-      </div>
-      <p class="children-intro">Selecione a criança que deseja acompanhar ou cadastre uma nova criança.</p>
-      <div class="children-list" id="childrenList"></div>
-      <button class="children-add-btn" type="button" onclick="startAddChild()">+ Adicionar criança</button>
-    </main>
-    <nav class="bottom-nav">
-      <button class="nav-button" type="button" onclick="goHome()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"/></svg></span>Início</button>
-      <button class="nav-button" type="button" onclick="openCalendar()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></span>Calendário</button>
-      <button class="nav-button" type="button" onclick="openHistory()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Histórico</button>
-      <button class="nav-button" type="button" onclick="openProfile()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3"/><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"/></svg></span>Perfil</button>
-    </nav>
-  </section>
-
-  <section class="screen linked-screen hidden" id="linkedResponsiblesScreen">
-    <main class="linked-container">
-      <div class="linked-top">
-        <button class="detail-back" type="button" onclick="goHome()">‹</button>
-        <div class="linked-top-text"><small>Acesso compartilhado</small><strong>Responsáveis vinculados</strong></div>
-      </div>
-
-      <div class="linked-child-card">
-        <div><small>Criança</small><strong id="linkedChildName">-</strong></div>
-        <div class="linked-count" id="linkedResponsibleCount">0</div>
-      </div>
-
-      <div class="linked-info">O primeiro responsável cadastrado é o responsável principal. Outros responsáveis recebem acesso por convite e, depois de vinculados, visualizam o mesmo calendário e histórico da criança.</div>
-
-      <div class="linked-section-title">Com acesso</div>
-      <div class="linked-list" id="linkedResponsibleList"></div>
-
-      <div class="linked-section-title">Convites pendentes</div>
-      <div class="invite-list" id="pendingInviteList"></div>
-
-      <button class="linked-add-btn" type="button" onclick="openInviteResponsible()">+ Convidar responsável</button>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-button" type="button" onclick="goHome()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"/></svg></span>Início</button>
-      <button class="nav-button" type="button" onclick="openCalendar()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></span>Calendário</button>
-      <button class="nav-button" type="button" onclick="openHistory()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Histórico</button>
-      <button class="nav-button" type="button" onclick="openProfile()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3"/><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"/></svg></span>Perfil</button>
-    </nav>
-  </section>
-
-  <section class="screen invite-screen hidden" id="inviteResponsibleScreen">
-    <main class="invite-container">
-      <div class="invite-top">
-        <button class="detail-back" type="button" onclick="openLinkedResponsibles()">‹</button>
-        <div class="invite-top-text"><small>Novo acesso</small><strong>Convidar responsável</strong></div>
-      </div>
-
-      <div class="invite-note">Informe o e-mail da pessoa que deverá receber acesso. O convite ficará disponível para essa conta quando ela entrar no app com o Google.</div>
-
-      <form class="form" id="inviteResponsibleForm" novalidate>
-        <div class="field-group">
-          <label for="inviteResponsibleEmail">E-mail do responsável</label>
-          <input class="input" id="inviteResponsibleEmail" type="email" placeholder="responsavel@exemplo.com">
-          <span class="field-error" id="inviteResponsibleEmailError">Informe um e-mail válido que ainda não esteja vinculado ou com convite pendente.</span>
-        </div>
-        <button class="primary-btn" id="sendInviteButton" type="submit" disabled>Criar convite</button>
-      </form>
-
-      <div class="invite-result hidden" id="inviteResult">
-        <small>Convite criado</small>
-        <p id="generatedInviteEmail">-</p>
-        <p style="margin-top:8px">Quando a pessoa entrar no app com esse e-mail, poderá aceitar o convite e acessar a mesma criança, calendário e histórico.</p>
-      </div>
-    </main>
-  </section>
-
-
-  <section class="screen profile-screen hidden" id="profileScreen">
-    <main class="profile-container">
-      <header class="profile-header">
-        <div class="profile-header-text"><small>Minha conta</small><h1>Perfil e configurações</h1></div>
-        <div class="profile-avatar" id="profilePageInitial">R</div>
-      </header>
-
-      <div class="profile-card">
-        <div class="profile-user-row">
-          <div class="profile-user-main"><strong id="profilePageName">Responsável</strong><span id="profilePageEmail">-</span></div>
-          <button class="secondary-btn" style="width:auto;min-height:40px;margin:0;padding:0 14px" type="button" onclick="openProfileEdit()">Editar</button>
-        </div>
-      </div>
-
-      <div class="profile-card" id="profileDataCard">
-        <div class="profile-card-title">Dados pessoais</div>
-        <div class="profile-field"><span class="profile-field-label">CPF</span><span class="profile-field-value" id="profileCpf">-</span></div>
-        <div class="profile-field"><span class="profile-field-label">Telefone</span><span class="profile-field-value" id="profilePhone">-</span></div>
-        <div class="profile-field"><span class="profile-field-label">Endereço</span><span class="profile-field-value" id="profileAddress">-</span></div>
-      </div>
-
-      <div class="profile-card hidden" id="profileEditCard">
-        <div class="profile-card-title">Editar dados</div>
-        <form class="form" id="profileEditForm" novalidate style="max-width:none">
-          <div class="field-group"><label for="profileEditName">Nome completo</label><input class="input" id="profileEditName" type="text"><span class="field-error" id="profileEditNameError">Informe nome e sobrenome válidos.</span></div>
-          <div class="field-group"><label for="profileEditEmail">E-mail</label><input class="input profile-readonly" id="profileEditEmail" type="email" readonly></div>
-          <div class="field-group"><label for="profileEditCpf">CPF</label><input class="input profile-readonly" id="profileEditCpf" type="text" readonly></div>
-          <div class="field-group"><label for="profileEditPhone">Telefone</label><input class="input" id="profileEditPhone" type="tel"><span class="field-error" id="profileEditPhoneError">Informe um telefone válido.</span></div>
-          <div class="field-group"><label for="profileEditAddress">Endereço</label><input class="input" id="profileEditAddress" type="text"><span class="field-error" id="profileEditAddressError">Informe um endereço válido.</span></div>
-          <div class="profile-edit-actions"><button class="secondary-btn" type="button" onclick="cancelProfileEdit()">Cancelar</button><button class="primary-btn" id="saveProfileButton" type="submit">Salvar alterações</button></div>
-        </form>
-        <div class="profile-note">E-mail e CPF são mantidos somente para visualização. O e-mail é vinculado à identidade autenticada e alterações de identidade exigem validação segura.</div>
-      </div>
-
-      <div class="profile-card">
-        <div class="profile-card-title">Notificações</div>
-        <div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembrete da próxima vacina</strong><span>Preparar aviso um dia antes da data prevista.</span></div><label class="switch"><input id="notificationTomorrow" type="checkbox" onchange="saveProfileSettings()"><span class="slider"></span></label></div>
-        <div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembretes de atraso</strong><span>Manter lembretes para doses registradas como atrasadas.</span></div><label class="switch"><input id="notificationLate" type="checkbox" onchange="saveProfileSettings()"><span class="slider"></span></label></div>
-      </div>
-
-      <div class="profile-card">
-        <div class="profile-card-title">Conta e acesso</div>
-        <button class="profile-action" type="button" onclick="openChildren()"><span>Minhas crianças</span><span>›</span></button>
-        <button class="profile-action" type="button" onclick="openLinkedResponsibles()"><span>Responsáveis vinculados</span><span>›</span></button>
-      </div>
-
-      <div class="profile-card">
-        <div class="profile-card-title">Acompanhamento</div>
-        <button class="profile-action" type="button" onclick="openNotificationCenter()"><span>Central de notificações</span><span>›</span></button>
-        <button class="profile-action" type="button" onclick="openConsistencyReview()"><span>Revisar consistência das doses</span><span>›</span></button>
-      </div>
-
-      <div class="profile-card">
-        <div class="profile-card-title">Administração</div>
-        <button class="profile-action hidden" id="adminProfileButton" type="button" onclick="openAdmin()"><span>Área administrativa</span><span>›</span></button>
-      </div>
-
-      <div class="profile-card">
-        <div class="profile-card-title">Informações e privacidade</div>
-        <button class="profile-action" type="button" onclick="openLegal('terms')"><span>Termos de Uso</span><span>›</span></button>
-        <button class="profile-action" type="button" onclick="openLegal('privacy')"><span>Política de Privacidade</span><span>›</span></button>
-        <button class="profile-action" type="button" onclick="openLegal('about')"><span>Sobre o aplicativo</span><span>›</span></button>
-      </div>
-
-      <button class="danger-btn" type="button" onclick="logoutApp()">Sair da conta</button>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-button" type="button" onclick="goHome()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"/></svg></span>Início</button>
-      <button class="nav-button" type="button" onclick="openCalendar()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></span>Calendário</button>
-      <button class="nav-button" type="button" onclick="openHistory()"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Histórico</button>
-      <button class="nav-button active" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3"/><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"/></svg></span>Perfil</button>
-    </nav>
-  </section>
-
-  <div class="legal-modal hidden" id="legalModal">
-    <div class="legal-sheet">
-      <div class="legal-sheet-top"><h2 id="legalTitle">Informação</h2><button class="legal-close" type="button" onclick="closeLegal()">×</button></div>
-      <div id="legalContent"></div>
-    </div>
-  </div>
-
-  <section class="screen detail-screen hidden" id="vaccineDetailScreen">
-    <main class="detail-container">
-      <div class="detail-top"><button class="detail-back" type="button" onclick="backToCalendar()">‹</button><div class="detail-top-text"><small>Detalhes</small><strong id="detailChildName">-</strong></div></div>
-      <div class="detail-hero"><div class="detail-status-row"><div class="detail-status-label">Vacina</div><div class="detail-status" id="detailStatus">-</div></div><div class="detail-vaccine-name" id="detailVaccineName">-</div><div class="detail-dose" id="detailDose">-</div></div>
-      <div class="detail-alert hidden" id="detailAlert"></div>
-      <div class="detail-grid"><div class="detail-info-card"><small>Idade indicada</small><strong id="detailAge">-</strong></div><div class="detail-info-card"><small>Data prevista</small><strong id="detailDate">-</strong></div><div class="detail-info-card"><small>Tipo</small><strong id="detailType">-</strong></div><div class="detail-info-card"><small>Aplicação</small><strong id="detailApplicationDate">-</strong></div></div>
-      <div class="detail-section"><div class="detail-section-title">Doenças prevenidas</div><div class="detail-section-text" id="detailDiseases">-</div></div>
-      <div class="detail-section"><div class="detail-section-title">Observações</div><div class="detail-section-text" id="detailNotes">-</div></div>
-      <div class="detail-actions"><button class="primary-btn" type="button" id="detailCompleteButton" onclick="openCompletionScreen()">Marcar como realizada</button><button class="secondary-btn hidden" type="button" id="detailEditButton" onclick="openEditVaccineRecord()">Editar registro</button></div>
-    </main>
-  </section>
-
-
-  <section class="screen completion-screen hidden" id="completionScreen">
-    <main class="completion-container">
-      <div class="completion-top">
-        <button class="detail-back" type="button" onclick="backToVaccineDetail()">‹</button>
-        <div class="completion-heading"><small>Confirmar aplicação</small><strong id="completionChildName">-</strong></div>
-      </div>
-
-      <div class="completion-summary">
-        <small>Vacina selecionada</small>
-        <h2 id="completionVaccineName">-</h2>
-        <p id="completionDose">-</p>
-        <div class="completion-info-grid">
-          <div class="completion-info"><small>Data prevista</small><strong id="completionExpectedDate">-</strong></div>
-          <div class="completion-info"><small>Idade indicada</small><strong id="completionAge">-</strong></div>
-        </div>
-      </div>
-
-      <form class="completion-form" id="completionForm" novalidate>
-        <div class="field-group">
-          <label for="applicationDate">Data real da aplicação</label>
-          <input class="input" id="applicationDate" type="date">
-          <label class="history-unknown-date"><input id="applicationDateUnknown" type="checkbox">Não sei a data da aplicação</label>
-          <span class="field-error" id="applicationDateError">Informe uma data válida, que não seja futura nem anterior ao nascimento da criança, ou marque “Não sei a data da aplicação”.</span>
-        </div>
-
-        <div class="completion-help">Quando a data for conhecida, ela ficará registrada no histórico. Se você não souber a data, o sistema registrará apenas que a dose foi realizada, sem inventar ou estimar uma data de aplicação.</div>
-
-        <label class="confirmation-box">
-          <input id="completionConfirm" type="checkbox">
-          <span>Confirmo que esta vacina foi realizada e que as informações acima estão corretas.</span>
-        </label>
-
-        <button class="primary-btn" id="saveCompletionButton" type="submit" disabled>Confirmar vacina realizada</button>
-      </form>
-
-      <div class="completion-success hidden" id="completionSuccess">Vacina registrada como realizada.</div>
-    </main>
-  </section>
-
-
-  <!-- REVISÃO DE CONSISTÊNCIA -->
-  <section class="screen feature-screen hidden" id="consistencyScreen">
-    <main class="feature-container">
-      <div class="feature-top"><button class="detail-back" type="button" onclick="openProfile()">‹</button><div class="feature-heading"><small>Revisão</small><strong>Consistência das doses</strong></div></div>
-      <div class="warning-panel">Esta verificação procura registros em que uma dose posterior foi marcada como concluída enquanto uma dose anterior da mesma sequência não consta como concluída. Ela não substitui avaliação clínica.</div>
-      <div id="consistencyList"></div>
-    </main>
-  </section>
-
-  <!-- EDITAR REGISTRO -->
-  <section class="screen feature-screen hidden" id="editRecordScreen">
-    <main class="feature-container">
-      <div class="feature-top"><button class="detail-back" type="button" onclick="backToVaccineDetail()">‹</button><div class="feature-heading"><small>Registro realizado</small><strong>Editar vacina</strong></div></div>
-      <div class="feature-card"><h3 id="editRecordVaccineName">-</h3><p id="editRecordDose">-</p></div>
-      <form class="form" id="editRecordForm" novalidate style="max-width:none">
-        <div class="field-group"><label for="editApplicationDate">Data real da aplicação</label><input class="input" id="editApplicationDate" type="date"><label class="history-unknown-date"><input id="editApplicationDateUnknown" type="checkbox">Não sei a data da aplicação</label><span class="field-error" id="editApplicationDateError">Informe uma data válida ou marque “Não sei a data da aplicação”.</span></div>
-        <div class="profile-note">Se a data for desconhecida, o histórico continuará mostrando a dose como concluída, mas sem atribuir uma data estimada.</div>
-        <button class="primary-btn" id="saveEditRecordButton" type="submit">Salvar correção</button>
-      </form>
-      <button class="danger-btn" style="margin-top:12px" type="button" onclick="undoVaccineCompletion()">Desfazer marcação de realizada</button>
-      <div class="profile-note">Ao desfazer, o aplicativo recalcula o status da dose pela data prevista. O registro de auditoria da alteração é preservado.</div>
-    </main>
-  </section>
-
-  <!-- CENTRAL DE NOTIFICAÇÕES -->
-  <section class="screen feature-screen hidden" id="notificationScreen">
-    <main class="feature-container">
-      <div class="feature-top"><button class="detail-back" type="button" onclick="openProfile()">‹</button><div class="feature-heading"><small>Lembretes</small><strong>Central de notificações</strong></div></div>
-      <div class="feature-card">
-        <h3>Notificações do dispositivo</h3>
-        <p>No momento, os lembretes são verificados quando o aplicativo é aberto. O envio em segundo plano será ativado na etapa de PWA e notificações push.</p>
-        <div class="compact-actions"><button class="secondary-btn" type="button" onclick="requestNotificationPermission()">Permitir no navegador</button><button class="primary-btn" type="button" onclick="refreshNotifications(true)">Verificar agora</button></div>
-      </div>
-      <div id="notificationList"></div>
-    </main>
-  </section>
-
-  <!-- ADMINISTRAÇÃO -->
-  <section class="screen feature-screen hidden" id="adminScreen">
-    <main class="feature-container">
-      <div class="feature-top"><button class="detail-back" type="button" onclick="openProfile()">‹</button><div class="feature-heading"><small>Configuração</small><strong>Área administrativa</strong></div></div>
-      <div class="integration-box">Acesso restrito a administradores. As alterações de calendário, feriados e auditoria abaixo são sincronizadas com o Supabase e protegidas pelas regras de acesso do banco.</div>
-
-      <div class="section-label">Calendário ativo</div>
-      <div class="feature-card"><div id="adminVaccineList" class="admin-list"></div></div>
-
-      <div class="section-label">Feriados e dias sem atendimento</div>
-      <div class="feature-card">
-        <form id="holidayForm" class="holiday-form">
-          <input class="input" id="holidayDate" type="date" required>
-          <input class="input" id="holidayName" type="text" placeholder="Nome da data" required>
-          <select class="input" id="holidayType" required>
-            <option value="holiday">Feriado</option>
-            <option value="closure">Dia sem atendimento</option>
-            <option value="working_exception">Atendimento excepcional</option>
-          </select>
-          <select class="input" id="holidayScope" required>
-            <option value="unit">UAPS</option>
-            <option value="municipal">Municipal</option>
-            <option value="state">Estadual</option>
-            <option value="national">Nacional</option>
-          </select>
-          <input class="input full" id="holidayNotes" type="text" placeholder="Observação opcional">
-          <button class="primary-btn" type="submit">Adicionar data</button>
-        </form>
-        <div id="holidayList" style="margin-top:12px"></div>
-      </div>
-
-      <div class="section-label">Auditoria</div>
-      <div class="feature-card"><div id="auditList"></div></div>
-    </main>
-  </section>
-
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
+<nav class="bottom-nav"><button class="nav-button active"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"></path></svg></span>Início</button><button class="nav-button" onclick="openCalendar()"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><path d="M8 12h3M13 12h3M8 16h3M13 16h3"></path></svg></span>Calendário</button><button class="nav-button" onclick="openHistory()"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>Histórico</button><button class="nav-button" onclick="openProfile()"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"></path></svg></span>Perfil</button></nav>
+</section>
+<section class="screen calendar-screen hidden" id="calendarScreen">
+<main class="calendar-container">
+<header class="calendar-header"><h1>Calendário vacinal</h1><p>Acompanhe as doses previstas, realizadas e que precisam de atenção.</p></header>
+<div class="calendar-child"><div><small>Criança</small><strong id="calendarChildName">-</strong></div><div class="calendar-child-age" id="calendarChildAge">-</div></div>
+<div class="filter-scroll"><button class="filter-btn active" data-filter="all" onclick="setCalendarFilter('all',this)">Todas</button><button class="filter-btn" onclick="setCalendarFilter('late',this)">Atrasadas</button><button class="filter-btn" onclick="setCalendarFilter('upcoming',this)">Próximas</button><button class="filter-btn" onclick="setCalendarFilter('completed',this)">Concluídas</button></div>
+<div id="calendarList"></div>
+</main>
+<nav class="bottom-nav"><button class="nav-button" onclick="goHome()"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"></path></svg></span>Início</button><button class="nav-button active"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><path d="M8 12h3M13 12h3M8 16h3M13 16h3"></path></svg></span>Calendário</button><button class="nav-button" onclick="openHistory()"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>Histórico</button><button class="nav-button" onclick="openProfile()"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"></path></svg></span>Perfil</button></nav>
+</section>
+<section class="screen records-history-screen hidden" id="recordsHistoryScreen">
+<main class="records-history-container">
+<header class="records-history-header">
+<h1>Histórico</h1>
+<p>Consulte as vacinas registradas como realizadas para a criança selecionada.</p>
+</header>
+<div class="records-child-card">
+<div><small>Criança</small><strong id="recordsChildName">-</strong></div>
+<div class="records-count" id="recordsCount">0</div>
+</div>
+<div class="records-info">Este histórico registra informações inseridas no aplicativo e não substitui a caderneta ou o registro oficial de vacinação.</div>
+<div class="records-list" id="recordsHistoryList"></div>
+</main>
+<nav class="bottom-nav">
+<button class="nav-button" onclick="goHome()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"></path></svg></span>Início</button>
+<button class="nav-button" onclick="openCalendar()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><path d="M8 12h3M13 12h3M8 16h3M13 16h3"></path></svg></span>Calendário</button>
+<button class="nav-button active" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>Histórico</button>
+<button class="nav-button" onclick="openProfile()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"></path></svg></span>Perfil</button>
+</nav>
+</section>
+<section class="screen children-screen hidden" id="childrenScreen">
+<main class="children-container">
+<div class="children-top">
+<button class="detail-back" onclick="goHome()" type="button">‹</button>
+<div class="children-top-text"><small>Perfis vinculados</small><strong>Minhas crianças</strong></div>
+</div>
+<p class="children-intro">Selecione a criança que deseja acompanhar ou cadastre uma nova criança.</p>
+<div class="children-list" id="childrenList"></div>
+<button class="children-add-btn" onclick="startAddChild()" type="button">+ Adicionar criança</button>
+</main>
+<nav class="bottom-nav">
+<button class="nav-button" onclick="goHome()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"></path></svg></span>Início</button>
+<button class="nav-button" onclick="openCalendar()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><path d="M8 12h3M13 12h3M8 16h3M13 16h3"></path></svg></span>Calendário</button>
+<button class="nav-button" onclick="openHistory()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>Histórico</button>
+<button class="nav-button" onclick="openProfile()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"></path></svg></span>Perfil</button>
+</nav>
+</section>
+<section class="screen linked-screen hidden" id="linkedResponsiblesScreen">
+<main class="linked-container">
+<div class="linked-top">
+<button class="detail-back" onclick="goHome()" type="button">‹</button>
+<div class="linked-top-text"><small>Acesso compartilhado</small><strong>Responsáveis vinculados</strong></div>
+</div>
+<div class="linked-child-card">
+<div><small>Criança</small><strong id="linkedChildName">-</strong></div>
+<div class="linked-count" id="linkedResponsibleCount">0</div>
+</div>
+<div class="linked-info">O primeiro responsável cadastrado é o responsável principal. Outros responsáveis recebem acesso por convite e, depois de vinculados, visualizam o mesmo calendário e histórico da criança.</div>
+<div class="linked-section-title">Com acesso</div>
+<div class="linked-list" id="linkedResponsibleList"></div>
+<div class="linked-section-title">Convites pendentes</div>
+<div class="invite-list" id="pendingInviteList"></div>
+<button class="linked-add-btn" onclick="openInviteResponsible()" type="button">+ Convidar responsável</button>
+</main>
+<nav class="bottom-nav">
+<button class="nav-button" onclick="goHome()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"></path></svg></span>Início</button>
+<button class="nav-button" onclick="openCalendar()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><path d="M8 12h3M13 12h3M8 16h3M13 16h3"></path></svg></span>Calendário</button>
+<button class="nav-button" onclick="openHistory()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>Histórico</button>
+<button class="nav-button" onclick="openProfile()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"></path></svg></span>Perfil</button>
+</nav>
+</section>
+<section class="screen invite-screen hidden" id="inviteResponsibleScreen">
+<main class="invite-container">
+<div class="invite-top">
+<button class="detail-back" onclick="openLinkedResponsibles()" type="button">‹</button>
+<div class="invite-top-text"><small>Novo acesso</small><strong>Convidar responsável</strong></div>
+</div>
+<div class="invite-note">Informe o e-mail da pessoa que deverá receber acesso. O convite ficará disponível para essa conta quando ela entrar no app com o Google.</div>
+<form class="form" id="inviteResponsibleForm" novalidate="">
+<div class="field-group">
+<label for="inviteResponsibleEmail">E-mail do responsável</label>
+<input class="input" id="inviteResponsibleEmail" placeholder="responsavel@exemplo.com" type="email"/>
+<span class="field-error" id="inviteResponsibleEmailError">Informe um e-mail válido que ainda não esteja vinculado ou com convite pendente.</span>
+</div>
+<button class="primary-btn" disabled="" id="sendInviteButton" type="submit">Criar convite</button>
+</form>
+<div class="invite-result hidden" id="inviteResult">
+<small>Convite criado</small>
+<p id="generatedInviteEmail">-</p>
+<p style="margin-top:8px">Quando a pessoa entrar no app com esse e-mail, poderá aceitar o convite e acessar a mesma criança, calendário e histórico.</p>
+</div>
+</main>
+</section>
+<section class="screen profile-screen hidden" id="profileScreen">
+<main class="profile-container">
+<header class="profile-header">
+<div class="profile-header-text"><small>Minha conta</small><h1>Perfil e configurações</h1></div>
+<div class="profile-avatar" id="profilePageInitial">R</div>
+</header>
+<div class="profile-card">
+<div class="profile-user-row">
+<div class="profile-user-main"><strong id="profilePageName">Responsável</strong><span id="profilePageEmail">-</span></div>
+<button class="secondary-btn" onclick="openProfileEdit()" style="width:auto;min-height:40px;margin:0;padding:0 14px" type="button">Editar</button>
+</div>
+</div>
+<div class="profile-card" id="profileDataCard">
+<div class="profile-card-title">Dados pessoais</div>
+<div class="profile-field"><span class="profile-field-label">CPF</span><span class="profile-field-value" id="profileCpf">-</span></div>
+<div class="profile-field"><span class="profile-field-label">Telefone</span><span class="profile-field-value" id="profilePhone">-</span></div>
+<div class="profile-field"><span class="profile-field-label">Endereço</span><span class="profile-field-value" id="profileAddress">-</span></div>
+</div>
+<div class="profile-card hidden" id="profileEditCard">
+<div class="profile-card-title">Editar dados</div>
+<form class="form" id="profileEditForm" novalidate="" style="max-width:none">
+<div class="field-group"><label for="profileEditName">Nome completo</label><input class="input" id="profileEditName" type="text"/><span class="field-error" id="profileEditNameError">Informe nome e sobrenome válidos.</span></div>
+<div class="field-group"><label for="profileEditEmail">E-mail</label><input class="input profile-readonly" id="profileEditEmail" readonly="" type="email"/></div>
+<div class="field-group"><label for="profileEditCpf">CPF</label><input class="input profile-readonly" id="profileEditCpf" readonly="" type="text"/></div>
+<div class="field-group"><label for="profileEditPhone">Telefone</label><input class="input" id="profileEditPhone" type="tel"/><span class="field-error" id="profileEditPhoneError">Informe um telefone válido.</span></div>
+<div class="field-group"><label for="profileEditAddress">Endereço</label><input class="input" id="profileEditAddress" type="text"/><span class="field-error" id="profileEditAddressError">Informe um endereço válido.</span></div>
+<div class="profile-edit-actions"><button class="secondary-btn" onclick="cancelProfileEdit()" type="button">Cancelar</button><button class="primary-btn" id="saveProfileButton" type="submit">Salvar alterações</button></div>
+</form>
+<div class="profile-note">E-mail e CPF são mantidos somente para visualização. O e-mail é vinculado à identidade autenticada e alterações de identidade exigem validação segura.</div>
+</div>
+<div class="profile-card">
+<div class="profile-card-title">Notificações</div>
+<div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembrete da próxima vacina</strong><span>Preparar aviso um dia antes da data prevista.</span></div><label class="switch"><input id="notificationTomorrow" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
+<div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembretes de atraso</strong><span>Manter lembretes para doses registradas como atrasadas.</span></div><label class="switch"><input id="notificationLate" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
+</div>
+<div class="profile-card">
+<div class="profile-card-title">Conta e acesso</div>
+<button class="profile-action" onclick="openChildren()" type="button"><span>Minhas crianças</span><span>›</span></button>
+<button class="profile-action" onclick="openLinkedResponsibles()" type="button"><span>Responsáveis vinculados</span><span>›</span></button>
+</div>
+<div class="profile-card">
+<div class="profile-card-title">Acompanhamento</div>
+<button class="profile-action" onclick="openNotificationCenter()" type="button"><span>Central de notificações</span><span>›</span></button>
+<button class="profile-action" onclick="openConsistencyReview()" type="button"><span>Revisar consistência das doses</span><span>›</span></button>
+</div>
+<div class="profile-card">
+<div class="profile-card-title">Administração</div>
+<button class="profile-action hidden" id="adminProfileButton" onclick="openAdmin()" type="button"><span>Área administrativa</span><span>›</span></button>
+</div>
+<div class="profile-card">
+<div class="profile-card-title">Informações e privacidade</div>
+<button class="profile-action" onclick="openLegal('terms')" type="button"><span>Termos de Uso</span><span>›</span></button>
+<button class="profile-action" onclick="openLegal('privacy')" type="button"><span>Política de Privacidade</span><span>›</span></button>
+<button class="profile-action" onclick="openLegal('about')" type="button"><span>Sobre o aplicativo</span><span>›</span></button>
+</div>
+<button class="danger-btn" onclick="logoutApp()" type="button">Sair da conta</button>
+</main>
+<nav class="bottom-nav">
+<button class="nav-button" onclick="goHome()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V20h-5.1v-5.4H9.1V20H4v-9.3Z"></path></svg></span>Início</button>
+<button class="nav-button" onclick="openCalendar()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><path d="M6 4v2M18 4v2M4.5 8.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><path d="M8 12h3M13 12h3M8 16h3M13 16h3"></path></svg></span>Calendário</button>
+<button class="nav-button" onclick="openHistory()" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>Histórico</button>
+<button class="nav-button active" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"></path></svg></span>Perfil</button>
+</nav>
+</section>
+<div class="legal-modal hidden" id="legalModal">
+<div class="legal-sheet">
+<div class="legal-sheet-top"><h2 id="legalTitle">Informação</h2><button class="legal-close" onclick="closeLegal()" type="button">×</button></div>
+<div id="legalContent"></div>
+</div>
+</div>
+<section class="screen detail-screen hidden" id="vaccineDetailScreen">
+<main class="detail-container">
+<div class="detail-top"><button class="detail-back" onclick="backToCalendar()" type="button">‹</button><div class="detail-top-text"><small>Detalhes</small><strong id="detailChildName">-</strong></div></div>
+<div class="detail-hero"><div class="detail-status-row"><div class="detail-status-label">Vacina</div><div class="detail-status" id="detailStatus">-</div></div><div class="detail-vaccine-name" id="detailVaccineName">-</div><div class="detail-dose" id="detailDose">-</div></div>
+<div class="detail-alert hidden" id="detailAlert"></div>
+<div class="detail-grid"><div class="detail-info-card"><small>Idade indicada</small><strong id="detailAge">-</strong></div><div class="detail-info-card"><small>Data prevista</small><strong id="detailDate">-</strong></div><div class="detail-info-card"><small>Tipo</small><strong id="detailType">-</strong></div><div class="detail-info-card"><small>Aplicação</small><strong id="detailApplicationDate">-</strong></div></div>
+<div class="detail-section"><div class="detail-section-title">Doenças prevenidas</div><div class="detail-section-text" id="detailDiseases">-</div></div>
+<div class="detail-section"><div class="detail-section-title">Observações</div><div class="detail-section-text" id="detailNotes">-</div></div>
+<div class="detail-actions"><button class="primary-btn" id="detailCompleteButton" onclick="openCompletionScreen()" type="button">Marcar como realizada</button><button class="secondary-btn hidden" id="detailEditButton" onclick="openEditVaccineRecord()" type="button">Editar registro</button></div>
+</main>
+</section>
+<section class="screen completion-screen hidden" id="completionScreen">
+<main class="completion-container">
+<div class="completion-top">
+<button class="detail-back" onclick="backToVaccineDetail()" type="button">‹</button>
+<div class="completion-heading"><small>Confirmar aplicação</small><strong id="completionChildName">-</strong></div>
+</div>
+<div class="completion-summary">
+<small>Vacina selecionada</small>
+<h2 id="completionVaccineName">-</h2>
+<p id="completionDose">-</p>
+<div class="completion-info-grid">
+<div class="completion-info"><small>Data prevista</small><strong id="completionExpectedDate">-</strong></div>
+<div class="completion-info"><small>Idade indicada</small><strong id="completionAge">-</strong></div>
+</div>
+</div>
+<form class="completion-form" id="completionForm" novalidate="">
+<div class="field-group">
+<label for="applicationDate">Data real da aplicação</label>
+<input class="input" id="applicationDate" type="date"/>
+<label class="history-unknown-date"><input id="applicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label>
+<span class="field-error" id="applicationDateError">Informe uma data válida, que não seja futura nem anterior ao nascimento da criança, ou marque “Não sei a data da aplicação”.</span>
+</div>
+<div class="completion-help">Quando a data for conhecida, ela ficará registrada no histórico. Se você não souber a data, o sistema registrará apenas que a dose foi realizada, sem inventar ou estimar uma data de aplicação.</div>
+<label class="confirmation-box">
+<input id="completionConfirm" type="checkbox"/>
+<span>Confirmo que esta vacina foi realizada e que as informações acima estão corretas.</span>
+</label>
+<button class="primary-btn" disabled="" id="saveCompletionButton" type="submit">Confirmar vacina realizada</button>
+</form>
+<div class="completion-success hidden" id="completionSuccess">Vacina registrada como realizada.</div>
+</main>
+</section>
+<!-- REVISÃO DE CONSISTÊNCIA -->
+<section class="screen feature-screen hidden" id="consistencyScreen">
+<main class="feature-container">
+<div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Revisão</small><strong>Consistência das doses</strong></div></div>
+<div class="warning-panel">Esta verificação procura registros em que uma dose posterior foi marcada como concluída enquanto uma dose anterior da mesma sequência não consta como concluída. Ela não substitui avaliação clínica.</div>
+<div id="consistencyList"></div>
+</main>
+</section>
+<!-- EDITAR REGISTRO -->
+<section class="screen feature-screen hidden" id="editRecordScreen">
+<main class="feature-container">
+<div class="feature-top"><button class="detail-back" onclick="backToVaccineDetail()" type="button">‹</button><div class="feature-heading"><small>Registro realizado</small><strong>Editar vacina</strong></div></div>
+<div class="feature-card"><h3 id="editRecordVaccineName">-</h3><p id="editRecordDose">-</p></div>
+<form class="form" id="editRecordForm" novalidate="" style="max-width:none">
+<div class="field-group"><label for="editApplicationDate">Data real da aplicação</label><input class="input" id="editApplicationDate" type="date"/><label class="history-unknown-date"><input id="editApplicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label><span class="field-error" id="editApplicationDateError">Informe uma data válida ou marque “Não sei a data da aplicação”.</span></div>
+<div class="profile-note">Se a data for desconhecida, o histórico continuará mostrando a dose como concluída, mas sem atribuir uma data estimada.</div>
+<button class="primary-btn" id="saveEditRecordButton" type="submit">Salvar correção</button>
+</form>
+<button class="danger-btn" onclick="undoVaccineCompletion()" style="margin-top:12px" type="button">Desfazer marcação de realizada</button>
+<div class="profile-note">Ao desfazer, o aplicativo recalcula o status da dose pela data prevista. O registro de auditoria da alteração é preservado.</div>
+</main>
+</section>
+<!-- CENTRAL DE NOTIFICAÇÕES -->
+<section class="screen feature-screen hidden" id="notificationScreen">
+<main class="feature-container">
+<div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Lembretes</small><strong>Central de notificações</strong></div></div>
+<div class="feature-card">
+<h3>Notificações do dispositivo</h3>
+<p>No momento, os lembretes são verificados quando o aplicativo é aberto. O envio em segundo plano será ativado na etapa de PWA e notificações push.</p>
+<div class="compact-actions"><button class="secondary-btn" onclick="requestNotificationPermission()" type="button">Permitir no navegador</button><button class="primary-btn" onclick="refreshNotifications(true)" type="button">Verificar agora</button></div>
+</div>
+<div id="notificationList"></div>
+</main>
+</section>
+<!-- ADMINISTRAÇÃO -->
+<section class="screen feature-screen hidden" id="adminScreen">
+<main class="feature-container">
+<div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Configuração</small><strong>Área administrativa</strong></div></div>
+<div class="integration-box">Acesso restrito a administradores. As alterações de calendário, feriados e auditoria abaixo são sincronizadas com o Supabase e protegidas pelas regras de acesso do banco.</div>
+<div class="section-label">Calendário ativo</div>
+<div class="feature-card"><div class="admin-list" id="adminVaccineList"></div></div>
+<div class="section-label">Feriados e dias sem atendimento</div>
+<div class="feature-card">
+<form class="holiday-form" id="holidayForm">
+<input class="input" id="holidayDate" required="" type="date"/>
+<input class="input" id="holidayName" placeholder="Nome da data" required="" type="text"/>
+<select class="input" id="holidayType" required="">
+<option value="holiday">Feriado</option>
+<option value="closure">Dia sem atendimento</option>
+<option value="working_exception">Atendimento excepcional</option>
+</select>
+<select class="input" id="holidayScope" required="">
+<option value="unit">UAPS</option>
+<option value="municipal">Municipal</option>
+<option value="state">Estadual</option>
+<option value="national">Nacional</option>
+</select>
+<input class="input full" id="holidayNotes" placeholder="Observação opcional" type="text"/>
+<button class="primary-btn" type="submit">Adicionar data</button>
+</form>
+<div id="holidayList" style="margin-top:12px"></div>
+</div>
+<div class="section-label">Auditoria</div>
+<div class="feature-card"><div id="auditList"></div></div>
+</main>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
     const splashScreen=document.getElementById('splashScreen');
     const loginScreen=document.getElementById('loginScreen');
     const responsibleScreen=document.getElementById('responsibleScreen');
