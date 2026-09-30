@@ -1220,9 +1220,10 @@
     width:100%;
     max-width:480px;
     min-height:100dvh;
+    height:100dvh;
     margin:0 auto;
     overflow:hidden;
-    padding:calc(22px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom));
+    padding:calc(20px + env(safe-area-inset-top)) 20px 0;
     display:flex;
     flex-direction:column;
     isolation:isolate;
@@ -1234,9 +1235,9 @@
   .vacinsus-decor{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
   .vacinsus-decor svg{width:100%;height:100%;display:block}
   .vacinsus-watermark{
-    position:absolute;z-index:-1;left:30px;right:30px;top:345px;height:120px;
+    position:absolute;z-index:-1;left:28px;right:28px;top:36%;height:150px;
     display:grid;grid-template-columns:repeat(2,1fr);align-items:center;justify-items:center;
-    color:#FFFFFF;font-size:31px;font-weight:900;letter-spacing:.06em;opacity:.055;transform:rotate(-7deg);pointer-events:none
+    color:#FFFFFF;font-size:31px;font-weight:900;letter-spacing:.06em;opacity:.05;transform:rotate(-7deg);pointer-events:none
   }
   .vacinsus-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;min-height:86px;position:relative;z-index:2}
   .vacinsus-mascot{
@@ -1257,7 +1258,27 @@
   .vacinsus-copy h1{margin:0 0 8px;color:#FFFFFF!important;font-size:31px!important;line-height:1.04;font-weight:820;letter-spacing:-.04em;text-shadow:0 3px 12px rgba(29,37,24,.12)}
   .vacinsus-copy p{margin:0;color:#D5DBCF!important;font-size:13.5px;line-height:1.52;font-weight:500}
 
-  .vacinsus-login-actions{position:relative;z-index:3;margin-top:25px;width:100%;display:flex;flex-direction:column;gap:14px}
+  .vacinsus-login-actions{
+    position:relative;z-index:3;
+    flex:1 1 auto;
+    min-height:180px;
+    width:100%;
+    margin:0;
+    padding:16px 0 12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:13px
+  }
+  .vacinsus-support-copy{
+    margin:0 0 1px;
+    text-align:center;
+    color:#D5DBCF;
+    font-size:11.5px;
+    line-height:1.45;
+    font-weight:650;
+    letter-spacing:.01em
+  }
   .vacinsus-google-btn{
     width:100%;min-height:58px;padding:0 20px;border:0!important;border-radius:17px!important;
     display:flex;align-items:center;justify-content:center;gap:13px;
@@ -1273,27 +1294,53 @@
     display:inline;padding:0;border:0;background:transparent;color:#FFFFFF!important;font:inherit;font-weight:750;text-decoration:underline;text-underline-offset:2px;cursor:pointer
   }
 
-  .vacinsus-footer-scene{position:absolute;z-index:1;left:0;right:0;bottom:39px;height:min(38vh,335px);pointer-events:none;overflow:hidden}
-  .vacinsus-footer-scene svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 16px rgba(28,35,23,.16))}
-  .vacinsus-other-access{
-    position:absolute;z-index:4;left:20px;right:20px;bottom:calc(12px + env(safe-area-inset-bottom));
-    min-height:50px;border:0!important;border-radius:16px!important;
-    background:rgba(255,255,255,.94)!important;color:#4A5640!important;
-    font-size:12px;font-weight:750;box-shadow:0 10px 24px rgba(28,35,23,.16)!important
+  .vacinsus-footer-scene{
+    position:relative;
+    z-index:1;
+    flex:0 0 clamp(245px,42dvh,390px);
+    width:calc(100% + 40px);
+    margin:0 -20px;
+    padding-bottom:env(safe-area-inset-bottom);
+    pointer-events:none;
+    overflow:hidden
   }
-  .vacinsus-other-access[aria-disabled="true"]{cursor:default}
+  .vacinsus-footer-scene svg{
+    width:100%;
+    height:100%;
+    display:block;
+    filter:drop-shadow(0 12px 16px rgba(28,35,23,.16))
+  }
 
   @media(max-height:760px){
-    .vacinsus-login{padding-top:calc(16px + env(safe-area-inset-top))}
-    .vacinsus-top{min-height:73px}.vacinsus-mascot{width:58px;height:58px;border-radius:18px}.vacinsus-mascot svg{width:45px;height:45px}
-    .vacinsus-copy{margin-top:2px}.vacinsus-copy h1{font-size:28px!important}.vacinsus-copy p{font-size:12px}
-    .vacinsus-login-actions{margin-top:18px}.vacinsus-google-btn{min-height:54px}.vacinsus-terms{font-size:9.5px}
-    .vacinsus-footer-scene{height:31vh;bottom:38px}
+    .vacinsus-login{padding-top:calc(14px + env(safe-area-inset-top))}
+    .vacinsus-top{min-height:68px}
+    .vacinsus-mascot{width:56px;height:56px;border-radius:17px}
+    .vacinsus-mascot svg{width:43px;height:43px}
+    .vacinsus-copy{margin-top:0}
+    .vacinsus-copy h1{font-size:27px!important;margin-bottom:5px}
+    .vacinsus-copy p{font-size:11.5px;line-height:1.42}
+    .vacinsus-login-actions{min-height:142px;padding:10px 0 8px;gap:9px}
+    .vacinsus-support-copy{font-size:10px}
+    .vacinsus-google-btn{min-height:52px}
+    .vacinsus-terms{font-size:9px;line-height:1.42}
+    .vacinsus-footer-scene{flex-basis:clamp(220px,39dvh,300px)}
+  }
+  @media(max-height:680px){
+    .vacinsus-top{min-height:62px}
+    .vacinsus-copy h1{font-size:25px!important}
+    .vacinsus-copy p{font-size:10.5px}
+    .vacinsus-login-actions{min-height:126px;padding:6px 0;gap:7px}
+    .vacinsus-support-copy{display:none}
+    .vacinsus-google-btn{min-height:48px}
+    .vacinsus-terms{font-size:8.5px}
+    .vacinsus-footer-scene{flex-basis:36dvh}
   }
   @media(max-width:360px){
-    .vacinsus-login{padding-left:16px;padding-right:16px}.vacinsus-copy h1{font-size:29px!important}
-    .vacinsus-brand{font-size:17px;padding-right:10px}.vacinsus-google-icon{left:30px}
-    .vacinsus-other-access{left:16px;right:16px}
+    .vacinsus-login{padding-left:16px;padding-right:16px}
+    .vacinsus-copy h1{font-size:29px!important}
+    .vacinsus-brand{font-size:17px;padding-right:10px}
+    .vacinsus-google-icon{left:30px}
+    .vacinsus-footer-scene{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px}
   }
 
 </style>
@@ -1890,6 +1937,7 @@
       </div>
 
       <div class="vacinsus-login-actions">
+        <p class="vacinsus-support-copy">Carteira de vacinação digital, sempre com você.</p>
         <button class="vacinsus-google-btn" type="button" onclick="loginSocial('google')" aria-label="Continuar com Google">
           <span class="vacinsus-google-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
@@ -1977,11 +2025,7 @@
           </g>
         </svg>
       </div>
-
-      <button class="vacinsus-other-access" type="button" aria-disabled="true" title="Mais opções poderão ser disponibilizadas futuramente">
-        Outras opções de acesso...
-      </button>
-    </main>
+</main>
   </section>
 
   <section class="screen standard-screen hidden" id="responsibleScreen">
