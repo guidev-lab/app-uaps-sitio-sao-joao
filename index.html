@@ -2120,291 +2120,6 @@
       line-height:1.32!important;
     }
   }
-</style><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Figtree:wght@800&amp;display=swap" rel="stylesheet"/><style id="login-clean-vacinsus-css">
-/* ===== LOGIN CLEAN VACINSUS+ ===== */
-html,body{
-  width:100%;
-  min-height:100%;
-  background:#F7F9FC!important;
-}
-body{
-  margin:0;
-  overflow-x:hidden;
-}
-
-#loginScreen.login-screen-clean{
-  min-height:100dvh!important;
-  height:100dvh!important;
-  padding:0!important;
-  background:#F7F9FC!important;
-  color:#0B1F3A!important;
-  overflow:hidden!important;
-}
-
-.login-clean-root{
-  width:100%;
-  min-height:100dvh;
-  height:100dvh;
-  display:flex;
-  flex-direction:column;
-  background:#F7F9FC;
-  color:#0B1F3A;
-}
-
-.login-clean-brand{
-  flex:0 0 auto;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:calc(18px + env(safe-area-inset-top)) 20px 14px;
-}
-
-.login-clean-logo{
-  width:40px;
-  height:40px;
-  border-radius:10px;
-  background:#1351B4;
-  color:#FFFFFF;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family:"Atkinson Hyperlegible",sans-serif;
-  font-size:24px;
-  font-weight:700;
-  line-height:1;
-}
-
-.login-clean-brand-name{
-  color:#1351B4;
-  font-family:"Figtree",sans-serif;
-  font-size:20px;
-  line-height:24px;
-  font-weight:800;
-  letter-spacing:-.02em;
-}
-
-.login-clean-hero{
-  flex:1 1 auto;
-  min-height:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:4px 20px 14px;
-}
-
-.hero-placeholder{
-  width:100%;
-  height:clamp(220px,40dvh,360px);
-  max-height:42dvh;
-  border-radius:24px;
-  background:#E8EEF7;
-  border:1px solid #D8E1EE;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  color:#44536A;
-  font-family:"Atkinson Hyperlegible",sans-serif;
-  font-size:17px;
-  line-height:26px;
-  font-weight:700;
-}
-
-.hero-placeholder span{opacity:.62}
-
-.login-clean-content{
-  flex:0 0 auto;
-  padding:0 20px calc(24px + env(safe-area-inset-bottom));
-}
-
-.login-clean-copy{margin-bottom:18px}
-
-.login-clean-copy h1{
-  margin:0 0 8px;
-  color:#0B1F3A!important;
-  font-family:"Figtree",sans-serif!important;
-  font-size:28px!important;
-  line-height:34px!important;
-  font-weight:800!important;
-  letter-spacing:-.025em!important;
-}
-
-.login-clean-copy p{
-  margin:0;
-  color:#44536A!important;
-  font-family:"Atkinson Hyperlegible",sans-serif!important;
-  font-size:17px!important;
-  line-height:26px!important;
-  font-weight:400!important;
-}
-
-.login-clean-auth{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.login-clean-help{
-  margin:0;
-  color:#44536A;
-  font-family:"Atkinson Hyperlegible",sans-serif;
-  font-size:17px;
-  line-height:26px;
-  font-weight:400;
-}
-
-.login-clean-google{
-  width:100%;
-  min-height:56px;
-  padding:0 18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  border:1px solid #747775;
-  border-radius:12px;
-  background:#FFFFFF;
-  color:#1F1F1F;
-  font-family:"Atkinson Hyperlegible",sans-serif;
-  font-size:17px;
-  line-height:26px;
-  font-weight:700;
-  box-shadow:none;
-  cursor:pointer;
-  transition:transform 120ms ease,background 120ms ease,box-shadow 120ms ease;
-  -webkit-tap-highlight-color:transparent;
-}
-
-.login-clean-google:hover{background:#FDFDFD}
-.login-clean-google:active{transform:scale(.98)}
-.login-clean-google:focus-visible{
-  outline:3px solid #FFCD07;
-  outline-offset:2px;
-}
-.login-clean-google-icon{
-  width:22px;
-  height:22px;
-  flex:0 0 auto;
-}
-
-.login-clean-terms{
-  margin:0;
-  color:#44536A;
-  font-family:"Atkinson Hyperlegible",sans-serif;
-  font-size:14px!important;
-  line-height:20px!important;
-  font-weight:400;
-}
-
-.legal-link{
-  min-height:0!important;
-  padding:0!important;
-  border:0!important;
-  background:transparent!important;
-  color:#1351B4!important;
-  font:inherit!important;
-  font-weight:700!important;
-  text-decoration:underline!important;
-  text-underline-offset:2px;
-  cursor:pointer;
-  box-shadow:none!important;
-}
-
-.legal-link:focus-visible{
-  outline:3px solid #FFCD07;
-  outline-offset:2px;
-  border-radius:3px;
-}
-
-.login-clean-footer{
-  margin-top:16px;
-  color:#44536A;
-  text-align:center;
-  font-family:"Atkinson Hyperlegible",sans-serif;
-  font-size:14px;
-  line-height:20px;
-  font-weight:400;
-}
-
-/* Force-remove every old login decorative layer visually. */
-#loginScreen .vacinsus-decor,
-#loginScreen .vacinsus-watermark,
-#loginScreen .vacinsus-footer-scene,
-#loginScreen .vacinsus-mascot,
-#loginScreen .vacinsus-brand-bubble,
-#loginScreen .vacinsus-other-access{
-  display:none!important;
-}
-
-@media(max-height:760px){
-  .login-clean-brand{
-    padding-top:calc(12px + env(safe-area-inset-top));
-    padding-bottom:10px;
-  }
-  .login-clean-hero{
-    padding-top:0;
-    padding-bottom:10px;
-  }
-  .hero-placeholder{
-    height:34dvh;
-    max-height:280px;
-  }
-  .login-clean-copy{margin-bottom:13px}
-  .login-clean-copy h1{
-    font-size:26px!important;
-    line-height:31px!important;
-  }
-  .login-clean-copy p,
-  .login-clean-help,
-  .login-clean-google{
-    font-size:16px!important;
-    line-height:24px!important;
-  }
-  .login-clean-content{
-    padding-bottom:calc(16px + env(safe-area-inset-bottom));
-  }
-  .login-clean-footer{margin-top:12px}
-}
-
-@media(max-height:680px){
-  .login-clean-brand{
-    padding-top:calc(8px + env(safe-area-inset-top));
-    padding-bottom:8px;
-  }
-  .login-clean-logo{
-    width:36px;
-    height:36px;
-  }
-  .login-clean-brand-name{font-size:18px}
-  .hero-placeholder{
-    height:29dvh;
-    min-height:150px;
-  }
-  .login-clean-copy h1{
-    font-size:24px!important;
-    line-height:29px!important;
-  }
-  .login-clean-copy p,
-  .login-clean-help{
-    font-size:15px!important;
-    line-height:22px!important;
-  }
-  .login-clean-google{min-height:52px}
-  .login-clean-footer{margin-top:9px}
-}
-
-@media(max-width:360px){
-  .login-clean-brand,
-  .login-clean-hero,
-  .login-clean-content{
-    padding-left:16px;
-    padding-right:16px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce){
-  .login-clean-google{transition:none!important}
-}
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen">
@@ -2416,44 +2131,180 @@ body{
 <div class="loader"></div>
 </div>
 </section>
-<section class="screen login-screen-clean" id="loginScreen">
-<main aria-labelledby="loginCleanTitle" class="login-clean-root">
-<header class="login-clean-brand">
-<div aria-hidden="true" class="login-clean-logo">+</div>
-<div class="login-clean-brand-name">VacinSUS+</div>
-</header>
-<section aria-label="Imagem principal do aplicativo" class="login-clean-hero">
-<div aria-label="Espaço reservado para foto ou ilustração da unidade de saúde" class="hero-placeholder" role="img">
-<span>HeroImage</span>
-</div>
-<!-- SUBSTITUIR pela foto/ilustração final da unidade -->
-</section>
-<section class="login-clean-content">
-<div class="login-clean-copy">
-<h1 id="loginCleanTitle">Acompanhe as vacinas da sua criança</h1>
-<p>Veja o que já foi aplicado e quando é a próxima dose.</p>
-</div>
-<div class="login-clean-auth">
-<p class="login-clean-help">Use o e-mail (Gmail) do responsável pela criança.</p>
-<button aria-label="Continuar com Google" class="login-clean-google" onclick="loginSocial('google')" type="button">
-<svg aria-hidden="true" class="login-clean-google-icon" viewbox="0 0 48 48">
-<path d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5Z" fill="#FFC107"></path>
-<path d="M6.3 14.7 12.9 19c1.8-4.1 5.9-7 11.1-7 3 0 5.7 1.1 7.8 3l5.7-5.7C34.1 6.1 29.3 4 24 4c-7.7 0-14.4 4.3-17.7 10.7Z" fill="#FF3D00"></path>
-<path d="M24 44c5.2 0 10-2 13.6-5.3l-6.3-5.3c-2.1 1.6-4.7 2.6-7.3 2.6-5.3 0-9.7-3.3-11.4-8l-6.6 5.1C9.2 39.5 16 44 24 44Z" fill="#4CAF50"></path>
-<path d="M43.6 20.5H42V20H24v8h11.3c-1.1 3-3.2 5.2-6 6.8l.1-.1 6.3 5.3C35.3 40.3 44 34 44 24c0-1.2-.1-2.3-.4-3.5Z" fill="#1976D2"></path>
+<section class="screen standard-screen hidden" id="loginScreen">
+<main aria-labelledby="loginWelcomeTitle" class="vacinsus-login">
+<div aria-hidden="true" class="vacinsus-decor">
+<svg preserveaspectratio="none" viewbox="0 0 430 932">
+<defs>
+<lineargradient id="loginBlueOrb" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#B9E7F8"></stop>
+<stop offset="1" stop-color="#6DB7DF"></stop>
+</lineargradient>
+<lineargradient id="loginSyringe" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#A8DFF6"></stop>
+<stop offset="1" stop-color="#4D9DD1"></stop>
+</lineargradient>
+<lineargradient id="loginCard" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#6EB9EA"></stop>
+<stop offset="1" stop-color="#2F78C4"></stop>
+</lineargradient>
+<filter height="160%" id="loginSoftShadow" width="160%" x="-30%" y="-30%">
+<fedropshadow dx="0" dy="7" flood-color="#23301C" flood-opacity=".20" stddeviation="8"></fedropshadow>
+</filter>
+</defs>
+<!-- trilhas -->
+<path d="M132 72 C190 45 245 50 300 89 C337 116 352 145 342 185" fill="none" opacity=".62" stroke="#96D4ED" stroke-dasharray="7 10" stroke-linecap="round" stroke-width="3"></path>
+<path d="M342 185 C334 224 365 238 390 269 C408 291 404 322 381 346" fill="none" opacity=".54" stroke="#96D4ED" stroke-dasharray="7 10" stroke-linecap="round" stroke-width="3"></path>
+<path d="M70 310 C105 329 113 355 92 382 C75 403 68 431 82 451" fill="none" opacity=".47" stroke="#96D4ED" stroke-dasharray="7 10" stroke-linecap="round" stroke-width="3"></path>
+<!-- círculo azul da marca -->
+<circle cx="365" cy="42" fill="url(#loginBlueOrb)" opacity=".98" r="75"></circle>
+<!-- estetoscópio -->
+<g filter="url(#loginSoftShadow)" transform="translate(292 82) rotate(7)">
+<path d="M12 4v20c0 18 13 31 30 31s30-13 30-31V4" fill="none" stroke="#6AB7E2" stroke-linecap="round" stroke-width="6"></path>
+<circle cx="12" cy="4" fill="#EE7E86" r="6"></circle>
+<circle cx="72" cy="4" fill="#EE7E86" r="6"></circle>
+<path d="M42 55v20c0 15 12 26 27 26" fill="none" stroke="#6AB7E2" stroke-linecap="round" stroke-width="6"></path>
+<circle cx="76" cy="103" fill="#295F91" r="10"></circle>
+<circle cx="76" cy="103" fill="#9ED8F0" r="5"></circle>
+</g>
+<!-- termômetro -->
+<g filter="url(#loginSoftShadow)" transform="translate(361 158) rotate(28)">
+<rect fill="#F7B9C1" height="88" rx="9" width="18" x="0" y="0"></rect>
+<rect fill="#E5484D" height="50" rx="3" width="6" x="6" y="11"></rect>
+<circle cx="9" cy="74" fill="#E5484D" r="13"></circle>
+<path d="M18 13h10M18 25h8M18 37h10M18 49h8" opacity=".86" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2"></path>
+</g>
+<!-- seringa -->
+<g filter="url(#loginSoftShadow)" transform="translate(10 355) rotate(-22)">
+<rect fill="url(#loginSyringe)" height="20" rx="10" width="76" x="0" y="17"></rect>
+<rect fill="#2F78C4" height="36" rx="6" width="13" x="54" y="9"></rect>
+<rect fill="#CDEEFF" height="12" rx="5" width="22" x="70" y="21"></rect>
+<path d="M92 27h30" stroke="#7AC9EC" stroke-linecap="round" stroke-width="3"></path>
+<path d="M12 10v34" stroke="#2F78C4" stroke-linecap="round" stroke-width="4"></path>
+</g>
+<!-- corações -->
+<path d="M28 316c-7-8-4-18 4-22 7-3 12 0 16 5 4-5 10-8 16-5 8 4 11 14 4 22l-20 22-20-22Z" fill="#E5484D"></path>
+<path d="M66 340c-5-6-3-14 3-17 5-2 9 0 12 4 3-4 8-6 12-4 7 3 8 11 4 17l-16 17-15-17Z" fill="#F17D85"></path>
+<path d="M346 294c-5-6-3-14 3-17 5-2 9 0 12 4 3-4 8-6 12-4 7 3 8 11 4 17l-16 17-15-17Z" fill="#EE6A76"></path>
+<!-- cartão de vacinação -->
+<g filter="url(#loginSoftShadow)" transform="translate(334 365) rotate(10)">
+<rect fill="url(#loginCard)" height="102" rx="14" width="76"></rect>
+<rect fill="#DDF4FF" height="8" opacity=".96" rx="4" width="44" x="16" y="16"></rect>
+<rect fill="#DDF4FF" height="5" opacity=".82" rx="2.5" width="34" x="16" y="34"></rect>
+<rect fill="#DDF4FF" height="5" opacity=".82" rx="2.5" width="42" x="16" y="49"></rect>
+<rect fill="#DDF4FF" height="5" opacity=".82" rx="2.5" width="29" x="16" y="64"></rect>
+<path d="M47 80l7 7 14-17" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+</g>
 </svg>
+</div>
+
+
+
+
+
+<section class="vacinsus-zone-top"><header class="vacinsus-top">
+<div aria-label="Mascote em forma de gota branca com cruz médica" class="vacinsus-mascot" role="img">
+<svg aria-hidden="true" viewbox="0 0 70 70">
+<defs>
+<lineargradient id="mascotWhite" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF"></stop>
+<stop offset="1" stop-color="#EAF5F8"></stop>
+</lineargradient>
+</defs>
+<path d="M35 5c10 14 22 23 27 37 5 15-7 28-27 28S3 57 8 42C13 28 25 19 35 5Z" fill="url(#mascotWhite)"></path>
+<circle cx="27" cy="41" fill="#5A674A" r="3"></circle>
+<circle cx="43" cy="41" fill="#5A674A" r="3"></circle>
+<path d="M27 51c5 5 12 5 17 0" fill="none" stroke="#5A674A" stroke-linecap="round" stroke-width="2.8"></path>
+<circle cx="20" cy="45" fill="#F5AAB1" opacity=".72" r="3"></circle>
+<circle cx="50" cy="45" fill="#F5AAB1" opacity=".72" r="3"></circle>
+<rect fill="#2E79C7" height="19" rx="6" width="19" x="45" y="13"></rect>
+<path d="M54.5 17v11M49 22.5h11" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<div aria-label="VacinSUS mais" class="vacinsus-brand">
+<span>VacinSUS</span><b>+</b>
+</div>
+</header><div class="vacinsus-copy">
+<h1 id="loginWelcomeTitle">Bem-vindo!</h1>
+<p>Acompanhe a vacinação da sua criança de forma simples e segura.</p>
+</div></section><section class="vacinsus-zone-middle"><div aria-hidden="true" class="vacinsus-watermark">
+<span>SUS+</span><span>SUS+</span><span>SUS+</span><span>SUS+</span>
+</div><div aria-label="Ilustração de uma UBS com uma família em frente" class="vacinsus-footer-scene" role="img">
+<svg aria-hidden="true" preserveaspectratio="xMidYMax meet" viewbox="0 0 430 310">
+<defs>
+<lineargradient id="clinicBlue" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7AC7EE"></stop><stop offset="1" stop-color="#4E9CD2"></stop></lineargradient>
+<lineargradient id="skin1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#D68C5C"></stop><stop offset="1" stop-color="#B8653B"></stop></lineargradient>
+<lineargradient id="skin2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F3C39B"></stop><stop offset="1" stop-color="#D98D61"></stop></lineargradient>
+</defs>
+<ellipse cx="214" cy="290" fill="rgba(19,29,16,.22)" rx="188" ry="20"></ellipse>
+<!-- UBS -->
+<g transform="translate(124 76)">
+<rect fill="#F8FCFF" height="118" rx="15" width="200" x="18" y="64"></rect>
+<rect fill="url(#clinicBlue)" height="22" rx="10" width="224" x="6" y="52"></rect>
+<text fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle" x="118" y="67">UBS PÚBLICA CENTRAL</text>
+<rect fill="#BDE5F7" height="47" rx="8" width="56" x="39" y="89"></rect>
+<rect fill="#BDE5F7" height="47" rx="8" width="56" x="139" y="89"></rect>
+<rect fill="#5DA9DA" height="61" rx="5" width="39" x="99" y="121"></rect>
+<circle cx="128" cy="151" fill="#FFFFFF" r="3"></circle>
+<!-- SUS sign -->
+<rect fill="#2F78C4" height="52" rx="7" width="38" x="-26" y="100"></rect>
+<path d="M-7 109h10v10h10v10H3v10H-7v-10h-10v-10h10Z" fill="#FFFFFF"></path>
+<text fill="#FFFFFF" font-size="7" font-weight="800" text-anchor="middle" x="-7" y="147">SUS</text>
+<!-- bandeira Brasil -->
+<rect fill="#E6EDF0" height="124" rx="2" width="4" x="239" y="58"></rect>
+<rect fill="#229B57" height="30" rx="4" width="47" x="243" y="70"></rect>
+<path d="M266 76l16 9-16 9-16-9Z" fill="#F9D34E"></path>
+<circle cx="266" cy="85" fill="#2F67B1" r="5"></circle>
+</g>
+<!-- família esquerda -->
+<g transform="translate(12 155)">
+<circle cx="54" cy="45" fill="url(#skin1)" r="20"></circle>
+<path d="M34 43c1-18 10-29 22-29 13 0 22 11 23 29-6-8-13-11-23-11-9 0-16 3-22 11Z" fill="#2F211B"></path>
+<path d="M24 119c0-34 13-57 31-57 20 0 33 23 33 57Z" fill="#EC8E56"></path>
+<circle cx="48" cy="45" fill="#2F211B" r="2.2"></circle><circle cx="62" cy="45" fill="#2F211B" r="2.2"></circle>
+<path d="M48 55c5 4 10 4 15 0" fill="none" stroke="#7B3F2D" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="112" cy="48" fill="url(#skin2)" r="20"></circle>
+<path d="M91 42c5-16 13-23 24-23 10 0 18 7 22 23-9-6-18-8-24-8-7 0-14 2-22 8Z" fill="#33271F"></path>
+<path d="M82 119c0-34 13-56 31-56 20 0 33 22 33 56Z" fill="#4C94C8"></path>
+<circle cx="106" cy="48" fill="#2F211B" r="2.2"></circle><circle cx="119" cy="48" fill="#2F211B" r="2.2"></circle>
+<path d="M106 58c5 4 10 4 15 0" fill="none" stroke="#8C4E36" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="83" cy="83" fill="#D98D61" r="15"></circle>
+<path d="M67 82c2-12 8-19 16-19 9 0 15 7 16 19-6-4-11-6-16-6s-10 2-16 6Z" fill="#3A261D"></path>
+<path d="M63 127c0-22 8-34 20-34 13 0 21 12 21 34Z" fill="#F3C46D"></path>
+</g>
+<!-- família direita -->
+<g transform="translate(309 165)">
+<circle cx="34" cy="40" fill="#C77950" r="18"></circle>
+<path d="M17 37c3-15 9-23 18-23 10 0 17 8 20 23-6-5-12-7-19-7s-13 2-19 7Z" fill="#261A16"></path>
+<path d="M7 115c0-31 11-52 27-52 17 0 29 21 29 52Z" fill="#66A9D5"></path>
+<circle cx="83" cy="48" fill="#E7A378" r="17"></circle>
+<path d="M65 45c3-14 9-21 18-21 9 0 16 7 18 21-6-4-11-6-18-6-6 0-12 2-18 6Z" fill="#3B2A22"></path>
+<path d="M57 115c0-27 10-46 26-46 16 0 27 19 27 46Z" fill="#E87E59"></path>
+<circle cx="58" cy="83" fill="#D98D61" r="13"></circle>
+<path d="M44 82c2-10 7-16 14-16 8 0 13 6 15 16-4-3-9-5-15-5-5 0-10 2-14 5Z" fill="#31231D"></path>
+<path d="M42 119c0-17 6-28 16-28 10 0 17 11 17 28Z" fill="#F2C45F"></path>
+</g>
+</svg>
+</div></section><section class="vacinsus-zone-base"><div class="vacinsus-login-actions">
+<p class="vacinsus-support-copy">Carteira de vacinação digital, sempre com você.</p>
+<button aria-label="Continuar com Google" class="vacinsus-google-btn" onclick="loginSocial('google')" type="button">
+<span aria-hidden="true" class="vacinsus-google-icon">
+<svg viewbox="0 0 24 24">
+<path d="M21.6 12.23c0-.71-.06-1.4-.18-2.07H12v3.92h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.38Z" fill="#4285F4"></path>
+<path d="M12 22c2.7 0 4.97-.9 6.62-2.39l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.13H3.04v2.6A10 10 0 0 0 12 22Z" fill="#34A853"></path>
+<path d="M6.39 13.93A6 6 0 0 1 6.08 12c0-.67.11-1.32.31-1.93v-2.6H3.04A10 10 0 0 0 2 12c0 1.61.39 3.13 1.04 4.53l3.35-2.6Z" fill="#FBBC05"></path>
+<path d="M12 5.94c1.47 0 2.79.51 3.83 1.5l2.87-2.88C16.97 2.95 14.7 2 12 2a10 10 0 0 0-8.96 5.47l3.35 2.6C7.18 7.7 9.39 5.94 12 5.94Z" fill="#EA4335"></path>
+</svg>
+</span>
 <span>Continuar com Google</span>
 </button>
-<p class="login-clean-terms">
-          Ao continuar, você concorda com os
-          <button class="legal-link" onclick="openLegal('terms')" type="button">Termos de Uso</button>
+<p class="vacinsus-terms">
+          Ao continuar, você concorda com nossos
+          <button onclick="openLegal('terms')" type="button">Termos de Uso</button>
           e declara ter lido a
-          <button class="legal-link" onclick="openLegal('privacy')" type="button">Política de Privacidade</button>.
+          <button onclick="openLegal('privacy')" type="button">Política de Privacidade</button>.
         </p>
-</div>
-<footer class="login-clean-footer" id="loginUnitName">UAPS Sítio São João</footer>
-</section>
-</main>
+</div></section></main>
 </section>
 <section class="screen standard-screen hidden" id="responsibleScreen">
 <header class="page-header"><div class="small-logo">U+</div><h1 class="page-title">Complete seu cadastro</h1><p class="page-subtitle">Precisamos de algumas informações para criar seu perfil de responsável.</p></header>
@@ -4405,11 +4256,5 @@ body{
     function getFirstName(name){return name.trim().split(' ')[0]}
     function openPlaceholder(name){alert(`${name}: essa tela ainda será construída.`)}
   </script>
-<script>
-const UNIT_NAME = "UAPS Sítio São João";
-document.addEventListener("DOMContentLoaded", () => {
-  const unit = document.getElementById("loginUnitName");
-  if (unit) unit.textContent = UNIT_NAME;
-});
-</script></body>
+</body>
 </html>
