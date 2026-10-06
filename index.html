@@ -2120,16 +2120,236 @@
       line-height:1.32!important;
     }
   }
+
+  /* ===== SPLASH VACINSUS+ — CONSISTENTE COM LOGIN ===== */
+  .splash-screen{
+    position:relative!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:100dvh!important;
+    padding:
+      calc(24px + env(safe-area-inset-top))
+      20px
+      calc(24px + env(safe-area-inset-bottom))!important;
+    overflow:hidden!important;
+    background:
+      radial-gradient(circle at 50% 40%, #5A6850 0%, rgba(90,104,80,.68) 19%, rgba(74,86,64,0) 47%),
+      #4A5640!important;
+    opacity:1;
+    transition:opacity 250ms ease!important;
+  }
+
+  .splash-screen::before,
+  .splash-screen::after{
+    content:none!important;
+    display:none!important;
+  }
+
+  .splash-screen.is-leaving{
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+
+  .splash-content{
+    width:100%!important;
+    max-width:360px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+  }
+
+  .splash-mascot-wrap{
+    width:148px;
+    height:148px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    animation:splashMascotEnter 500ms cubic-bezier(.2,.8,.2,1) both,
+              splashMascotFloat 3s ease-in-out 500ms infinite;
+    will-change:transform,opacity;
+  }
+
+  .vacinsus-mascot-svg{
+    display:block;
+    overflow:visible;
+  }
+
+  .mascot-eye{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:mascotBlink 4s ease-in-out 1.2s infinite;
+  }
+
+  .splash-brand-copy{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .splash-screen .app-name{
+    margin:0 0 7px!important;
+    color:#FFFFFF!important;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+    font-size:32px!important;
+    line-height:1.08!important;
+    font-weight:800!important;
+    letter-spacing:-.035em!important;
+    opacity:0;
+    transform:translateY(8px);
+    animation:splashFadeUp 420ms ease-out 260ms forwards;
+  }
+
+  .splash-screen .app-name-plus{
+    color:#F2C94C!important;
+  }
+
+  .splash-screen .unit-name{
+    margin:0 0 13px!important;
+    color:#FFFFFF!important;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+    font-size:15px!important;
+    line-height:1.4!important;
+    font-weight:650!important;
+    opacity:0;
+    transform:translateY(8px);
+    animation:splashFadeUp 420ms ease-out 410ms forwards;
+  }
+
+  .splash-screen .splash-description{
+    max-width:300px!important;
+    margin:0 0 26px!important;
+    color:#D5DBCF!important;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+    font-size:16px!important;
+    line-height:1.5!important;
+    font-weight:500!important;
+    opacity:0;
+    transform:translateY(8px);
+    animation:splashFadeUp 420ms ease-out 560ms forwards;
+  }
+
+  .splash-progress{
+    width:min(184px,58vw);
+    height:3px;
+    border-radius:999px;
+    overflow:hidden;
+    background:rgba(255,255,255,.16);
+    opacity:0;
+    animation:splashFadeUp 380ms ease-out 710ms forwards;
+  }
+
+  .splash-progress span{
+    display:block;
+    width:42%;
+    height:100%;
+    border-radius:inherit;
+    background:#F2C94C;
+    animation:splashProgress 1.35s ease-in-out 760ms infinite;
+  }
+
+  /* Mascote reutilizável no login */
+  .vacinsus-mascot[data-mascot-context="login"]{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+
+  /* Mascote reutilizável no cabeçalho do app */
+  .profile-circle.app-mascot-header{
+    padding:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    background:rgba(255,255,255,.08)!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    color:#FFFFFF!important;
+    overflow:visible!important;
+  }
+  .profile-circle.app-mascot-header [data-mascot-context="header"]{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  @keyframes splashMascotEnter{
+    0%{opacity:0;transform:scale(.85)}
+    100%{opacity:1;transform:scale(1)}
+  }
+
+  @keyframes splashMascotFloat{
+    0%,100%{transform:translateY(-4px)}
+    50%{transform:translateY(4px)}
+  }
+
+  @keyframes mascotBlink{
+    0%,45%,49%,100%{transform:scaleY(1)}
+    46%,48%{transform:scaleY(.12)}
+  }
+
+  @keyframes splashFadeUp{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  @keyframes splashProgress{
+    0%{transform:translateX(-120%)}
+    55%{transform:translateX(105%)}
+    100%{transform:translateX(250%)}
+  }
+
+  @media(max-width:360px){
+    .splash-screen .app-name{font-size:30px!important}
+    .splash-mascot-wrap{width:138px;height:138px}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .splash-screen{
+      transition:opacity 250ms linear!important;
+    }
+    .splash-mascot-wrap,
+    .mascot-eye,
+    .splash-progress span{
+      animation:none!important;
+    }
+    .splash-mascot-wrap{
+      opacity:1!important;
+      transform:none!important;
+    }
+    .splash-screen .app-name,
+    .splash-screen .unit-name,
+    .splash-screen .splash-description,
+    .splash-progress{
+      animation:splashReducedFade 220ms linear forwards!important;
+      transform:none!important;
+    }
+    @keyframes splashReducedFade{
+      from{opacity:0}
+      to{opacity:1}
+    }
+  }
+
 </style></head>
 <body>
-<section class="screen splash-screen" id="splashScreen">
-<div class="splash-content">
-<div class="mascot-stage"><div class="glow"></div><div class="mascot"><div class="drop"></div><div class="eye eye-left"></div><div class="eye eye-right"></div><div class="mouth"></div></div></div>
-<h1 class="app-name">Vacina em Dia</h1>
-<p class="unit-name">UAPS Sítio São João</p>
-<p class="splash-description">Acompanhe a vacinação infantil com mais praticidade, segurança e lembretes no momento certo.</p>
-<div class="loader"></div>
-</div>
+<section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
+  <div class="splash-content">
+    <div class="splash-mascot-wrap" data-mascot-size="120" data-mascot-context="splash"></div>
+
+    <div class="splash-brand-copy">
+      <h1 class="app-name" id="splashAppName">
+        <span class="app-name-main">VacinSUS</span><span class="app-name-plus">+</span>
+      </h1>
+      <p class="unit-name" id="splashUnitName">UAPS Sítio São João</p>
+      <p class="splash-description">Suas vacinas, sempre em dia.</p>
+    </div>
+
+    <div class="splash-progress" aria-hidden="true">
+      <span></span>
+    </div>
+  </div>
 </section>
 <section class="screen standard-screen hidden" id="loginScreen">
 <main aria-labelledby="loginWelcomeTitle" class="vacinsus-login">
@@ -2203,24 +2423,7 @@
 
 
 <section class="vacinsus-zone-top"><header class="vacinsus-top">
-<div aria-label="Mascote em forma de gota branca com cruz médica" class="vacinsus-mascot" role="img">
-<svg aria-hidden="true" viewbox="0 0 70 70">
-<defs>
-<lineargradient id="mascotWhite" x1="0" x2="1" y1="0" y2="1">
-<stop offset="0" stop-color="#FFFFFF"></stop>
-<stop offset="1" stop-color="#EAF5F8"></stop>
-</lineargradient>
-</defs>
-<path d="M35 5c10 14 22 23 27 37 5 15-7 28-27 28S3 57 8 42C13 28 25 19 35 5Z" fill="url(#mascotWhite)"></path>
-<circle cx="27" cy="41" fill="#5A674A" r="3"></circle>
-<circle cx="43" cy="41" fill="#5A674A" r="3"></circle>
-<path d="M27 51c5 5 12 5 17 0" fill="none" stroke="#5A674A" stroke-linecap="round" stroke-width="2.8"></path>
-<circle cx="20" cy="45" fill="#F5AAB1" opacity=".72" r="3"></circle>
-<circle cx="50" cy="45" fill="#F5AAB1" opacity=".72" r="3"></circle>
-<rect fill="#2E79C7" height="19" rx="6" width="19" x="45" y="13"></rect>
-<path d="M54.5 17v11M49 22.5h11" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.8"></path>
-</svg>
-</div>
+<div class="vacinsus-mascot" data-mascot-size="40" data-mascot-context="login"></div>
 <div aria-label="VacinSUS mais" class="vacinsus-brand">
 <span>VacinSUS</span><b>+</b>
 </div>
@@ -2343,7 +2546,7 @@
 <section class="screen home-screen hidden" id="homeScreen">
 <header class="home-header premium-home-header">
 <div class="home-greeting"><small>Olá,</small><h1 id="homeResponsibleName">Responsável</h1></div>
-<button class="profile-circle premium-avatar" id="profileInitial" onclick="openProfile()" type="button">R</button>
+<button class="profile-circle premium-avatar app-mascot-header" id="profileInitial" onclick="openProfile()" type="button" aria-label="Abrir perfil"><span data-mascot-size="34" data-mascot-context="header"></span></button>
 </header>
 <main class="home-content">
 <button aria-label="Abrir perfil da criança selecionada" class="child-selector clean-child-selector" onclick="openChildren()" type="button">
@@ -2685,6 +2888,81 @@
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+    const APP_NAME='VacinSUS+';
+    const UNIT_NAME='UAPS Sítio São João';
+
+    function Mascot(size=40){
+      const safeSize=Math.max(24,Number(size)||40);
+      return `
+        <svg
+          class="vacinsus-mascot-svg"
+          width="${safeSize}"
+          height="${safeSize}"
+          viewBox="0 0 120 120"
+          role="img"
+          aria-label="Mascote do VacinSUS+"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="mascotBody-${safeSize}" x1="22" y1="18" x2="92" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FFFFFF"/>
+              <stop offset="1" stop-color="#EEF4F7"/>
+            </linearGradient>
+            <filter id="mascotShadow-${safeSize}" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#263120" flood-opacity=".18"/>
+            </filter>
+          </defs>
+
+          <g filter="url(#mascotShadow-${safeSize})">
+            <path
+              d="M60 9C51 25 29 42 23 64c-7 26 10 45 37 45s44-19 37-45C91 42 69 25 60 9Z"
+              fill="url(#mascotBody-${safeSize})"
+              stroke="#DCE8EC"
+              stroke-width="2"
+            />
+
+            <ellipse class="mascot-eye mascot-eye-left" cx="48" cy="67" rx="3.2" ry="4.2" fill="#41513B"/>
+            <ellipse class="mascot-eye mascot-eye-right" cx="72" cy="67" rx="3.2" ry="4.2" fill="#41513B"/>
+
+            <path
+              d="M51 80c5 4 13 4 18 0"
+              fill="none"
+              stroke="#41513B"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+            <ellipse cx="38" cy="76" rx="6" ry="3.7" fill="#F3A9AF" opacity=".70"/>
+            <ellipse cx="82" cy="76" rx="6" ry="3.7" fill="#F3A9AF" opacity=".70"/>
+
+            <g transform="translate(76 27)">
+              <rect width="27" height="27" rx="8" fill="#1E6FD9"/>
+              <path d="M13.5 6.5v14M6.5 13.5h14" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>`;
+    }
+
+    function renderMascots(){
+      document.querySelectorAll('[data-mascot-size]').forEach(node=>{
+        const size=Number(node.dataset.mascotSize||40);
+        node.innerHTML=Mascot(size);
+        node.setAttribute('role','img');
+        node.setAttribute('aria-label','Mascote do VacinSUS+');
+      });
+
+      const splashAppName=document.getElementById('splashAppName');
+      const splashUnitName=document.getElementById('splashUnitName');
+      if(splashAppName){
+        const base=APP_NAME.endsWith('+')?APP_NAME.slice(0,-1):APP_NAME;
+        const plus=APP_NAME.endsWith('+')?'+':'';
+        splashAppName.innerHTML=`<span class="app-name-main">${base}</span><span class="app-name-plus">${plus}</span>`;
+      }
+      if(splashUnitName)splashUnitName.textContent=UNIT_NAME;
+    }
+
+    renderMascots();
+
     const splashScreen=document.getElementById('splashScreen');
     const loginScreen=document.getElementById('loginScreen');
     const responsibleScreen=document.getElementById('responsibleScreen');
@@ -2714,7 +2992,45 @@
     let guardianRevalidationTimer=null;
     let guardianRevalidationInFlight=false;
 
-    function showScreen(screen){[splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));if(screen){screen.classList.remove('hidden');window.scrollTo(0,0)}}
+    const splashStartedAt=performance.now();
+    const SPLASH_MIN_VISIBLE_MS=1200;
+    const SPLASH_EXIT_MS=250;
+    let pendingSplashTarget=null;
+    let pendingSplashTimer=null;
+
+    function applyScreen(screen){
+      [splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));
+      if(screen){
+        screen.classList.remove('hidden');
+        window.scrollTo(0,0);
+      }
+    }
+
+    function showScreen(screen){
+      const splashVisible=splashScreen&&!splashScreen.classList.contains('hidden');
+      if(screen&&screen!==splashScreen&&splashVisible){
+        pendingSplashTarget=screen;
+        const elapsed=performance.now()-splashStartedAt;
+        const wait=Math.max(0,SPLASH_MIN_VISIBLE_MS-elapsed);
+
+        if(wait>0){
+          clearTimeout(pendingSplashTimer);
+          pendingSplashTimer=setTimeout(()=>showScreen(pendingSplashTarget),wait);
+          return;
+        }
+
+        splashScreen.classList.add('is-leaving');
+        setTimeout(()=>{
+          const target=pendingSplashTarget||screen;
+          splashScreen.classList.remove('is-leaving');
+          applyScreen(target);
+          pendingSplashTarget=null;
+        },SPLASH_EXIT_MS);
+        return;
+      }
+
+      applyScreen(screen);
+    }
 
 
     const USER_SCOPED_STORAGE_KEYS=[
@@ -3129,7 +3445,7 @@
       if(document.visibilityState==='visible'&&currentAuthUser)reconcileGuardianAccess({navigate:true});
     });
 
-    setTimeout(()=>routeInitialSession(),2200);
+    routeInitialSession();
 
     function validateName(v){return /^[A-Za-zÀ-ÖØ-öø-ÿ'´`.-]+(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ'´`.-]+)+$/.test(v.trim())}
     function validateEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())}
