@@ -2332,6 +2332,37 @@
     }
   }
 
+
+  /* ===== BUGFIX SPLASH — ISOLAMENTO DA TELA ===== */
+  /* A splash usa display:flex !important; por isso ela precisa de uma regra
+     .hidden ainda mais específica para realmente desaparecer após a abertura. */
+  #splashScreen.hidden{
+    display:none!important;
+  }
+
+  /* Enquanto visível, a splash cobre integralmente qualquer tela/nav que esteja
+     sendo preparada por baixo durante a checagem de sessão. */
+  #splashScreen:not(.hidden){
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    z-index:9999!important;
+    margin:0!important;
+  }
+
+  #splashScreen:not(.hidden) .splash-content{
+    position:relative;
+    z-index:2;
+  }
+
+  /* Nenhuma barra de navegação pode aparecer por cima da splash. */
+  #splashScreen:not(.hidden) ~ .bottom-nav,
+  body:has(#splashScreen:not(.hidden)) .bottom-nav{
+    z-index:40!important;
+  }
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
