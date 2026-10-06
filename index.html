@@ -2363,6 +2363,182 @@
     z-index:40!important;
   }
 
+
+  /* ===== HOME — MAIS CONTRASTE E DESTAQUE NOS CARDS ===== */
+  .home-screen{
+    background:
+      radial-gradient(circle at 82% 2%,rgba(242,201,76,.055),transparent 24%),
+      linear-gradient(180deg,#526047 0%,#4A5640 100%)!important;
+  }
+
+  /* Card da criança / perfil ativo */
+  .home-screen .child-selector,
+  .home-screen .clean-child-selector,
+  .home-screen .premium-child-selector{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.065))!important;
+    border:1px solid rgba(242,201,76,.40)!important;
+    box-shadow:
+      0 12px 26px rgba(24,31,20,.18),
+      inset 0 1px 0 rgba(255,255,255,.08)!important;
+  }
+
+  .home-screen .child-selector small,
+  .home-screen .clean-child-selector small,
+  .home-screen .premium-child-selector small{
+    color:#F2F2EE!important;
+  }
+
+  .home-screen .child-selector strong,
+  .home-screen .clean-child-selector strong,
+  .home-screen .premium-child-selector strong{
+    color:#FFFFFF!important;
+  }
+
+  .home-screen .child-age,
+  .home-screen .child-stage-label{
+    color:rgba(255,255,255,.78)!important;
+  }
+
+  .home-screen .child-vaccine-status{
+    background:rgba(255,255,255,.10)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.22)!important;
+  }
+
+  /* Alerta de doses pendentes */
+  .home-screen .status-summary.warning,
+  .home-screen .late-box{
+    background:
+      linear-gradient(135deg,rgba(180,109,18,.34),rgba(125,73,12,.28))!important;
+    border:1px solid rgba(242,201,76,.48)!important;
+    color:#FFF4D2!important;
+    box-shadow:
+      0 10px 22px rgba(36,28,12,.17),
+      inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  .home-screen .status-summary.warning strong,
+  .home-screen .late-box strong{
+    color:#FFFFFF!important;
+  }
+
+  .home-screen .status-summary.warning span,
+  .home-screen .late-box{
+    color:#FFF0C2!important;
+  }
+
+  /* Título de seção */
+  .home-screen .section-label,
+  .home-screen .clean-section-label{
+    color:#FFFFFF!important;
+    opacity:.98!important;
+  }
+
+  /* Card da próxima vacina */
+  .home-screen .next-vaccine-card,
+  .home-screen .clean-next-vaccine-card{
+    background:
+      radial-gradient(circle at 90% 10%,rgba(143,208,240,.11),transparent 28%),
+      linear-gradient(145deg,#667257 0%,#5B664D 52%,#525D45 100%)!important;
+    border:1px solid rgba(255,255,255,.24)!important;
+    box-shadow:
+      0 16px 34px rgba(24,31,20,.22),
+      inset 0 1px 0 rgba(255,255,255,.09)!important;
+  }
+
+  .home-screen .next-label,
+  .home-screen .clean-next-vaccine-card .next-label{
+    color:#E9EEDC!important;
+  }
+
+  .home-screen .next-vaccine-name,
+  .home-screen .clean-next-vaccine-card .next-vaccine-name{
+    color:#FFFFFF!important;
+  }
+
+  .home-screen .next-dose,
+  .home-screen .clean-next-vaccine-card .next-dose{
+    color:rgba(255,255,255,.82)!important;
+  }
+
+  .home-screen .next-vaccine-icon{
+    background:rgba(255,255,255,.10)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.24)!important;
+  }
+
+  /* Caixas internas de data e status */
+  .home-screen .next-info-box,
+  .home-screen .clean-next-vaccine-card .next-info-box{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.09))!important;
+    border:1px solid rgba(255,255,255,.22)!important;
+    color:#FFFFFF!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  .home-screen .next-info-box small,
+  .home-screen .clean-next-vaccine-card .next-info-box small{
+    color:#D8DFD1!important;
+  }
+
+  .home-screen .next-info-box strong,
+  .home-screen .clean-next-vaccine-card .next-info-box strong{
+    color:#FFFFFF!important;
+  }
+
+  /* Botão "Ver detalhes" mais evidente */
+  .home-screen .next-vaccine-action{
+    background:#111716!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    box-shadow:0 8px 18px rgba(0,0,0,.18)!important;
+  }
+
+  .home-screen .next-vaccine-action:hover,
+  .home-screen .next-vaccine-action:focus-visible{
+    background:#1B221E!important;
+  }
+
+  /* Acesso rápido com separação visual melhor */
+  .home-screen .quick-card{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    box-shadow:
+      0 10px 22px rgba(24,31,20,.14),
+      inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  .home-screen .quick-card:hover{
+    border-color:rgba(242,201,76,.40)!important;
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.07))!important;
+  }
+
+  .home-screen .quick-card strong{
+    color:#FFFFFF!important;
+  }
+
+  .home-screen .quick-card .quick-copy span{
+    color:rgba(255,255,255,.70)!important;
+  }
+
+  /* Mantém os ícones escuros para criar contraste visual */
+  .home-screen .quick-icon{
+    background:#111716!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.10)!important;
+    box-shadow:none!important;
+  }
+
+  /* Pequeno realce dourado para setas, sem dominar a tela */
+  .home-screen .selector-arrow,
+  .home-screen .quick-caret{
+    color:#F2C94C!important;
+  }
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
