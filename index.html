@@ -2897,6 +2897,142 @@
     color:#FFFFFF!important;
   }
 
+
+  /* ===== AJUSTES UX + ARQUITETURA DE INFORMAÇÃO ===== */
+
+  .official-source-note,.detail-trust-note,.invite-origin-notice,.where-intro,.where-card,.records-consistency-banner{
+    border:1px solid rgba(255,255,255,.16)!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.045))!important;
+    border-radius:16px!important;
+    color:#FFFFFF!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important
+  }
+  .official-source-note{margin:-4px 0 18px;padding:13px 14px}
+  .official-source-note strong,.detail-trust-note strong,.where-card strong,.records-consistency-banner strong{
+    display:block;color:#FFFFFF!important;font-size:12.5px;margin-bottom:4px
+  }
+  .official-source-note span,.detail-trust-note span,.where-card p,.records-consistency-banner span{
+    display:block;color:rgba(255,255,255,.72)!important;font-size:11.5px;line-height:1.5
+  }
+
+  .calendar-child,.records-child-card{gap:12px!important}
+  .calendar-child{align-items:center!important}
+  .child-change-btn{
+    flex:0 0 auto;min-width:64px;min-height:38px;padding:0 12px;border-radius:13px;
+    border:1px solid rgba(242,201,76,.30);background:rgba(242,201,76,.10);
+    color:#FFF4C6;font-weight:750;font-size:11px
+  }
+  .records-child-actions{display:flex;align-items:center;gap:8px}
+
+  .records-consistency-banner{margin-bottom:14px;padding:13px 14px;border-color:rgba(242,201,76,.28)!important}
+  .records-consistency-banner button{
+    width:100%;min-height:42px;margin-top:10px;border:1px solid rgba(242,201,76,.32);
+    border-radius:12px;background:rgba(242,201,76,.12);color:#FFF4C6;font-weight:750
+  }
+
+  .records-history-screen .record-completed-badge{
+    max-width:190px;white-space:normal;text-align:center;line-height:1.25
+  }
+
+  .detail-trust-note{margin:14px 0;padding:14px}
+  .detail-action-help{margin:10px 2px;color:rgba(255,255,255,.72);font-size:12px;line-height:1.5}
+  .inline-location-btn{
+    width:100%;min-height:44px;margin-top:12px;border:1px solid rgba(255,255,255,.20);
+    border-radius:13px;background:rgba(255,255,255,.08);color:#FFFFFF;font-weight:750
+  }
+
+  .late-box{display:flex;flex-direction:column;gap:12px}
+  .late-action-copy strong,.late-action-copy span{display:block}
+  .late-action-copy span{margin-top:4px;font-size:11.5px;opacity:.82}
+  .late-action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .late-action-buttons button{
+    min-height:42px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);color:inherit;font-weight:750
+  }
+
+  /* Perfil: remove os azuis/roxos remanescentes */
+  .profile-screen .profile-header-text h1{color:#FFFFFF!important}
+  .profile-screen .profile-header-text small{color:rgba(255,255,255,.70)!important}
+  .profile-screen .profile-avatar{
+    background:linear-gradient(145deg,rgba(242,201,76,.20),rgba(255,255,255,.08))!important;
+    border:1px solid rgba(242,201,76,.28)!important;color:#FFFFFF!important;
+    box-shadow:0 10px 28px rgba(20,24,18,.14),inset 0 1px 0 rgba(255,255,255,.10)!important
+  }
+  .profile-screen .profile-card{
+    background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.05))!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    box-shadow:0 14px 32px rgba(25,31,22,.12),inset 0 1px 0 rgba(255,255,255,.05)!important
+  }
+  .profile-screen .profile-card-title,.profile-screen .profile-user-main strong,.profile-screen .profile-field-value,
+  .profile-screen .profile-switch-copy strong,.profile-screen .profile-action span:first-child{color:#FFFFFF!important}
+  .profile-screen .profile-user-main span,.profile-screen .profile-field-label,.profile-screen .profile-switch-copy span,
+  .profile-screen .profile-note{color:rgba(255,255,255,.72)!important}
+  .profile-screen .profile-field,.profile-screen .profile-switch-row+.profile-switch-row,
+  .profile-screen .profile-action+.profile-action{border-color:rgba(255,255,255,.14)!important}
+  .profile-screen .profile-action{
+    color:#FFFFFF!important;min-height:54px!important;background:transparent!important;
+    border-left:0!important;border-right:0!important;border-bottom:0!important
+  }
+  .profile-screen .profile-action:hover{background:rgba(255,255,255,.04)!important}
+  .profile-screen .profile-action span:last-child{color:rgba(255,255,255,.72)!important}
+  .profile-screen .profile-card .secondary-btn{
+    background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;
+    color:#FFFFFF!important;box-shadow:none!important
+  }
+  .profile-screen .switch .slider{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.10)!important}
+  .profile-screen .switch input:checked+.slider{
+    background:linear-gradient(90deg,#DDA85F,#9FAF6E)!important;border-color:rgba(242,201,76,.22)!important
+  }
+  .profile-screen .switch .slider:before{background:#FFFFFF!important}
+  .profile-screen .bottom-nav{background:#0E1412!important}
+  .profile-screen .nav-button,.profile-screen .nav-button .nav-icon{color:#FFFFFF!important}
+  .profile-screen .nav-button.active{
+    background:rgba(242,201,76,.12)!important;color:#FFFFFF!important;
+    border:1px solid rgba(242,201,76,.18)!important
+  }
+  .profile-screen .profile-card:has(#adminProfileButton.hidden){display:none!important}
+
+  .profile-selected-child-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .profile-selected-child-row div{min-width:0}
+  .profile-selected-child-row strong{
+    display:block;color:#FFFFFF;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  .profile-selected-child-row span{display:block;margin-top:4px;color:rgba(255,255,255,.68);font-size:11.5px}
+  .profile-selected-child-row .secondary-btn{width:auto!important;min-height:40px!important;margin:0!important;padding:0 14px!important}
+
+  #whereToVaccinateScreen{background:linear-gradient(180deg,#526047 0%,#4A5640 100%)!important;color:#FFFFFF!important}
+  .where-intro{margin-bottom:14px;padding:15px;color:rgba(255,255,255,.80)!important;font-size:13px;line-height:1.55}
+  .where-card{margin-bottom:13px;padding:16px}
+  .where-card small{
+    display:block;margin-bottom:5px;color:#D5DBCF!important;font-size:10px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.06em
+  }
+  .where-card strong{font-size:15px}
+  .where-card .secondary-btn{
+    margin-top:12px;background:rgba(255,255,255,.08)!important;color:#FFFFFF!important;
+    border-color:rgba(255,255,255,.18)!important
+  }
+  .where-primary{
+    margin:0 0 13px!important;background:#111716!important;color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 10px 22px rgba(0,0,0,.18)!important
+  }
+
+  .invite-origin-notice{
+    max-width:420px;margin:0 auto 14px;padding:14px 15px;color:#FFF4C6!important;
+    border-color:rgba(242,201,76,.28)!important;font-size:12px;line-height:1.5
+  }
+  .invite-link-hint{display:inline-block;margin:6px 0 8px;color:rgba(255,255,255,.72);font-size:11px}
+  .records-empty .secondary-btn{
+    margin-top:14px!important;background:rgba(255,255,255,.08)!important;
+    border-color:rgba(255,255,255,.16)!important;color:#FFFFFF!important
+  }
+
+  @media(max-width:380px){
+    .late-action-buttons{grid-template-columns:1fr}
+    .record-card-top{align-items:flex-start!important}
+    .records-history-screen .record-completed-badge{max-width:150px}
+  }
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
@@ -3076,6 +3212,7 @@
 </section>
 <section class="screen standard-screen hidden" id="responsibleScreen">
 <header class="page-header"><div class="small-logo">U+</div><h1 class="page-title">Complete seu cadastro</h1><p class="page-subtitle">Precisamos de algumas informações para criar seu perfil de responsável.</p></header>
+<div class="invite-origin-notice hidden" id="inviteOriginNotice">Você entrou por um convite. Complete seus dados usando a mesma conta Google que recebeu o convite.</div>
 <form class="form" id="responsibleForm" novalidate="">
 <div class="field-group"><label for="responsibleName">Nome completo</label><input class="input" id="responsibleName" type="text"/><span class="field-error" id="responsibleNameError">Informe nome e sobrenome válidos.</span></div>
 <div class="field-group"><label for="responsibleEmail">E-mail</label><input class="input" id="responsibleEmail" type="email"/><span class="field-error" id="responsibleEmailError">Informe um e-mail válido.</span></div>
@@ -3116,7 +3253,7 @@
 <main class="home-content">
 <button aria-label="Abrir perfil da criança selecionada" class="child-selector clean-child-selector" onclick="openChildren()" type="button">
 <div class="child-selector-copy">
-<small>Perfil ativo</small>
+<small>Criança selecionada</small>
 <strong id="homeChildName">-</strong>
 <div class="child-age-row">
 <span class="child-age" id="homeChildAge">-</span>
@@ -3134,7 +3271,7 @@
 <article aria-labelledby="nextVaccineName" class="next-vaccine-card clean-next-vaccine-card">
 <div class="next-card-top">
 <div>
-<div class="next-label">Próximo compromisso vacinal</div>
+<div class="next-label">Próxima vacina</div>
 <div class="next-vaccine-name" id="nextVaccineName">-</div>
 <div class="next-dose" id="nextVaccineDose">-</div>
 </div>
@@ -3183,7 +3320,14 @@
 <section class="screen calendar-screen hidden" id="calendarScreen">
 <main class="calendar-container">
 <header class="calendar-header"><h1>Calendário vacinal</h1><p>Acompanhe as doses previstas, realizadas e que precisam de atenção.</p></header>
-<div class="calendar-child"><div><small>Criança</small><strong id="calendarChildName">-</strong></div><div class="calendar-child-age" id="calendarChildAge">-</div></div>
+<div class="calendar-child">
+      <div><small>Criança selecionada</small><strong id="calendarChildName">-</strong><div class="calendar-child-age" id="calendarChildAge">-</div></div>
+      <button class="child-change-btn" type="button" onclick="openChildren()">Trocar</button>
+    </div>
+    <div class="official-source-note">
+      <strong>Calendário oficial</strong>
+      <span>As vacinas, doses e idades indicadas vêm do calendário configurado no app. O status de aplicação é informado pelos responsáveis.</span>
+    </div>
 <div class="filter-scroll"><button class="filter-btn active" data-filter="all" onclick="setCalendarFilter('all',this)">Todas</button><button class="filter-btn" onclick="setCalendarFilter('late',this)">Atrasadas</button><button class="filter-btn" onclick="setCalendarFilter('upcoming',this)">Próximas</button><button class="filter-btn" onclick="setCalendarFilter('completed',this)">Concluídas</button></div>
 <div id="calendarList"></div>
 </main>
@@ -3192,14 +3336,18 @@
 <section class="screen records-history-screen hidden" id="recordsHistoryScreen">
 <main class="records-history-container">
 <header class="records-history-header">
-<h1>Histórico</h1>
-<p>Consulte as vacinas registradas como realizadas para a criança selecionada.</p>
+<h1>Histórico de vacinação</h1>
+<p>Veja as vacinas que foram registradas como realizadas pelos responsáveis.</p>
 </header>
 <div class="records-child-card">
-<div><small>Criança</small><strong id="recordsChildName">-</strong></div>
-<div class="records-count" id="recordsCount">0</div>
+  <div><small>Criança selecionada</small><strong id="recordsChildName">-</strong></div>
+  <div class="records-child-actions">
+    <div class="records-count" id="recordsCount">0</div>
+    <button class="child-change-btn" type="button" onclick="openChildren()">Trocar</button>
+  </div>
 </div>
-<div class="records-info">Este histórico registra informações inseridas no aplicativo e não substitui a caderneta ou o registro oficial de vacinação.</div>
+<div class="records-consistency-banner hidden" id="recordsConsistencyBanner"></div>
+<div class="records-info"><strong>Importante:</strong> as datas previstas vêm do calendário oficial configurado no app. As marcações de vacina realizada são informadas pelos responsáveis e não funcionam como comprovante oficial.</div>
 <div class="records-list" id="recordsHistoryList"></div>
 </main>
 <nav class="bottom-nav">
@@ -3256,7 +3404,7 @@
 <button class="detail-back" onclick="openLinkedResponsibles()" type="button">‹</button>
 <div class="invite-top-text"><small>Novo acesso</small><strong>Convidar responsável</strong></div>
 </div>
-<div class="invite-note">Informe o e-mail da pessoa que deverá receber acesso. O convite ficará disponível para essa conta quando ela entrar no app com o Google.</div>
+<div class="invite-note">Informe exatamente o Gmail que a pessoa usará para entrar no app. O convite só poderá ser aceito pela mesma conta Google.</div>
 <form class="form" id="inviteResponsibleForm" novalidate="">
 <div class="field-group">
 <label for="inviteResponsibleEmail">E-mail do responsável</label>
@@ -3268,7 +3416,7 @@
 <div class="invite-result hidden" id="inviteResult">
 <small>Convite criado</small>
 <p id="generatedInviteEmail">-</p>
-<p style="margin-top:8px">Quando a pessoa entrar no app com esse e-mail, poderá aceitar o convite e acessar a mesma criança, calendário e histórico.</p>
+<p style="margin-top:8px">A pessoa deverá abrir o app com exatamente este Gmail. O sistema identificará que o acesso foi iniciado por um convite e vinculará a conta somente após a aceitação.</p>
 </div>
 </main>
 </section>
@@ -3302,20 +3450,29 @@
 </form>
 <div class="profile-note">E-mail e CPF são mantidos somente para visualização. O e-mail é vinculado à identidade autenticada e alterações de identidade exigem validação segura.</div>
 </div>
+<div class="profile-card profile-selected-child">
+<div class="profile-card-title">Criança selecionada</div>
+<div class="profile-selected-child-row">
+  <div><strong id="profileSelectedChildName">-</strong><span id="profileSelectedChildAge">-</span></div>
+  <button class="secondary-btn" type="button" onclick="openChildren()">Trocar</button>
+</div>
+</div>
 <div class="profile-card">
 <div class="profile-card-title">Notificações</div>
 <div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembrete da próxima vacina</strong><span>Preparar aviso um dia antes da data prevista.</span></div><label class="switch"><input id="notificationTomorrow" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
 <div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembretes de atraso</strong><span>Manter lembretes para doses registradas como atrasadas.</span></div><label class="switch"><input id="notificationLate" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
 </div>
 <div class="profile-card">
-<div class="profile-card-title">Conta e acesso</div>
+<div class="profile-card-title">Crianças e responsáveis</div>
 <button class="profile-action" onclick="openChildren()" type="button"><span>Minhas crianças</span><span>›</span></button>
 <button class="profile-action" onclick="openLinkedResponsibles()" type="button"><span>Responsáveis vinculados</span><span>›</span></button>
 </div>
 <div class="profile-card">
-<div class="profile-card-title">Acompanhamento</div>
+<div class="profile-card-title">Vacinação e ajuda</div>
 <button class="profile-action" onclick="openNotificationCenter()" type="button"><span>Central de notificações</span><span>›</span></button>
-<button class="profile-action" onclick="openConsistencyReview()" type="button"><span>Revisar consistência das doses</span><span>›</span></button>
+<button class="profile-action" onclick="openConsistencyReview()" type="button"><span>Conferir registros de vacinação</span><span>›</span></button>
+<button class="profile-action" onclick="openWhereToVaccinate()" type="button"><span>Onde se vacinar</span><span>›</span></button>
+<button class="profile-action" onclick="openWhereToVaccinate()" type="button"><span>Ajuda e contato</span><span>›</span></button>
 </div>
 <div class="profile-card">
 <div class="profile-card-title">Administração</div>
@@ -3336,6 +3493,18 @@
 <button class="nav-button active" type="button"><span aria-hidden="true" class="nav-icon"><svg fill="none" viewbox="0 0 24 24"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.3 19c.8-3.4 2.7-5.1 5.7-5.1s4.9 1.7 5.7 5.1"></path></svg></span>Perfil</button>
 </nav>
 </section>
+
+<section class="screen feature-screen hidden" id="whereToVaccinateScreen">
+<main class="feature-container">
+<div class="feature-top"><button class="detail-back" type="button" onclick="openProfile()">‹</button><div class="feature-heading"><small>Vacinação e suporte</small><strong>Onde se vacinar</strong></div></div>
+<div class="where-intro">Se houver vacina atrasada, procure uma unidade de saúde próxima para atualizar a vacinação. Você não precisa se limitar à unidade de referência exibida no app.</div>
+<div class="where-card"><small>Unidade de referência</small><strong>UAPS Sítio São João</strong><p>Use esta unidade como referência do acompanhamento no app. Para vacinação, você também pode procurar outro posto que ofereça a dose necessária.</p></div>
+<button class="primary-btn where-primary" type="button" onclick="findNearbyVaccinationPost()">Encontrar posto de vacinação próximo</button>
+<div class="where-card"><small>Ajuda com registros</small><strong>Encontrou uma informação diferente da caderneta?</strong><p>Confira a caderneta e, se necessário, corrija a marcação no app. Em caso de dúvida sobre qual dose tomar, procure uma equipe de saúde.</p><button class="secondary-btn" type="button" onclick="openConsistencyReview()">Conferir registros de vacinação</button></div>
+<div class="where-card"><small>Contato</small><strong>Dados de contato da unidade</strong><p>Telefone e outros canais da UAPS ainda não foram cadastrados nesta versão do app.</p></div>
+</main>
+</section>
+
 <div class="legal-modal hidden" id="legalModal">
 <div class="legal-sheet">
 <div class="legal-sheet-top"><h2 id="legalTitle">Informação</h2><button class="legal-close" onclick="closeLegal()" type="button">×</button></div>
@@ -3347,49 +3516,51 @@
 <div class="detail-top"><button class="detail-back" onclick="backToCalendar()" type="button">‹</button><div class="detail-top-text"><small>Detalhes</small><strong id="detailChildName">-</strong></div></div>
 <div class="detail-hero"><div class="detail-status-row"><div class="detail-status-label">Vacina</div><div class="detail-status" id="detailStatus">-</div></div><div class="detail-vaccine-name" id="detailVaccineName">-</div><div class="detail-dose" id="detailDose">-</div></div>
 <div class="detail-alert hidden" id="detailAlert"></div>
-<div class="detail-grid"><div class="detail-info-card"><small>Idade indicada</small><strong id="detailAge">-</strong></div><div class="detail-info-card"><small>Data prevista</small><strong id="detailDate">-</strong></div><div class="detail-info-card"><small>Tipo</small><strong id="detailType">-</strong></div><div class="detail-info-card"><small>Aplicação</small><strong id="detailApplicationDate">-</strong></div></div>
+<div class="detail-grid"><div class="detail-info-card"><small>Quando tomar</small><strong id="detailAge">-</strong></div><div class="detail-info-card"><small>Data prevista pelo calendário</small><strong id="detailDate">-</strong></div><div class="detail-info-card"><small>Tipo</small><strong id="detailType">-</strong></div><div class="detail-info-card"><small>Data informada da aplicação</small><strong id="detailApplicationDate">-</strong></div></div>
 <div class="detail-section"><div class="detail-section-title">Doenças prevenidas</div><div class="detail-section-text" id="detailDiseases">-</div></div>
 <div class="detail-section"><div class="detail-section-title">Observações</div><div class="detail-section-text" id="detailNotes">-</div></div>
-<div class="detail-actions"><button class="primary-btn" id="detailCompleteButton" onclick="openCompletionScreen()" type="button">Marcar como realizada</button><button class="secondary-btn hidden" id="detailEditButton" onclick="openEditVaccineRecord()" type="button">Editar registro</button></div>
+<div class="detail-trust-note"><strong>Sobre estes dados</strong><span>Vacina, dose e previsão seguem o calendário oficial configurado no app. A informação de aplicação é registrada pelo responsável e não é comprovante oficial.</span></div>
+<div class="detail-action-help" id="detailActionHelp">Registre aqui uma vacina que já foi aplicada.</div>
+<div class="detail-actions"><button class="primary-btn" id="detailCompleteButton" onclick="openCompletionScreen()" type="button">Registrar como realizada</button><button class="secondary-btn hidden" id="detailEditButton" onclick="openEditVaccineRecord()" type="button">Corrigir registro</button></div>
 </main>
 </section>
 <section class="screen completion-screen hidden" id="completionScreen">
 <main class="completion-container">
 <div class="completion-top">
 <button class="detail-back" onclick="backToVaccineDetail()" type="button">‹</button>
-<div class="completion-heading"><small>Confirmar aplicação</small><strong id="completionChildName">-</strong></div>
+<div class="completion-heading"><small>Registrar vacina aplicada</small><strong id="completionChildName">-</strong></div>
 </div>
 <div class="completion-summary">
 <small>Vacina selecionada</small>
 <h2 id="completionVaccineName">-</h2>
 <p id="completionDose">-</p>
 <div class="completion-info-grid">
-<div class="completion-info"><small>Data prevista</small><strong id="completionExpectedDate">-</strong></div>
-<div class="completion-info"><small>Idade indicada</small><strong id="completionAge">-</strong></div>
+<div class="completion-info"><small>Data prevista pelo calendário</small><strong id="completionExpectedDate">-</strong></div>
+<div class="completion-info"><small>Quando tomar</small><strong id="completionAge">-</strong></div>
 </div>
 </div>
 <form class="completion-form" id="completionForm" novalidate="">
 <div class="field-group">
-<label for="applicationDate">Data real da aplicação</label>
+<label for="applicationDate">Quando a vacina foi aplicada?</label>
 <input class="input" id="applicationDate" type="date"/>
 <label class="history-unknown-date"><input id="applicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label>
 <span class="field-error" id="applicationDateError">Informe uma data válida, que não seja futura nem anterior ao nascimento da criança, ou marque “Não sei a data da aplicação”.</span>
 </div>
-<div class="completion-help">Quando a data for conhecida, ela ficará registrada no histórico. Se você não souber a data, o sistema registrará apenas que a dose foi realizada, sem inventar ou estimar uma data de aplicação.</div>
+<div class="completion-help">Este registro é informado pelo responsável e não funciona como comprovante oficial. Se você não souber a data, o app registrará apenas que a vacina foi aplicada, sem inventar uma data.</div>
 <label class="confirmation-box">
 <input id="completionConfirm" type="checkbox"/>
-<span>Confirmo que esta vacina foi realizada e que as informações acima estão corretas.</span>
+<span>Confirmo que esta vacina foi aplicada.</span>
 </label>
-<button class="primary-btn" disabled="" id="saveCompletionButton" type="submit">Confirmar vacina realizada</button>
+<button class="primary-btn" disabled="" id="saveCompletionButton" type="submit">Salvar como realizada</button>
 </form>
-<div class="completion-success hidden" id="completionSuccess">Vacina registrada como realizada.</div>
+<div class="completion-success hidden" id="completionSuccess">Vacina registrada como realizada pelo responsável.</div>
 </main>
 </section>
 <!-- REVISÃO DE CONSISTÊNCIA -->
 <section class="screen feature-screen hidden" id="consistencyScreen">
 <main class="feature-container">
-<div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Revisão</small><strong>Consistência das doses</strong></div></div>
-<div class="warning-panel">Esta verificação procura registros em que uma dose posterior foi marcada como concluída enquanto uma dose anterior da mesma sequência não consta como concluída. Ela não substitui avaliação clínica.</div>
+<div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Revisão</small><strong>Conferir registros de vacinação</strong></div></div>
+<div class="warning-panel">Confira registros que podem estar fora de sequência. Esta revisão ajuda a identificar marcações que precisam ser verificadas com a caderneta ou com uma equipe de saúde.</div>
 <div id="consistencyList"></div>
 </main>
 </section>
@@ -3542,6 +3713,7 @@
     const linkedResponsiblesScreen=document.getElementById('linkedResponsiblesScreen');
     const inviteResponsibleScreen=document.getElementById('inviteResponsibleScreen');
     const profileScreen=document.getElementById('profileScreen');
+    const whereToVaccinateScreen=document.getElementById('whereToVaccinateScreen');
     const consistencyScreen=document.getElementById('consistencyScreen');
     const editRecordScreen=document.getElementById('editRecordScreen');
     const notificationScreen=document.getElementById('notificationScreen');
@@ -3564,7 +3736,7 @@
     let pendingSplashTimer=null;
 
     function applyScreen(screen){
-      [splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));
+      [splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,whereToVaccinateScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));
       if(screen){
         screen.classList.remove('hidden');
         window.scrollTo(0,0);
@@ -3959,9 +4131,46 @@
           alert(acceptResult?.message||'Não foi possível aceitar o convite agora. Tente novamente.');
           continue;
         }
+        localStorage.setItem('accountCreationOrigin','guardian_invite');
         accepted++;
       }
       return accepted;
+    }
+
+    function getInviteContextFromUrl(){
+      const params=new URLSearchParams(window.location.search);
+      return {
+        inviteCode:params.get('invite'),
+        invitedEmail:String(params.get('email')||'').trim().toLowerCase()
+      };
+    }
+
+    async function getMatchingPendingInvites(user){
+      const email=String(user?.email||'').trim().toLowerCase();
+      if(!user?.id||!email)return [];
+      const {data,error}=await supabaseClient
+        .from('guardian_invites')
+        .select('id,child_id,invited_email,status,created_at,expires_at')
+        .eq('status','pending')
+        .ilike('invited_email',email)
+        .gt('expires_at',new Date().toISOString())
+        .order('created_at',{ascending:true});
+      if(error)throw error;
+      return data||[];
+    }
+
+    async function validateInviteLoginEmail(user){
+      const ctx=getInviteContextFromUrl();
+      if(!ctx.invitedEmail)return true;
+      const signedEmail=String(user?.email||'').trim().toLowerCase();
+      if(signedEmail===ctx.invitedEmail)return true;
+
+      alert(`Este convite foi enviado para ${ctx.invitedEmail}. Entre com exatamente esse Gmail para continuar.`);
+      await supabaseClient.auth.signOut();
+      clearAuthenticatedSessionCache();
+      history.replaceState({},document.title,location.pathname);
+      showScreen(loginScreen);
+      return false;
     }
 
     async function routeInitialSession(){
@@ -3969,17 +4178,48 @@
         const {data:{session},error}=await supabaseClient.auth.getSession();
         if(error)throw error;
         if(!session){clearAuthenticatedSessionCache();showScreen(loginScreen);return}
+
+        if(!(await validateInviteLoginEmail(session.user)))return;
+
         prepareResponsibleFromAuth(session.user);
         const responsible=await loadResponsibleFromSupabase(session.user);
         await loadSystemConfigurationFromSupabase();
+
+        const matchingInvites=await getMatchingPendingInvites(session.user);
+        const invitedFlow=matchingInvites.length>0||!!getInviteContextFromUrl().invitedEmail;
+        if(invitedFlow)localStorage.setItem('accountCreationOrigin','guardian_invite');
+
         let children=[];
         if(responsibleIsComplete(responsible)){
           await processPendingGuardianInvites(session.user);
           children=await loadChildrenFromSupabase();
         }
+
         const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
-        if(responsibleIsComplete(responsible)&&child&&children.length){refreshNotifications(false);buildHome();showScreen(homeScreen);return}
-        if(responsibleIsComplete(responsible)){childRegistrationOrigin='onboarding';resetChildForm();showScreen(childScreen);return}
+
+        if(responsibleIsComplete(responsible)&&child&&children.length){
+          refreshNotifications(false);
+          buildHome();
+          showScreen(homeScreen);
+          return;
+        }
+
+        if(responsibleIsComplete(responsible)){
+          if(invitedFlow){
+            const refreshedInvites=await getMatchingPendingInvites(session.user);
+            if(refreshedInvites.length){
+              alert('Existe um convite pendente para esta conta. Aceite o convite para acessar a criança vinculada.');
+              await processPendingGuardianInvites(session.user);
+              children=await loadChildrenFromSupabase();
+              if(children.length){buildHome();showScreen(homeScreen);return}
+            }
+          }
+          childRegistrationOrigin='onboarding';
+          resetChildForm();
+          showScreen(childScreen);
+          return;
+        }
+
         if(responsible){
           responsibleName.value=responsible.nome||session.user.user_metadata?.full_name||session.user.user_metadata?.name||'';
           responsibleEmail.value=session.user.email||responsible.email||'';
@@ -3988,8 +4228,14 @@
           responsibleAddress.value=responsible.endereco||'';
           checkResponsible();
         }
+
+        const inviteNotice=document.getElementById('inviteOriginNotice');
+        if(inviteNotice)inviteNotice.classList.toggle('hidden',!invitedFlow);
         showScreen(responsibleScreen);
-      }catch(err){console.error('Falha ao restaurar sessão:',err);showScreen(loginScreen)}
+      }catch(err){
+        console.error('Falha ao restaurar sessão:',err);
+        showScreen(loginScreen);
+      }
     }
 
     async function loginSocial(provider){
@@ -4236,17 +4482,31 @@
     }
 
     function getAutomaticStatus(date){const today=startOfDay(new Date()),target=startOfDay(date),difference=Math.round((target-today)/86400000);if(difference<0)return {key:'late',label:'Atrasada'};if(difference===0)return {key:'today',label:'Hoje'};if(difference<=7)return {key:'upcoming',label:'Próxima'};return {key:'future',label:'Futura'}}
-    function getVaccineStatus(vaccine,child){const h=(child.historicoInicial||[]).find(i=>i.vacinaId===vaccine.id);if(h?.status==='concluida')return {key:'completed',label:h.dataAplicacaoDesconhecida===true?'Concluída · sem data':'Concluída'};if(h?.status==='pendente_revisao')return {key:'review',label:'Revisar'};if(h?.status==='atrasada')return {key:'late',label:'Atrasada'};return getAutomaticStatus(vaccine.dateObject)}
+    function getVaccineStatus(vaccine,child){const h=(child.historicoInicial||[]).find(i=>i.vacinaId===vaccine.id);if(h?.status==='concluida')return {key:'completed',label:h.dataAplicacaoDesconhecida===true?'Realizada · sem data':'Realizada · informada'};if(h?.status==='pendente_revisao')return {key:'review',label:'Revisar'};if(h?.status==='atrasada')return {key:'late',label:'Atrasada'};return getAutomaticStatus(vaccine.dateObject)}
 
 
     let calendarFilter='all';
     function openCalendar(){calendarFilter='all';document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));const first=document.querySelector('.filter-btn[data-filter="all"]');if(first)first.classList.add('active');buildCalendarPage();showScreen(calendarScreen)}
+    function openLateVaccines(){
+      calendarFilter='late';
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      const btn=[...document.querySelectorAll('.filter-btn')].find(b=>b.textContent.trim()==='Atrasadas');
+      if(btn)btn.classList.add('active');
+      buildCalendarPage();
+      showScreen(calendarScreen);
+    }
+
+    function openWhereToVaccinate(){showScreen(whereToVaccinateScreen)}
+    function findNearbyVaccinationPost(){
+      window.open('https://www.google.com/maps/search/posto+de+vacinação+perto+de+mim','_blank','noopener,noreferrer');
+    }
+
     function setCalendarFilter(filter,button){calendarFilter=filter;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));button.classList.add('active');buildCalendarList()}
     function buildCalendarPage(){const child=JSON.parse(localStorage.getItem('criancaAtual'));if(!child)return;document.getElementById('calendarChildName').textContent=child.nome;document.getElementById('calendarChildAge').textContent=calculateAgeText(child.dataNascimento);buildCalendarList()}
     function getStatusSymbol(key){return key==='completed'?'✓':key==='late'?'!':key==='review'?'?':key==='today'?'•':key==='upcoming'?'→':'○'}
     function getStatusIconClass(key){return key==='completed'?'status-completed':key==='late'?'status-late':key==='review'?'status-review':key==='today'?'status-today':key==='upcoming'?'status-upcoming':'status-future'}
     function getBadgeClass(key){return key==='completed'?'badge-completed':key==='late'?'badge-late':key==='review'?'badge-review':key==='today'?'badge-today':key==='upcoming'?'badge-upcoming':'badge-future'}
-    function buildCalendarList(){const child=JSON.parse(localStorage.getItem('criancaAtual'));if(!child)return;const calendar=getCalendar(child).map(v=>({...v,status:getVaccineStatus(v,child)}));const filtered=calendar.filter(v=>calendarFilter==='all'||(calendarFilter==='late'&&v.status.key==='late')||(calendarFilter==='completed'&&v.status.key==='completed')||(calendarFilter==='upcoming'&&(v.status.key==='today'||v.status.key==='upcoming')));const container=document.getElementById('calendarList');container.innerHTML='';if(!filtered.length){container.innerHTML='<div class="calendar-empty-filter">Nenhuma vacina encontrada neste filtro.</div>';return}const groups={};filtered.forEach(v=>(groups[v.grupo]??=[]).push(v));Object.entries(groups).forEach(([groupName,vaccines])=>{const section=document.createElement('section');section.className='calendar-age-group';section.innerHTML=`<div class="calendar-age-title"><span class="calendar-age-dot"></span>${groupName}</div>`;vaccines.forEach(v=>{const card=document.createElement('button');card.type='button';card.className='calendar-card';card.onclick=()=>openVaccineDetail(v.id);card.innerHTML=`<div class="calendar-status-icon ${getStatusIconClass(v.status.key)}">${getStatusSymbol(v.status.key)}</div><div class="calendar-card-main"><div class="calendar-card-title">${v.nome}</div><div class="calendar-card-dose">${v.dose}</div><div class="calendar-card-date">${formatDateBR(v.dateObject)}</div></div><div class="calendar-card-right"><span class="status-badge ${getBadgeClass(v.status.key)}">${v.status.label}</span><span class="calendar-arrow">›</span></div>`;section.appendChild(card)});container.appendChild(section)})}
+    function buildCalendarList(){const child=JSON.parse(localStorage.getItem('criancaAtual'));if(!child)return;const calendar=getCalendar(child).map(v=>({...v,status:getVaccineStatus(v,child)}));const filtered=calendar.filter(v=>calendarFilter==='all'||(calendarFilter==='late'&&v.status.key==='late')||(calendarFilter==='completed'&&v.status.key==='completed')||(calendarFilter==='upcoming'&&(v.status.key==='today'||v.status.key==='upcoming')));const container=document.getElementById('calendarList');container.innerHTML='';if(!filtered.length){container.innerHTML='<div class="calendar-empty-filter">Nenhuma vacina encontrada neste filtro.</div>';return}const groups={};filtered.forEach(v=>(groups[v.grupo]??=[]).push(v));Object.entries(groups).forEach(([groupName,vaccines])=>{const section=document.createElement('section');section.className='calendar-age-group';section.innerHTML=`<div class="calendar-age-title"><span class="calendar-age-dot"></span>${groupName}</div>`;vaccines.forEach(v=>{const card=document.createElement('button');card.type='button';card.className='calendar-card';card.onclick=()=>openVaccineDetail(v.id);card.innerHTML=`<div class="calendar-status-icon ${getStatusIconClass(v.status.key)}">${getStatusSymbol(v.status.key)}</div><div class="calendar-card-main"><div class="calendar-card-title">${v.nome}</div><div class="calendar-card-dose">${v.dose}</div><div class="calendar-card-date">Prevista para ${formatDateBR(v.dateObject)}</div></div><div class="calendar-card-right"><span class="status-badge ${getBadgeClass(v.status.key)}">${v.status.label}</span><span class="calendar-arrow">›</span></div>`;section.appendChild(card)});container.appendChild(section)})}
 
     function openHistory(){buildHistoryPage();showScreen(recordsHistoryScreen)}
     function buildHistoryPage(){
@@ -4265,8 +4525,19 @@
       document.getElementById('recordsCount').textContent=completed.length;
       const list=document.getElementById('recordsHistoryList');
       list.innerHTML='';
+      const consistencyBanner=document.getElementById('recordsConsistencyBanner');
+      const issues=findConsistencyIssues(child);
+      if(consistencyBanner){
+        if(issues.length){
+          consistencyBanner.classList.remove('hidden');
+          consistencyBanner.innerHTML=`<strong>${issues.length} registro${issues.length>1?'s':''} para conferir</strong><span>Há informações que podem estar fora de sequência.</span><button type="button" onclick="openConsistencyReview()">Conferir agora</button>`;
+        }else{
+          consistencyBanner.classList.add('hidden');
+          consistencyBanner.innerHTML='';
+        }
+      }
       if(!completed.length){
-        list.innerHTML='<div class="records-empty"><strong>Nenhuma vacina registrada ainda</strong><p>Quando uma dose for marcada como realizada, ela aparecerá aqui com as informações do registro.</p></div>';
+        list.innerHTML='<div class="records-empty"><strong>Nenhuma vacina registrada ainda</strong><p>Quando você registrar uma dose como realizada, ela aparecerá aqui.</p><button class="secondary-btn" type="button" onclick="openCalendar()">Ir para o calendário</button></div>';
         return;
       }
       completed.forEach(item=>{
@@ -4280,10 +4551,10 @@
         const registered=item.dataRegistro?formatDateTimeBR(item.dataRegistro):'Não informado';
         const actor=item.responsavel||'Responsável';
         const reviewReported=item.status==='pendente_revisao'&&item.relatadaComoRealizada===true;
-        const completedLabel=reviewReported?'Revisar · relatada como realizada':(unknownDate?'Concluída · data não informada':'Concluída');
+        const completedLabel=reviewReported?'Conferir · informada como realizada':(unknownDate?'Realizada · data não informada':'Registrada como realizada');
         const chronologyNote=unknownDate?'<br><strong>Observação:</strong> a posição deste registro usa a data prevista apenas para organização; ela não representa a data real da aplicação.':'';
         const reviewNote=reviewReported?'<br><strong>Revisão necessária:</strong> o responsável informou esta dose como realizada, mas existe etapa anterior da sequência sem confirmação.':'';
-        card.innerHTML=`<div class="record-card-top"><div><div class="record-title">${item.vacina}</div><div class="record-dose">${item.dose||'Dose'}</div></div><span class="record-completed-badge">${completedLabel}</span></div><div class="record-dates"><div class="record-date-box"><small>Data prevista</small><strong>${planned}</strong></div><div class="record-date-box"><small>Aplicação</small><strong>${applied}</strong></div></div><div class="record-meta">Idade indicada: ${item.idadeIndicada||getVaccineGroup(item.vacinaId)}<br>Registrado por ${actor}<br>${registered}${chronologyNote}${reviewNote}</div>`;
+        card.innerHTML=`<div class="record-card-top"><div><div class="record-title">${item.vacina}</div><div class="record-dose">${item.dose||'Dose'}</div></div><span class="record-completed-badge">${completedLabel}</span></div><div class="record-dates"><div class="record-date-box"><small>Data prevista pelo calendário</small><strong>${planned}</strong></div><div class="record-date-box"><small>Data informada da aplicação</small><strong>${applied}</strong></div></div><div class="record-meta">Quando tomar: ${item.idadeIndicada||getVaccineGroup(item.vacinaId)}<br>Informado por ${actor} em ${registered}${chronologyNote}${reviewNote}</div>`;
         list.appendChild(card);
       });
     }
@@ -4500,7 +4771,8 @@
           });
         if(error)throw error;
         if(!data?.ok)throw new Error(data?.message||'Convite bloqueado pelo servidor.');
-        document.getElementById('generatedInviteEmail').textContent=`Convite criado para ${email}.`;
+        const inviteUrl=`${location.origin}${location.pathname}?invite=${encodeURIComponent(inviteCode)}&email=${encodeURIComponent(email)}`;
+        document.getElementById('generatedInviteEmail').innerHTML=`Convite criado para <strong>${escapeHtml(email)}</strong>.<br><span class="invite-link-hint">A conta convidada deve entrar com exatamente esse Gmail.</span><br><button class="mini-btn" type="button" onclick="navigator.clipboard?.writeText('${inviteUrl}')">Copiar link do convite</button>`;
         document.getElementById('inviteResult').classList.remove('hidden');
         inviteResponsibleEmail.value='';
       }catch(err){
@@ -4634,6 +4906,11 @@
       const settings=JSON.parse(localStorage.getItem('configuracoesResponsavel')||'null')||{lembreteUmDiaAntes:true,lembreteAtrasadas:true};
       document.getElementById('notificationTomorrow').checked=settings.lembreteUmDiaAntes!==false;
       document.getElementById('notificationLate').checked=settings.lembreteAtrasadas!==false;
+      const selectedChild=JSON.parse(localStorage.getItem('criancaAtual')||'null');
+      const selectedName=document.getElementById('profileSelectedChildName');
+      const selectedAge=document.getElementById('profileSelectedChildAge');
+      if(selectedName)selectedName.textContent=selectedChild?.nome||'Nenhuma criança selecionada';
+      if(selectedAge)selectedAge.textContent=selectedChild?calculateAgeText(selectedChild.dataNascimento):'Selecione uma criança para acompanhar';
       const adminButton=document.getElementById('adminProfileButton');
       if(adminButton)adminButton.classList.toggle('hidden',currentUserRole!=='admin');
     }
@@ -4927,7 +5204,7 @@
     }
 
     function openConsistencyReview(){buildConsistencyPage();showScreen(consistencyScreen)}
-    function buildConsistencyPage(){const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');const list=document.getElementById('consistencyList');if(!child){list.innerHTML='<div class="notification-empty">Nenhuma criança selecionada.</div>';return}const issues=findConsistencyIssues(child);if(!issues.length){list.innerHTML='<div class="success-panel">Nenhuma inconsistência de sequência foi encontrada nos registros atuais.</div>';return}list.innerHTML='';issues.forEach(issue=>{const card=document.createElement('div');card.className='feature-card';const missingText=issue.missing.map(v=>`${v.nome} — ${v.dose}`).join(', ');card.innerHTML=`<h3>${escapeHtml(issue.later?.nome||issue.laterId)} — ${escapeHtml(issue.later?.dose||'')}</h3><p>Está concluída, mas falta registro anterior: <strong>${escapeHtml(missingText)}</strong>.</p><button class="dependency-link" type="button">Revisar primeira pendência</button>`;card.querySelector('button').onclick=()=>openVaccineDetail(issue.missing[0].id);list.appendChild(card)})}
+    function buildConsistencyPage(){const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');const list=document.getElementById('consistencyList');if(!child){list.innerHTML='<div class="notification-empty">Nenhuma criança selecionada.</div>';return}const issues=findConsistencyIssues(child);if(!issues.length){list.innerHTML='<div class="success-panel">Nenhum registro que precise de conferência foi encontrado.</div>';return}list.innerHTML='';issues.forEach(issue=>{const card=document.createElement('div');card.className='feature-card';const missingText=issue.missing.map(v=>`${v.nome} — ${v.dose}`).join(', ');card.innerHTML=`<h3>${escapeHtml(issue.later?.nome||issue.laterId)} — ${escapeHtml(issue.later?.dose||'')}</h3><p>Foi informada como realizada, mas falta conferir uma etapa anterior: <strong>${escapeHtml(missingText)}</strong>.</p><button class="dependency-link" type="button">Conferir primeiro registro</button>`;card.querySelector('button').onclick=()=>openVaccineDetail(issue.missing[0].id);list.appendChild(card)})}
 
     function openCompletionScreen(){
       const child=JSON.parse(localStorage.getItem('criancaAtual'));const vaccineId=localStorage.getItem('vacinaSelecionada');if(!child||!vaccineId)return;
@@ -4983,7 +5260,42 @@
       }
     }
 
-    function generateNotifications(){const settings=JSON.parse(localStorage.getItem('configuracoesResponsavel')||'null')||{lembreteUmDiaAntes:true,lembreteAtrasadas:true};const children=JSON.parse(localStorage.getItem('criancas')||'[]');const today=startOfDay(new Date());const generated=[];children.forEach(child=>{getCalendar(child).forEach(v=>{const status=getVaccineStatus(v,child);if(status.key==='completed')return;const diff=Math.round((startOfDay(v.dateObject)-today)/86400000);if(settings.lembreteUmDiaAntes!==false&&diff===1)generated.push({key:`tomorrow:${child.id}:${v.id}:${formatDateInput(today)}`,title:'Vacina amanhã',message:`${child.nome}: ${v.nome} — ${v.dose}, prevista para ${formatDateBR(v.dateObject)}.`,childId:child.id,vaccineId:v.id,type:'proxima'});if(settings.lembreteAtrasadas!==false&&diff<0){const days=Math.abs(diff);if(days===1||(days>1&&(days-1)%7===0))generated.push({key:`late:${child.id}:${v.id}:${days}`,title:'Vacina em atraso',message:`${child.nome}: ${v.nome} — ${v.dose} está atrasada há ${days} dia${days===1?'':'s'}.`,childId:child.id,vaccineId:v.id,type:'atrasada'})}})});return generated}
+    function generateNotifications(){
+      const settings=JSON.parse(localStorage.getItem('configuracoesResponsavel')||'null')||{lembreteUmDiaAntes:true,lembreteAtrasadas:true};
+      const children=JSON.parse(localStorage.getItem('criancas')||'[]');
+      const today=startOfDay(new Date());
+      const generated=[];
+
+      children.forEach(child=>{
+        getCalendar(child).forEach(v=>{
+          const status=getVaccineStatus(v,child);
+          if(status.key==='completed')return;
+          const diff=Math.round((startOfDay(v.dateObject)-today)/86400000);
+
+          if(settings.lembreteUmDiaAntes!==false&&diff===1){
+            generated.push({
+              key:`tomorrow:${child.id}:${v.id}:${formatDateInput(today)}`,
+              title:'Vacina amanhã',
+              message:`${child.nome}: ${v.nome} — ${v.dose}, prevista para ${formatDateBR(v.dateObject)}. Confira a caderneta e programe a ida à unidade de saúde.`,
+              childId:child.id,vaccineId:v.id,type:'proxima'
+            });
+          }
+
+          if(settings.lembreteAtrasadas!==false&&diff<0){
+            const days=Math.abs(diff);
+            if(days===1||(days>1&&(days-1)%7===0)){
+              generated.push({
+                key:`late:${child.id}:${v.id}:${days}`,
+                title:'Vacina atrasada — procure uma unidade',
+                message:`${child.nome}: ${v.nome} — ${v.dose} está atrasada há ${days} dia${days===1?'':'s'}. Procure o posto de vacinação mais próximo para regularizar a dose.`,
+                childId:child.id,vaccineId:v.id,type:'atrasada'
+              });
+            }
+          }
+        });
+      });
+      return generated;
+    }
     function refreshNotifications(showBrowser){let stored=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');const known=new Set(stored.map(n=>n.key));generateNotifications().forEach(n=>{if(known.has(n.key))return;const item={...n,id:Date.now()+Math.random(),createdAt:new Date().toISOString(),read:false};stored.unshift(item);known.add(n.key);if(showBrowser&&'Notification' in window&&Notification.permission==='granted'){new Notification(item.title,{body:item.message})}});localStorage.setItem('notificacoesApp',JSON.stringify(stored.slice(0,100)));if(!notificationScreen.classList.contains('hidden'))buildNotificationCenter()}
     function openNotificationCenter(){refreshNotifications(false);buildNotificationCenter();showScreen(notificationScreen)}
     function buildNotificationCenter(){const list=document.getElementById('notificationList');const items=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');if(!items.length){list.innerHTML='<div class="notification-empty">Nenhum lembrete gerado até o momento.</div>';return}list.innerHTML='';items.forEach(item=>{const card=document.createElement('button');card.type='button';card.className=`notification-card ${item.read?'':'unread'}`;card.style.width='100%';card.style.textAlign='left';card.innerHTML=`<small>${escapeHtml(formatDateTimeBR(item.createdAt))}</small><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.message)}</p>`;card.onclick=()=>{markNotificationRead(item.id);const children=JSON.parse(localStorage.getItem('criancas')||'[]');const child=children.find(c=>String(c.id)===String(item.childId));if(child){localStorage.setItem('criancaAtual',JSON.stringify(child));openVaccineDetail(item.vaccineId)}};list.appendChild(card)})}
@@ -5069,22 +5381,22 @@
 
       if(issues.length){
         summary.classList.add('warning');
-        title.textContent=`${issues.length} registro${issues.length>1?'s':''} precisa${issues.length>1?'m':''} de revisão`;
-        text.textContent='Há doses posteriores concluídas sem registro de uma etapa anterior da sequência.';
+        title.textContent=`${issues.length} registro${issues.length>1?'s':''} para conferir`;
+        text.textContent='Encontramos informações que podem estar fora de sequência. Confira os registros.';
         lateBox.classList.remove('hidden');
-        lateBox.innerHTML=`<button type="button" style="border:0;background:transparent;color:inherit;font:inherit;font-weight:700" onclick="openConsistencyReview()">Revisar consistência ›</button>`;
+        lateBox.innerHTML=`<button type="button" style="border:0;background:transparent;color:inherit;font:inherit;font-weight:700" onclick="openConsistencyReview()">Conferir registros ›</button>`;
         if(vaccineBadge){
           vaccineBadge.textContent='Revisar';
           vaccineBadge.className='child-vaccine-status is-review';
         }
       }else if(late.length){
         summary.classList.add('warning');
-        title.textContent=`${late.length} vacina${late.length>1?'s':''} precisa${late.length>1?'m':''} de atenção`;
-        text.textContent='Consulte a unidade de saúde para regularizar as doses pendentes.';
+        title.textContent=`${late.length} vacina${late.length>1?'s':''} atrasada${late.length>1?'s':''}`;
+        text.textContent='Procure uma unidade de saúde próxima para regularizar a vacinação.';
         lateBox.classList.remove('hidden');
-        lateBox.textContent=`${late.length} dose${late.length>1?'s':''} pendente${late.length>1?'s':''}.`;
+        lateBox.innerHTML=`<div class="late-action-copy"><strong>${late.length} dose${late.length>1?'s':''} atrasada${late.length>1?'s':''}</strong><span>Veja quais são e encontre um posto de vacinação.</span></div><div class="late-action-buttons"><button type="button" onclick="openLateVaccines()">Ver atrasadas</button><button type="button" onclick="openWhereToVaccinate()">Encontrar posto</button></div>`;
         if(vaccineBadge){
-          vaccineBadge.textContent=`${late.length} pendente${late.length>1?'s':''}`;
+          vaccineBadge.textContent=`${late.length} atrasada${late.length>1?'s':''}`;
           vaccineBadge.className='child-vaccine-status is-warning';
         }
       }else{
@@ -5130,7 +5442,81 @@
     function openProfile(){refreshNotifications(false);buildProfilePage();showScreen(profileScreen)}
 
     // Segurança adicional no detalhe: mostra dependência pendente antes de concluir.
-    function buildVaccineDetail(vaccineId){const child=JSON.parse(localStorage.getItem('criancaAtual'));if(!child)return;const vaccine=getCalendar(child).find(v=>v.id===vaccineId)||vaccineSchedule.find(v=>v.id===vaccineId);if(!vaccine)return;const status=getVaccineStatus(vaccine,child);const historyItem=(child.historicoInicial||[]).find(i=>i.vacinaId===vaccine.id);const information=vaccineInformation[vaccine.nome]||{diseases:'Informação será cadastrada posteriormente.',notes:'Sem observações adicionais.'};document.getElementById('detailChildName').textContent=child.nome;document.getElementById('detailStatus').textContent=status.label;document.getElementById('detailVaccineName').textContent=vaccine.nome;document.getElementById('detailDose').textContent=vaccine.dose;document.getElementById('detailAge').textContent=vaccine.grupo;const date=vaccine.dateObject||businessDay(addMonths(parseDate(child.dataNascimento),vaccine.idadeMeses));document.getElementById('detailDate').textContent=formatDateBR(date);if(vaccine.ajustadaPorDiaUtil&&vaccine.motivoAjuste){document.getElementById('detailDate').textContent+=` (ajustada para o próximo dia útil)`;}document.getElementById('detailType').textContent=vaccine.tipo||'Dose';document.getElementById('detailDiseases').textContent=information.diseases;document.getElementById('detailNotes').textContent=vaccine.nota||information.notes;const app=document.getElementById('detailApplicationDate');if(historyItem?.dataAplicacao)app.textContent=formatDateBR(parseDate(historyItem.dataAplicacao));else if(status.key==='completed'&&historyItem?.dataAplicacaoDesconhecida===true)app.textContent='Data da aplicação não informada';else if(status.key==='completed')app.textContent='Não informada';else app.textContent='Ainda não realizada';const alertBox=document.getElementById('detailAlert');alertBox.className='detail-alert hidden';const missing=getMissingDependencies(vaccine.id,child);if(status.key!=='completed'&&missing.length){alertBox.className='detail-alert review';alertBox.innerHTML=`Antes de concluir esta dose, revise: <strong>${escapeHtml(missing.map(v=>`${v.nome} — ${v.dose}`).join(', '))}</strong>.`;}else if(status.key==='late'){const days=calculateLateDays(date);alertBox.className='detail-alert late';alertBox.textContent=`Esta vacina está atrasada há ${days} dia${days===1?'':'s'}. Consulte a unidade de saúde para regularizar a vacinação.`}else if(status.key==='review'){alertBox.className='detail-alert review';alertBox.textContent=historyItem?.relatadaComoRealizada===true?'O responsável informou esta dose como realizada, mas existe uma etapa anterior da sequência sem confirmação. O registro foi preservado e ficou pendente de revisão.':'No cadastro inicial foi informado que não há certeza sobre esta dose. Confirme a informação quando possível.'}else if(status.key==='completed'){alertBox.className='detail-alert completed';alertBox.textContent=historyItem?.dataAplicacaoDesconhecida===true?'Esta dose está registrada como realizada, mas a data da aplicação não foi informada.':'Esta dose está registrada como realizada.'}const complete=document.getElementById('detailCompleteButton'),edit=document.getElementById('detailEditButton');if(status.key==='completed'){complete.classList.add('hidden');edit.classList.remove('hidden')}else{complete.classList.remove('hidden');edit.classList.add('hidden');complete.disabled=missing.length>0;complete.textContent=missing.length?'Revise a dose anterior':'Marcar como realizada';if(missing.length)complete.onclick=()=>openVaccineDetail(missing[0].id);else complete.onclick=openCompletionScreen}}
+    function buildVaccineDetail(vaccineId){
+      const child=JSON.parse(localStorage.getItem('criancaAtual'));
+      if(!child)return;
+      const vaccine=getCalendar(child).find(v=>v.id===vaccineId)||vaccineSchedule.find(v=>v.id===vaccineId);
+      if(!vaccine)return;
+
+      const status=getVaccineStatus(vaccine,child);
+      const historyItem=(child.historicoInicial||[]).find(i=>i.vacinaId===vaccine.id);
+      const information=vaccineInformation[vaccine.nome]||{diseases:'Informação será cadastrada posteriormente.',notes:'Sem observações adicionais.'};
+
+      document.getElementById('detailChildName').textContent=child.nome;
+      document.getElementById('detailStatus').textContent=status.label;
+      document.getElementById('detailVaccineName').textContent=vaccine.nome;
+      document.getElementById('detailDose').textContent=vaccine.dose;
+      document.getElementById('detailAge').textContent=vaccine.grupo;
+
+      const date=vaccine.dateObject||businessDay(addMonths(parseDate(child.dataNascimento),vaccine.idadeMeses));
+      document.getElementById('detailDate').textContent=formatDateBR(date);
+      if(vaccine.ajustadaPorDiaUtil&&vaccine.motivoAjuste){
+        document.getElementById('detailDate').textContent+=' (próximo dia útil)';
+      }
+
+      document.getElementById('detailType').textContent=vaccine.tipo||'Dose';
+      document.getElementById('detailDiseases').textContent=information.diseases;
+      document.getElementById('detailNotes').textContent=vaccine.nota||information.notes;
+
+      const app=document.getElementById('detailApplicationDate');
+      if(historyItem?.dataAplicacao)app.textContent=formatDateBR(parseDate(historyItem.dataAplicacao));
+      else if(status.key==='completed'&&historyItem?.dataAplicacaoDesconhecida===true)app.textContent='Data não informada pelo responsável';
+      else if(status.key==='completed')app.textContent='Não informada';
+      else app.textContent='Ainda não registrada';
+
+      const alertBox=document.getElementById('detailAlert');
+      alertBox.className='detail-alert hidden';
+      const missing=getMissingDependencies(vaccine.id,child);
+
+      if(status.key!=='completed'&&missing.length){
+        alertBox.className='detail-alert review';
+        alertBox.innerHTML=`<strong>Confira uma dose anterior antes de continuar.</strong><br>${escapeHtml(missing.map(v=>`${v.nome} — ${v.dose}`).join(', '))}`;
+      }else if(status.key==='late'){
+        const days=calculateLateDays(date);
+        alertBox.className='detail-alert late';
+        alertBox.innerHTML=`<strong>Esta vacina está atrasada há ${days} dia${days===1?'':'s'}.</strong><br>Procure uma unidade de saúde próxima para regularizar a vacinação.<button class="inline-location-btn" type="button" onclick="openWhereToVaccinate()">Encontrar posto de vacinação</button>`;
+      }else if(status.key==='review'){
+        alertBox.className='detail-alert review';
+        alertBox.textContent=historyItem?.relatadaComoRealizada===true
+          ?'O responsável informou esta dose como realizada, mas existe uma etapa anterior sem confirmação. Confira o registro.'
+          :'No cadastro inicial foi informado que não há certeza sobre esta dose. Confira a informação quando possível.';
+      }else if(status.key==='completed'){
+        alertBox.className='detail-alert completed';
+        alertBox.textContent=historyItem?.dataAplicacaoDesconhecida===true
+          ?'Registrada como realizada pelo responsável. A data da aplicação não foi informada.'
+          :'Registrada como realizada pelo responsável.';
+      }
+
+      const complete=document.getElementById('detailCompleteButton');
+      const edit=document.getElementById('detailEditButton');
+      const help=document.getElementById('detailActionHelp');
+
+      if(status.key==='completed'){
+        complete.classList.add('hidden');
+        edit.classList.remove('hidden');
+        if(help)help.textContent='Se a marcação estiver errada, você pode corrigir ou desfazer o registro.';
+      }else{
+        complete.classList.remove('hidden');
+        edit.classList.add('hidden');
+        complete.disabled=missing.length>0;
+        complete.textContent=missing.length?'Conferir dose anterior':'Registrar como realizada';
+        if(help)help.textContent=missing.length
+          ?'Confira a sequência antes de registrar esta dose.'
+          :'Registre aqui uma vacina que já foi aplicada. Esta marcação é informada pelo responsável.';
+        if(missing.length)complete.onclick=()=>openVaccineDetail(missing[0].id);
+        else complete.onclick=openCompletionScreen;
+      }
+    }
 
 
     function calculateAgeText(birthValue){const birth=parseDate(birthValue),today=new Date();let months=(today.getFullYear()-birth.getFullYear())*12+today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())months--;if(months<1){const days=Math.max(0,Math.floor((startOfDay(today)-startOfDay(birth))/86400000));return `${days} dia${days===1?'':'s'}`}if(months<12)return `${months} meses`;const years=Math.floor(months/12),remaining=months%12;return remaining===0?`${years} ano${years>1?'s':''}`:`${years} ano${years>1?'s':''} e ${remaining} meses`}
