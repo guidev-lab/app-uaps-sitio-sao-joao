@@ -5,7 +5,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#4A5640" name="theme-color"/>
-<title>Vacina em Dia</title>
+
+<link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"/>
+<meta name="application-name" content="VacinSUS+"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="VacinSUS+"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="format-detection" content="telephone=no"/>
+
+<title>VacinSUS+</title>
 <style>
     *{margin:0;padding:0;box-sizing:border-box}
     html,body{width:100%;min-height:100%}
@@ -3033,6 +3045,417 @@
     .records-history-screen .record-completed-badge{max-width:150px}
   }
 
+
+  /* ===== EDITAR REGISTRO DE VACINA — PALETA OLIVA ===== */
+  #editRecordScreen{
+    background:
+      radial-gradient(circle at 82% 4%,rgba(242,201,76,.045),transparent 22%),
+      linear-gradient(180deg,#526047 0%,#4A5640 100%)!important;
+    color:#FFFFFF!important;
+  }
+
+  #editRecordScreen .feature-top small{
+    color:rgba(255,255,255,.64)!important;
+  }
+
+  #editRecordScreen .feature-top strong{
+    color:#FFFFFF!important;
+  }
+
+  #editRecordScreen .detail-back{
+    background:rgba(255,255,255,.08)!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    color:#FFFFFF!important;
+  }
+
+  #editRecordScreen .feature-card{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+    border-radius:20px!important;
+    box-shadow:
+      0 12px 26px rgba(24,31,20,.14),
+      inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  #editRecordScreen .feature-card h3{
+    color:#FFFFFF!important;
+    font-size:18px!important;
+    margin-bottom:5px!important;
+  }
+
+  #editRecordScreen .feature-card p{
+    color:rgba(255,255,255,.72)!important;
+  }
+
+  #editRecordScreen .field-group label{
+    color:#FFFFFF!important;
+  }
+
+  #editRecordScreen #editApplicationDate{
+    background:rgba(255,255,255,.095)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(242,201,76,.40)!important;
+    box-shadow:none!important;
+  }
+
+  #editRecordScreen #editApplicationDate:focus{
+    border-color:#F2C94C!important;
+    box-shadow:0 0 0 3px rgba(242,201,76,.14)!important;
+  }
+
+  #editRecordScreen input[type="date"]::-webkit-calendar-picker-indicator{
+    filter:invert(1)!important;
+    opacity:.78!important;
+  }
+
+  #editRecordScreen .history-unknown-date{
+    color:rgba(255,255,255,.80)!important;
+  }
+
+  #editRecordScreen .history-unknown-date input{
+    accent-color:#F2C94C!important;
+  }
+
+  #editRecordScreen .profile-note{
+    margin-top:10px!important;
+    padding:13px 14px!important;
+    background:rgba(255,255,255,.07)!important;
+    border:1px solid rgba(255,255,255,.14)!important;
+    border-radius:14px!important;
+    color:rgba(255,255,255,.76)!important;
+    line-height:1.5!important;
+  }
+
+  #editRecordScreen #saveEditRecordButton{
+    min-height:54px!important;
+    background:#111716!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    border-radius:18px!important;
+    box-shadow:0 10px 22px rgba(0,0,0,.20)!important;
+    text-shadow:none!important;
+  }
+
+  #editRecordScreen #saveEditRecordButton:hover,
+  #editRecordScreen #saveEditRecordButton:focus-visible{
+    background:#1B221E!important;
+    border-color:rgba(242,201,76,.34)!important;
+  }
+
+  #editRecordScreen .danger-btn{
+    min-height:54px!important;
+    background:rgba(111,55,47,.16)!important;
+    color:#FFD2CB!important;
+    border:1px solid rgba(216,113,96,.34)!important;
+    border-radius:18px!important;
+    box-shadow:none!important;
+  }
+
+  #editRecordScreen .danger-btn:hover,
+  #editRecordScreen .danger-btn:focus-visible{
+    background:rgba(128,60,51,.22)!important;
+    border-color:rgba(227,129,112,.46)!important;
+  }
+
+  #editRecordScreen .field-error{
+    color:#FFD2CB!important;
+  }
+
+  #editRecordScreen .feature-container > .profile-note,
+  #editRecordScreen .form + .profile-note{
+    background:rgba(255,255,255,.06)!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    color:rgba(255,255,255,.72)!important;
+  }
+
+
+  /* ===== MINHAS CRIANÇAS + RESPONSÁVEIS — PADRONIZAÇÃO VISUAL ===== */
+
+  .children-screen,
+  .linked-screen{
+    background:
+      radial-gradient(circle at 82% 4%,rgba(242,201,76,.045),transparent 22%),
+      linear-gradient(180deg,#526047 0%,#4A5640 100%)!important;
+    color:#FFFFFF!important;
+  }
+
+  .children-container,
+  .linked-container{
+    max-width:480px!important;
+  }
+
+  /* Cabeçalhos */
+  .children-top,
+  .linked-top{
+    margin-bottom:18px!important;
+    align-items:center!important;
+  }
+
+  .children-top-text small,
+  .linked-top-text small{
+    color:rgba(255,255,255,.64)!important;
+    letter-spacing:.06em!important;
+  }
+
+  .children-top-text strong,
+  .linked-top-text strong{
+    color:#FFFFFF!important;
+    font-size:20px!important;
+    line-height:1.2!important;
+  }
+
+  .children-screen .detail-back,
+  .linked-screen .detail-back{
+    background:rgba(255,255,255,.08)!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    color:#FFFFFF!important;
+    box-shadow:none!important;
+  }
+
+  .children-intro{
+    margin-bottom:16px!important;
+    color:rgba(255,255,255,.72)!important;
+    font-size:12.5px!important;
+    line-height:1.5!important;
+  }
+
+  /* Cards de crianças */
+  .children-list{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:12px!important;
+  }
+
+  .children-screen .child-card-manage{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+    border-radius:20px!important;
+    color:#FFFFFF!important;
+    box-shadow:
+      0 12px 26px rgba(24,31,20,.14),
+      inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  .children-screen .child-card-manage.active{
+    border-color:rgba(242,201,76,.42)!important;
+    box-shadow:
+      0 12px 26px rgba(24,31,20,.14),
+      0 0 0 1px rgba(242,201,76,.10),
+      inset 0 1px 0 rgba(255,255,255,.06)!important;
+  }
+
+  .children-screen .child-card-name{
+    color:#FFFFFF!important;
+    font-size:16px!important;
+  }
+
+  .children-screen .child-card-age{
+    color:rgba(255,255,255,.68)!important;
+  }
+
+  .children-screen .active-child-badge{
+    background:rgba(242,201,76,.12)!important;
+    color:#FFF1B8!important;
+    border:1px solid rgba(242,201,76,.28)!important;
+  }
+
+  .children-screen .child-card-status{
+    background:rgba(255,255,255,.07)!important;
+    border:1px solid rgba(255,255,255,.11)!important;
+    color:rgba(255,255,255,.78)!important;
+  }
+
+  .children-screen .child-card-status.warning{
+    background:rgba(174,77,61,.18)!important;
+    border-color:rgba(220,112,94,.32)!important;
+    color:#FFD0C8!important;
+  }
+
+  .children-screen .children-add-btn{
+    margin-top:16px!important;
+    min-height:54px!important;
+    background:#111716!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    border-radius:18px!important;
+    box-shadow:0 10px 22px rgba(0,0,0,.18)!important;
+  }
+
+  .children-screen .children-add-btn:hover,
+  .children-screen .children-add-btn:focus-visible{
+    background:#1B221E!important;
+    border-color:rgba(242,201,76,.30)!important;
+  }
+
+  .children-screen .children-empty{
+    background:rgba(255,255,255,.07)!important;
+    border:1px solid rgba(255,255,255,.14)!important;
+    color:rgba(255,255,255,.76)!important;
+  }
+
+  /* Responsáveis vinculados */
+  .linked-screen .linked-child-card{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(242,201,76,.24)!important;
+    border-radius:20px!important;
+    box-shadow:
+      0 12px 26px rgba(24,31,20,.14),
+      inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  .linked-screen .linked-child-card small{
+    color:rgba(255,255,255,.62)!important;
+  }
+
+  .linked-screen .linked-child-card strong{
+    color:#FFFFFF!important;
+  }
+
+  .linked-screen .linked-count{
+    background:rgba(242,201,76,.12)!important;
+    color:#FFF1B8!important;
+    border:1px solid rgba(242,201,76,.25)!important;
+  }
+
+  .linked-screen .linked-info{
+    background:rgba(255,255,255,.07)!important;
+    border:1px solid rgba(255,255,255,.14)!important;
+    color:rgba(255,255,255,.76)!important;
+    border-radius:16px!important;
+  }
+
+  .linked-screen .linked-section-title{
+    margin:20px 0 10px!important;
+    color:#FFFFFF!important;
+    font-size:12px!important;
+    font-weight:800!important;
+    letter-spacing:.05em!important;
+    text-transform:uppercase!important;
+  }
+
+  .linked-screen .linked-list,
+  .linked-screen .invite-list{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:10px!important;
+  }
+
+  .linked-screen .responsible-card,
+  .linked-screen .invite-card{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.045))!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    border-radius:18px!important;
+    box-shadow:
+      0 10px 22px rgba(24,31,20,.12),
+      inset 0 1px 0 rgba(255,255,255,.04)!important;
+  }
+
+  .linked-screen .responsible-name,
+  .linked-screen .invite-email{
+    color:#FFFFFF!important;
+  }
+
+  .linked-screen .responsible-email,
+  .linked-screen .invite-date{
+    color:rgba(255,255,255,.68)!important;
+  }
+
+  .linked-screen .role-badge{
+    background:rgba(242,201,76,.11)!important;
+    color:#FFF1B8!important;
+    border:1px solid rgba(242,201,76,.24)!important;
+  }
+
+  .linked-screen .pending-badge{
+    background:rgba(221,168,95,.14)!important;
+    color:#FFE1A6!important;
+    border:1px solid rgba(221,168,95,.28)!important;
+  }
+
+  .linked-screen .responsible-actions button,
+  .linked-screen .invite-actions button{
+    background:rgba(255,255,255,.07)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.14)!important;
+  }
+
+  .linked-screen .responsible-actions .mini-danger,
+  .linked-screen .invite-actions .mini-danger{
+    background:rgba(142,63,52,.16)!important;
+    color:#FFD0C8!important;
+    border-color:rgba(220,112,94,.30)!important;
+  }
+
+  .linked-screen .linked-add-btn{
+    min-height:54px!important;
+    margin-top:18px!important;
+    background:#111716!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    border-radius:18px!important;
+    box-shadow:0 10px 22px rgba(0,0,0,.18)!important;
+  }
+
+  .linked-screen .linked-add-btn:hover,
+  .linked-screen .linked-add-btn:focus-visible{
+    background:#1B221E!important;
+    border-color:rgba(242,201,76,.30)!important;
+  }
+
+  /* Bottom nav consistente nas duas telas */
+  .children-screen .bottom-nav,
+  .linked-screen .bottom-nav{
+    background:#0E1412!important;
+    border:1px solid rgba(255,255,255,.08)!important;
+    box-shadow:0 18px 40px rgba(0,0,0,.28)!important;
+  }
+
+  .children-screen .nav-button,
+  .linked-screen .nav-button,
+  .children-screen .nav-button .nav-icon,
+  .linked-screen .nav-button .nav-icon{
+    color:#FFFFFF!important;
+  }
+
+  .children-screen .nav-button.active,
+  .linked-screen .nav-button.active{
+    background:rgba(242,201,76,.11)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(242,201,76,.16)!important;
+  }
+
+
+  /* ===== PWA ===== */
+  .pwa-toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(94px + env(safe-area-inset-bottom));
+    z-index:10050;
+    width:min(calc(100% - 32px),420px);
+    transform:translateX(-50%);
+    padding:12px 14px;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:14px;
+    background:#111716;
+    color:#FFFFFF;
+    box-shadow:0 14px 34px rgba(0,0,0,.28);
+    font-size:12px;
+    line-height:1.45;
+    text-align:center;
+  }
+  #installPwaButton span:last-child{
+    color:#F2C94C!important;
+    font-size:18px!important;
+    font-weight:800!important;
+  }
+  @media(display-mode:standalone){
+    #installPwaButton{display:none!important}
+  }
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
@@ -3466,6 +3889,7 @@
 <div class="profile-card-title">Crianças e responsáveis</div>
 <button class="profile-action" onclick="openChildren()" type="button"><span>Minhas crianças</span><span>›</span></button>
 <button class="profile-action" onclick="openLinkedResponsibles()" type="button"><span>Responsáveis vinculados</span><span>›</span></button>
+<button class="profile-action hidden" id="installPwaButton" onclick="installPwa()" type="button"><span>Instalar VacinSUS+</span><span>↓</span></button>
 </div>
 <div class="profile-card">
 <div class="profile-card-title">Vacinação e ajuda</div>
@@ -3544,7 +3968,7 @@
 <label for="applicationDate">Quando a vacina foi aplicada?</label>
 <input class="input" id="applicationDate" type="date"/>
 <label class="history-unknown-date"><input id="applicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label>
-<span class="field-error" id="applicationDateError">Informe uma data válida, que não seja futura nem anterior ao nascimento da criança, ou marque “Não sei a data da aplicação”.</span>
+<span class="field-error" id="applicationDateError">A data da aplicação deve ser igual ou posterior à data prevista da vacina e não pode ser futura. Se você não souber a data, marque “Não sei a data da aplicação”.</span>
 </div>
 <div class="completion-help">Este registro é informado pelo responsável e não funciona como comprovante oficial. Se você não souber a data, o app registrará apenas que a vacina foi aplicada, sem inventar uma data.</div>
 <label class="confirmation-box">
@@ -3570,7 +3994,7 @@
 <div class="feature-top"><button class="detail-back" onclick="backToVaccineDetail()" type="button">‹</button><div class="feature-heading"><small>Registro realizado</small><strong>Editar vacina</strong></div></div>
 <div class="feature-card"><h3 id="editRecordVaccineName">-</h3><p id="editRecordDose">-</p></div>
 <form class="form" id="editRecordForm" novalidate="" style="max-width:none">
-<div class="field-group"><label for="editApplicationDate">Data real da aplicação</label><input class="input" id="editApplicationDate" type="date"/><label class="history-unknown-date"><input id="editApplicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label><span class="field-error" id="editApplicationDateError">Informe uma data válida ou marque “Não sei a data da aplicação”.</span></div>
+<div class="field-group"><label for="editApplicationDate">Data real da aplicação</label><input class="input" id="editApplicationDate" type="date"/><label class="history-unknown-date"><input id="editApplicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label><span class="field-error" id="editApplicationDateError">A data da aplicação deve ser igual ou posterior à data prevista da vacina e não pode ser futura. Se você não souber a data, marque “Não sei a data da aplicação”.</span></div>
 <div class="profile-note">Se a data for desconhecida, o histórico continuará mostrando a dose como concluída, mas sem atribuir uma data estimada.</div>
 <button class="primary-btn" id="saveEditRecordButton" type="submit">Salvar correção</button>
 </form>
@@ -4432,7 +4856,7 @@
         const group=document.createElement('div');group.className='history-age-group';group.innerHTML=`<h2 class="age-title">${groupName}</h2>`;
         vaccines.forEach(v=>{
           const card=document.createElement('div');card.className='vaccine-history-card';
-          card.innerHTML=`<div class="vaccine-name">${v.nome}</div><div class="vaccine-details">${v.dose}<br>Data prevista: ${formatDateBR(v.dateObject)}</div><div class="history-question">Esta dose foi realizada?</div><div class="answer-options"><label class="answer-option"><input type="radio" name="history_${v.id}" value="realizada" onchange="onHistoryAnswerChange('${v.id}')">Realizada</label><label class="answer-option"><input type="radio" name="history_${v.id}" value="nao_realizada" onchange="onHistoryAnswerChange('${v.id}')">Não realizada</label><label class="answer-option"><input type="radio" name="history_${v.id}" value="nao_sei" onchange="onHistoryAnswerChange('${v.id}')">Não sei informar</label></div><div class="history-realized-details" id="historyDetails_${v.id}"><label class="history-date-label" for="historyDate_${v.id}">Data em que a vacina foi aplicada</label><input class="input" id="historyDate_${v.id}" type="date" min="${child.dataNascimento}" max="${formatDateInput(new Date())}" onchange="checkHistory()"><label class="history-unknown-date"><input id="historyUnknownDate_${v.id}" type="checkbox" onchange="toggleHistoryUnknownDate('${v.id}')">Não sei a data da aplicação</label><span class="history-date-error" id="historyDateError_${v.id}">Informe a data da aplicação ou marque “Não sei a data da aplicação”.</span></div>`;
+          card.innerHTML=`<div class="vaccine-name">${v.nome}</div><div class="vaccine-details">${v.dose}<br>Data prevista: ${formatDateBR(v.dateObject)}</div><div class="history-question">Esta dose foi realizada?</div><div class="answer-options"><label class="answer-option"><input type="radio" name="history_${v.id}" value="realizada" onchange="onHistoryAnswerChange('${v.id}')">Realizada</label><label class="answer-option"><input type="radio" name="history_${v.id}" value="nao_realizada" onchange="onHistoryAnswerChange('${v.id}')">Não realizada</label><label class="answer-option"><input type="radio" name="history_${v.id}" value="nao_sei" onchange="onHistoryAnswerChange('${v.id}')">Não sei informar</label></div><div class="history-realized-details" id="historyDetails_${v.id}"><label class="history-date-label" for="historyDate_${v.id}">Data em que a vacina foi aplicada</label><input class="input" id="historyDate_${v.id}" type="date" min="${formatDateInput(v.dateObject)}" max="${formatDateInput(new Date())}" onchange="checkHistory()"><label class="history-unknown-date"><input id="historyUnknownDate_${v.id}" type="checkbox" onchange="toggleHistoryUnknownDate('${v.id}')">Não sei a data da aplicação</label><span class="history-date-error" id="historyDateError_${v.id}">A data deve ser igual ou posterior à data prevista da vacina. Se você não souber a data, marque “Não sei a data da aplicação”.</span></div>`;
           group.appendChild(card)
         });
         list.appendChild(group)
@@ -4471,7 +4895,8 @@
         const error=document.getElementById(`historyDateError_${v.id}`);
         if(selected.value==='realizada'){
           const info=getHistoryRealizedData(v.id);
-          const dateValid=!!info.date&&info.date<=formatDateInput(new Date());
+          const expectedValue=formatDateInput(v.dateObject);
+          const dateValid=!!info.date&&info.date>=expectedValue&&info.date<=formatDateInput(new Date());
           const complete=dateValid||info.unknown;
           if(!complete)valid=false;
           if(error)error.classList.toggle('show',!complete)
@@ -4848,14 +5273,43 @@
       showScreen(vaccineDetailScreen);
     }
 
-    function validateApplicationDate(value){
+    function getSelectedVaccineContext(){
+      const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
+      const vaccineId=localStorage.getItem('vacinaSelecionada');
+      if(!child||!vaccineId)return {child:null,vaccine:null};
+      const vaccine=getCalendar(child).find(v=>v.id===vaccineId)||vaccineSchedule.find(v=>v.id===vaccineId)||null;
+      return {child,vaccine};
+    }
+
+    function isVaccineDue(vaccine){
+      if(!vaccine)return false;
+      const expected=vaccine.dateObject
+        ? startOfDay(vaccine.dateObject)
+        : vaccine.dataPrevista
+          ? startOfDay(parseDate(vaccine.dataPrevista))
+          : null;
+      if(!expected)return false;
+      return startOfDay(new Date())>=expected;
+    }
+
+    function validateApplicationDate(value,expectedDate=null){
       if(!value)return false;
-      const child=JSON.parse(localStorage.getItem('criancaAtual'));
+      const {child,vaccine}=getSelectedVaccineContext();
       if(!child)return false;
-      const date=parseDate(value);
-      const birth=parseDate(child.dataNascimento);
+
+      const date=startOfDay(parseDate(value));
+      const birth=startOfDay(parseDate(child.dataNascimento));
       const today=startOfDay(new Date());
-      return date>=birth&&date<=today;
+      const expected=expectedDate
+        ? startOfDay(expectedDate)
+        : vaccine?.dateObject
+          ? startOfDay(vaccine.dateObject)
+          : vaccine?.dataPrevista
+            ? startOfDay(parseDate(vaccine.dataPrevista))
+            : null;
+
+      if(!expected)return false;
+      return date>=birth&&date>=expected&&date<=today;
     }
 
     function toggleCompletionUnknownDate(){
@@ -4871,7 +5325,9 @@
       const input=document.getElementById('applicationDate');
       const error=document.getElementById('applicationDateError');
       const unknown=document.getElementById('applicationDateUnknown').checked;
-      const validDate=unknown||validateApplicationDate(input.value);
+      const {vaccine}=getSelectedVaccineContext();
+      const due=isVaccineDue(vaccine);
+      const validDate=due&&(unknown||validateApplicationDate(input.value,vaccine?.dateObject));
       fieldState(input,error,validDate);
       document.getElementById('saveCompletionButton').disabled=!(validDate&&document.getElementById('completionConfirm').checked);
     }
@@ -4882,9 +5338,20 @@
 
     document.getElementById('completionForm').addEventListener('submit',async event=>{
       event.preventDefault();const button=document.getElementById('saveCompletionButton');if(button.disabled)return;const child=JSON.parse(localStorage.getItem('criancaAtual'));const responsible=JSON.parse(localStorage.getItem('responsavel'))||{};const vaccineId=localStorage.getItem('vacinaSelecionada');const vaccine=getCalendar(child).find(v=>v.id===vaccineId);if(!child||!vaccine)return;
+      if(!isVaccineDue(vaccine)){
+        alert(`Esta vacina só pode ser registrada como realizada a partir de ${formatDateBR(vaccine.dateObject)}.`);
+        buildVaccineDetail(vaccine.id);
+        showScreen(vaccineDetailScreen);
+        return;
+      }
       const applicationDateUnknown=document.getElementById('applicationDateUnknown').checked;
-      const record={vacinaId:vaccine.id,vacina:vaccine.nome,dose:vaccine.dose,idadeIndicada:vaccine.grupo,dataPrevista:vaccine.dataPrevista,dataAplicacao:applicationDateUnknown?null:document.getElementById('applicationDate').value,dataAplicacaoDesconhecida:applicationDateUnknown,resposta:'realizada',status:'concluida',dataRegistro:new Date().toISOString(),responsavel:responsible.nome||'Responsável'};button.disabled=true;
-      try{const saved=vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record));child.historicoInicial=child.historicoInicial||[];const i=child.historicoInicial.findIndex(x=>x.vacinaId===vaccine.id);if(i>=0)child.historicoInicial[i]=saved;else child.historicoInicial.push(saved);saveCurrentChild(child);document.getElementById('completionSuccess').classList.remove('hidden');setTimeout(()=>{buildVaccineDetail(vaccine.id);showScreen(vaccineDetailScreen)},650)}catch(err){console.error(err);button.disabled=false;alert('Não foi possível registrar a vacina no servidor.')}
+      const applicationDateValue=document.getElementById('applicationDate').value;
+      if(!applicationDateUnknown&&!validateApplicationDate(applicationDateValue,vaccine.dateObject)){
+        document.getElementById('applicationDateError').classList.add('show');
+        return;
+      }
+      const record={vacinaId:vaccine.id,vacina:vaccine.nome,dose:vaccine.dose,idadeIndicada:vaccine.grupo,dataPrevista:vaccine.dataPrevista,dataAplicacao:applicationDateUnknown?null:applicationDateValue,dataAplicacaoDesconhecida:applicationDateUnknown,resposta:'realizada',status:'concluida',dataRegistro:new Date().toISOString(),responsavel:responsible.nome||'Responsável'};button.disabled=true;
+      try{const saved=vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record));child.historicoInicial=child.historicoInicial||[];const i=child.historicoInicial.findIndex(x=>x.vacinaId===vaccine.id);if(i>=0)child.historicoInicial[i]=saved;else child.historicoInicial.push(saved);saveCurrentChild(child);document.getElementById('completionSuccess').classList.remove('hidden');setTimeout(()=>{buildVaccineDetail(vaccine.id);showScreen(vaccineDetailScreen)},650)}catch(err){console.error(err);button.disabled=false;const message=String(err?.message||'');alert(message.includes('before its expected date')||message.includes('earlier than the expected date')?'Esta vacina só pode ser registrada como realizada a partir da data prevista.':'Não foi possível registrar a vacina no servidor.')}
     });
 
 
@@ -5207,21 +5674,102 @@
     function buildConsistencyPage(){const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');const list=document.getElementById('consistencyList');if(!child){list.innerHTML='<div class="notification-empty">Nenhuma criança selecionada.</div>';return}const issues=findConsistencyIssues(child);if(!issues.length){list.innerHTML='<div class="success-panel">Nenhum registro que precise de conferência foi encontrado.</div>';return}list.innerHTML='';issues.forEach(issue=>{const card=document.createElement('div');card.className='feature-card';const missingText=issue.missing.map(v=>`${v.nome} — ${v.dose}`).join(', ');card.innerHTML=`<h3>${escapeHtml(issue.later?.nome||issue.laterId)} — ${escapeHtml(issue.later?.dose||'')}</h3><p>Foi informada como realizada, mas falta conferir uma etapa anterior: <strong>${escapeHtml(missingText)}</strong>.</p><button class="dependency-link" type="button">Conferir primeiro registro</button>`;card.querySelector('button').onclick=()=>openVaccineDetail(issue.missing[0].id);list.appendChild(card)})}
 
     function openCompletionScreen(){
-      const child=JSON.parse(localStorage.getItem('criancaAtual'));const vaccineId=localStorage.getItem('vacinaSelecionada');if(!child||!vaccineId)return;
+      const child=JSON.parse(localStorage.getItem('criancaAtual'));
+      const vaccineId=localStorage.getItem('vacinaSelecionada');
+      if(!child||!vaccineId)return;
+
       ensureDependencyRulesCache();
-      if(!vaccineDependencyRulesLoaded){alert('Não foi possível validar a sequência vacinal com o servidor. Atualize o aplicativo e tente novamente.');return}
-      const missing=getMissingDependencies(vaccineId,child);if(missing.length){const names=missing.map(v=>`${v.nome} (${v.dose})`).join(', ');alert(`Antes de concluir esta dose, revise a sequência anterior sem registro: ${names}.`);openVaccineDetail(missing[0].id);return}
-      const vaccine=getCalendar(child).find(v=>v.id===vaccineId);if(!vaccine)return;document.getElementById('completionChildName').textContent=child.nome;document.getElementById('completionVaccineName').textContent=vaccine.nome;document.getElementById('completionDose').textContent=vaccine.dose;document.getElementById('completionExpectedDate').textContent=formatDateBR(vaccine.dateObject);document.getElementById('completionAge').textContent=vaccine.grupo;const applicationDate=document.getElementById('applicationDate');applicationDate.value=formatDateInput(new Date());applicationDate.max=formatDateInput(new Date());applicationDate.disabled=false;document.getElementById('applicationDateUnknown').checked=false;document.getElementById('completionConfirm').checked=false;document.getElementById('completionSuccess').classList.add('hidden');checkCompletionForm();showScreen(completionScreen)
+      if(!vaccineDependencyRulesLoaded){
+        alert('Não foi possível validar a sequência vacinal com o servidor. Atualize o aplicativo e tente novamente.');
+        return;
+      }
+
+      const missing=getMissingDependencies(vaccineId,child);
+      if(missing.length){
+        const names=missing.map(v=>`${v.nome} (${v.dose})`).join(', ');
+        alert(`Antes de concluir esta dose, revise a sequência anterior sem registro: ${names}.`);
+        openVaccineDetail(missing[0].id);
+        return;
+      }
+
+      const vaccine=getCalendar(child).find(v=>v.id===vaccineId);
+      if(!vaccine)return;
+
+      if(!isVaccineDue(vaccine)){
+        alert(`Esta vacina ainda não pode ser registrada como realizada. Ela ficará disponível a partir de ${formatDateBR(vaccine.dateObject)}.`);
+        buildVaccineDetail(vaccine.id);
+        showScreen(vaccineDetailScreen);
+        return;
+      }
+
+      document.getElementById('completionChildName').textContent=child.nome;
+      document.getElementById('completionVaccineName').textContent=vaccine.nome;
+      document.getElementById('completionDose').textContent=vaccine.dose;
+      document.getElementById('completionExpectedDate').textContent=formatDateBR(vaccine.dateObject);
+      document.getElementById('completionAge').textContent=vaccine.grupo;
+
+      const applicationDate=document.getElementById('applicationDate');
+      applicationDate.value=formatDateInput(new Date());
+      applicationDate.min=formatDateInput(vaccine.dateObject);
+      applicationDate.max=formatDateInput(new Date());
+      applicationDate.disabled=false;
+
+      document.getElementById('applicationDateUnknown').checked=false;
+      document.getElementById('completionConfirm').checked=false;
+      document.getElementById('completionSuccess').classList.add('hidden');
+      checkCompletionForm();
+      showScreen(completionScreen);
     }
 
     document.getElementById('completionForm').addEventListener('submit',()=>{setTimeout(()=>{const id=localStorage.getItem('vacinaSelecionada');const v=vaccineSchedule.find(x=>x.id===id);addAudit('Vacina concluída',v?`${v.nome} — ${v.dose}`:id);refreshNotifications(false)},20)});
 
-    function openEditVaccineRecord(){const child=JSON.parse(localStorage.getItem('criancaAtual')||'null'),id=localStorage.getItem('vacinaSelecionada');if(!child||!id)return;const record=(child.historicoInicial||[]).find(i=>i.vacinaId===id);const vaccine=vaccineSchedule.find(v=>v.id===id);if(!record||record.status!=='concluida')return;document.getElementById('editRecordVaccineName').textContent=vaccine?.nome||record.vacina;document.getElementById('editRecordDose').textContent=vaccine?.dose||record.dose;const input=document.getElementById('editApplicationDate');const unknown=document.getElementById('editApplicationDateUnknown');unknown.checked=record.dataAplicacaoDesconhecida===true;input.value=record.dataAplicacao||'';input.max=formatDateInput(new Date());input.disabled=unknown.checked;validateEditRecord();showScreen(editRecordScreen)}
-    function toggleEditUnknownDate(){const unknown=document.getElementById('editApplicationDateUnknown').checked;const input=document.getElementById('editApplicationDate');input.disabled=unknown;if(unknown)input.value='';else if(!input.value)input.value=formatDateInput(new Date());validateEditRecord()}
-    function validateEditRecord(){const input=document.getElementById('editApplicationDate');const unknown=document.getElementById('editApplicationDateUnknown').checked;const valid=unknown||validateApplicationDate(input.value);fieldState(input,document.getElementById('editApplicationDateError'),valid);document.getElementById('saveEditRecordButton').disabled=!valid;return valid}
+    function openEditVaccineRecord(){
+      const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
+      const id=localStorage.getItem('vacinaSelecionada');
+      if(!child||!id)return;
+
+      const record=(child.historicoInicial||[]).find(i=>i.vacinaId===id);
+      const vaccine=getCalendar(child).find(v=>v.id===id)||vaccineSchedule.find(v=>v.id===id);
+      if(!record||record.status!=='concluida'||!vaccine)return;
+
+      document.getElementById('editRecordVaccineName').textContent=vaccine.nome||record.vacina;
+      document.getElementById('editRecordDose').textContent=vaccine.dose||record.dose;
+
+      const input=document.getElementById('editApplicationDate');
+      const unknown=document.getElementById('editApplicationDateUnknown');
+      unknown.checked=record.dataAplicacaoDesconhecida===true;
+      input.value=record.dataAplicacao||'';
+      input.min=formatDateInput(vaccine.dateObject);
+      input.max=formatDateInput(new Date());
+      input.disabled=unknown.checked;
+
+      validateEditRecord();
+      showScreen(editRecordScreen);
+    }
+
+    function toggleEditUnknownDate(){
+      const unknown=document.getElementById('editApplicationDateUnknown').checked;
+      const input=document.getElementById('editApplicationDate');
+      input.disabled=unknown;
+      if(unknown)input.value='';
+      else if(!input.value)input.value=formatDateInput(new Date());
+      validateEditRecord();
+    }
+
+    function validateEditRecord(){
+      const input=document.getElementById('editApplicationDate');
+      const unknown=document.getElementById('editApplicationDateUnknown').checked;
+      const {vaccine}=getSelectedVaccineContext();
+      const due=isVaccineDue(vaccine);
+      const valid=due&&(unknown||validateApplicationDate(input.value,vaccine?.dateObject));
+      fieldState(input,document.getElementById('editApplicationDateError'),valid);
+      document.getElementById('saveEditRecordButton').disabled=!valid;
+      return valid;
+    }
+
     document.getElementById('editApplicationDate').addEventListener('input',validateEditRecord);
     document.getElementById('editApplicationDateUnknown').addEventListener('change',toggleEditUnknownDate);
-    document.getElementById('editRecordForm').addEventListener('submit',async e=>{e.preventDefault();if(!validateEditRecord())return;let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');const id=localStorage.getItem('vacinaSelecionada');const record=(child.historicoInicial||[]).find(i=>i.vacinaId===id);if(!record)return;const old=record.dataAplicacao;const oldUnknown=record.dataAplicacaoDesconhecida===true;const unknown=document.getElementById('editApplicationDateUnknown').checked;record.dataAplicacao=unknown?null:document.getElementById('editApplicationDate').value;record.dataAplicacaoDesconhecida=unknown;try{Object.assign(record,vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record)));saveCurrentChild(child);addAudit('Registro de vacina editado',`${record.vacina}: ${oldUnknown?'data desconhecida':(old||'sem data')} → ${unknown?'data desconhecida':record.dataAplicacao}`);buildVaccineDetail(id);showScreen(vaccineDetailScreen)}catch(err){console.error(err);alert('Não foi possível atualizar o registro no servidor.')}});
+    document.getElementById('editRecordForm').addEventListener('submit',async e=>{e.preventDefault();if(!validateEditRecord())return;let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');const id=localStorage.getItem('vacinaSelecionada');const record=(child.historicoInicial||[]).find(i=>i.vacinaId===id);const vaccine=getCalendar(child).find(v=>v.id===id);if(!record||!vaccine)return;if(!isVaccineDue(vaccine)){alert(`Esta vacina só pode ser registrada como realizada a partir de ${formatDateBR(vaccine.dateObject)}.`);return}const old=record.dataAplicacao;const oldUnknown=record.dataAplicacaoDesconhecida===true;const unknown=document.getElementById('editApplicationDateUnknown').checked;const value=document.getElementById('editApplicationDate').value;if(!unknown&&!validateApplicationDate(value,vaccine.dateObject)){document.getElementById('editApplicationDateError').classList.add('show');return}record.dataAplicacao=unknown?null:value;record.dataAplicacaoDesconhecida=unknown;try{Object.assign(record,vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record)));saveCurrentChild(child);addAudit('Registro de vacina editado',`${record.vacina}: ${oldUnknown?'data desconhecida':(old||'sem data')} → ${unknown?'data desconhecida':record.dataAplicacao}`);buildVaccineDetail(id);showScreen(vaccineDetailScreen)}catch(err){console.error(err);alert(err?.message?.includes('before')?'A data da aplicação não pode ser anterior à data prevista da vacina.':'Não foi possível atualizar o registro no servidor.')}});
     async function undoVaccineCompletion(){
       if(!confirm('Deseja desfazer a marcação desta vacina como realizada?'))return;
       let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
@@ -5508,13 +6056,24 @@
       }else{
         complete.classList.remove('hidden');
         edit.classList.add('hidden');
-        complete.disabled=missing.length>0;
-        complete.textContent=missing.length?'Conferir dose anterior':'Registrar como realizada';
-        if(help)help.textContent=missing.length
-          ?'Confira a sequência antes de registrar esta dose.'
-          :'Registre aqui uma vacina que já foi aplicada. Esta marcação é informada pelo responsável.';
-        if(missing.length)complete.onclick=()=>openVaccineDetail(missing[0].id);
-        else complete.onclick=openCompletionScreen;
+
+        const due=isVaccineDue(vaccine);
+        if(!due){
+          complete.disabled=true;
+          complete.textContent=`Disponível em ${formatDateBR(vaccine.dateObject)}`;
+          if(help)help.textContent='Esta vacina ainda não está no período previsto. O registro como realizada será liberado na data indicada.';
+          complete.onclick=null;
+        }else if(missing.length){
+          complete.disabled=true;
+          complete.textContent='Conferir dose anterior';
+          if(help)help.textContent='Confira a sequência antes de registrar esta dose.';
+          complete.onclick=()=>openVaccineDetail(missing[0].id);
+        }else{
+          complete.disabled=false;
+          complete.textContent='Registrar como realizada';
+          if(help)help.textContent='Registre aqui uma vacina que já foi aplicada. Esta marcação é informada pelo responsável.';
+          complete.onclick=openCompletionScreen;
+        }
       }
     }
 
@@ -5522,6 +6081,90 @@
     function calculateAgeText(birthValue){const birth=parseDate(birthValue),today=new Date();let months=(today.getFullYear()-birth.getFullYear())*12+today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())months--;if(months<1){const days=Math.max(0,Math.floor((startOfDay(today)-startOfDay(birth))/86400000));return `${days} dia${days===1?'':'s'}`}if(months<12)return `${months} meses`;const years=Math.floor(months/12),remaining=months%12;return remaining===0?`${years} ano${years>1?'s':''}`:`${years} ano${years>1?'s':''} e ${remaining} meses`}
     function getFirstName(name){return name.trim().split(' ')[0]}
     function openPlaceholder(name){alert(`${name}: essa tela ainda será construída.`)}
-  </script>
+  
+
+    /* ===== PWA ===== */
+    let deferredPwaInstallPrompt=null;
+
+    function isStandaloneMode(){
+      return window.matchMedia('(display-mode: standalone)').matches
+        || window.navigator.standalone===true;
+    }
+
+    function showPwaToast(message,timeout=3200){
+      const toast=document.getElementById('pwaToast');
+      if(!toast)return;
+      toast.textContent=message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__pwaToastTimer);
+      window.__pwaToastTimer=setTimeout(()=>toast.classList.add('hidden'),timeout);
+    }
+
+    function updateInstallPwaButton(){
+      const button=document.getElementById('installPwaButton');
+      if(!button)return;
+      const canPrompt=!!deferredPwaInstallPrompt;
+      button.classList.toggle('hidden',isStandaloneMode()||!canPrompt);
+    }
+
+    async function installPwa(){
+      if(isStandaloneMode()){
+        showPwaToast('O VacinSUS+ já está instalado neste dispositivo.');
+        return;
+      }
+
+      if(deferredPwaInstallPrompt){
+        deferredPwaInstallPrompt.prompt();
+        const choice=await deferredPwaInstallPrompt.userChoice;
+        deferredPwaInstallPrompt=null;
+        updateInstallPwaButton();
+        if(choice?.outcome==='accepted')showPwaToast('Instalação iniciada.');
+        return;
+      }
+
+      const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+      if(isiOS){
+        showPwaToast('No iPhone/iPad: toque em Compartilhar e escolha “Adicionar à Tela de Início”.',5200);
+      }else{
+        showPwaToast('Use o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.',5200);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt',event=>{
+      event.preventDefault();
+      deferredPwaInstallPrompt=event;
+      updateInstallPwaButton();
+    });
+
+    window.addEventListener('appinstalled',()=>{
+      deferredPwaInstallPrompt=null;
+      updateInstallPwaButton();
+      showPwaToast('VacinSUS+ instalado com sucesso.');
+    });
+
+    window.addEventListener('DOMContentLoaded',()=>{
+      updateInstallPwaButton();
+
+      if('serviceWorker' in navigator){
+        navigator.serviceWorker.register('/sw.js',{scope:'/'})
+          .then(registration=>{
+            registration.update().catch(()=>{});
+          })
+          .catch(error=>{
+            console.error('Falha ao registrar o Service Worker:',error);
+          });
+
+        let refreshing=false;
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{
+          if(refreshing)return;
+          refreshing=true;
+          window.location.reload();
+        });
+      }
+    });
+
+</script>
+
+<div class="pwa-toast hidden" id="pwaToast" role="status" aria-live="polite"></div>
 </body>
 </html>
