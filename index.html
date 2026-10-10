@@ -2539,6 +2539,313 @@
     color:#F2C94C!important;
   }
 
+
+  /* ===== BUGFIX HOME — SOBREPOSIÇÃO NO CARD PERFIL ATIVO ===== */
+  .home-screen .child-selector,
+  .home-screen .clean-child-selector,
+  .home-screen .premium-child-selector{
+    min-height:112px!important;
+    padding:18px 18px 17px!important;
+    align-items:flex-start!important;
+    overflow:visible!important;
+  }
+
+  .home-screen .child-selector-copy{
+    min-width:0!important;
+    padding-right:118px!important;
+  }
+
+  .home-screen .child-selector small,
+  .home-screen .clean-child-selector small,
+  .home-screen .premium-child-selector small{
+    margin-bottom:8px!important;
+    line-height:1.2!important;
+  }
+
+  .home-screen .child-selector strong,
+  .home-screen .clean-child-selector strong,
+  .home-screen .premium-child-selector strong{
+    display:block!important;
+    line-height:1.22!important;
+    margin-bottom:6px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+
+  .home-screen .child-age-row,
+  .home-screen .child-age{
+    line-height:1.35!important;
+  }
+
+  .home-screen .child-selector-side{
+    position:absolute!important;
+    right:18px!important;
+    top:50%!important;
+    transform:translateY(-50%)!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+  }
+
+  .home-screen .child-vaccine-status{
+    min-height:30px!important;
+    padding:6px 11px!important;
+    white-space:nowrap!important;
+  }
+
+  .home-screen .selector-arrow{
+    flex:0 0 auto!important;
+    position:static!important;
+    transform:none!important;
+  }
+
+  @media(max-width:380px){
+    .home-screen .child-selector,
+    .home-screen .clean-child-selector,
+    .home-screen .premium-child-selector{
+      min-height:118px!important;
+      padding:17px 16px 16px!important;
+    }
+
+    .home-screen .child-selector-copy{
+      padding-right:108px!important;
+    }
+
+    .home-screen .child-selector-side{
+      right:14px!important;
+      gap:8px!important;
+    }
+
+    .home-screen .child-vaccine-status{
+      padding:6px 9px!important;
+      font-size:10px!important;
+    }
+  }
+
+
+  /* ===== CALENDÁRIO / DETALHES / CONCLUSÃO — PALETA OLIVA ===== */
+
+  /* 1) Data da aplicação / data prevista mais visível no card do calendário */
+  .calendar-screen .calendar-card-date{
+    display:inline-flex!important;
+    align-items:center!important;
+    width:max-content!important;
+    min-height:26px!important;
+    margin-top:2px!important;
+    padding:5px 9px!important;
+    border-radius:9px!important;
+    background:rgba(242,201,76,.16)!important;
+    border:1px solid rgba(242,201,76,.34)!important;
+    color:#FFF3BF!important;
+    font-size:11.5px!important;
+    line-height:1.2!important;
+    font-weight:750!important;
+    letter-spacing:.01em!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  .calendar-screen .calendar-card{
+    background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+  }
+
+  /* mantém o atraso forte e coerente com a paleta */
+  .calendar-screen .status-late{
+    background:rgba(190,75,62,.18)!important;
+    color:#FFB3AA!important;
+    border:1px solid rgba(220,102,88,.35)!important;
+  }
+  .calendar-screen .badge-late{
+    background:rgba(190,75,62,.18)!important;
+    color:#FFB3AA!important;
+    border:1px solid rgba(220,102,88,.35)!important;
+  }
+
+  /* 2) Hero da vacina sem azul/roxo: oliva com leve destaque dourado */
+  .detail-screen .detail-hero{
+    background:
+      radial-gradient(circle at 92% 8%,rgba(242,201,76,.10),transparent 30%),
+      linear-gradient(145deg,#667257 0%,#5B664D 52%,#515C44 100%)!important;
+    border:1px solid rgba(242,201,76,.28)!important;
+    box-shadow:
+      0 16px 34px rgba(24,31,20,.22),
+      inset 0 1px 0 rgba(255,255,255,.08)!important;
+    color:#FFFFFF!important;
+  }
+
+  .detail-screen .detail-status{
+    background:rgba(255,255,255,.11)!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    color:#FFFFFF!important;
+  }
+
+  .detail-screen .detail-status-label,
+  .detail-screen .detail-dose{
+    color:rgba(255,255,255,.78)!important;
+  }
+
+  .detail-screen .detail-vaccine-name{
+    color:#FFFFFF!important;
+  }
+
+  /* Cards de informação e seções dentro dos detalhes */
+  .detail-screen .detail-info-card,
+  .detail-screen .detail-section{
+    background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;
+  }
+
+  .detail-screen .detail-info-card small,
+  .detail-screen .detail-section-title{
+    color:#D9E0D3!important;
+  }
+
+  .detail-screen .detail-info-card strong,
+  .detail-screen .detail-section-text{
+    color:#FFFFFF!important;
+  }
+
+  /* 3) Botão "Marcar como realizada" respeitando a paleta */
+  .detail-screen #detailCompleteButton{
+    min-height:54px!important;
+    background:#111716!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    border-radius:18px!important;
+    box-shadow:0 10px 22px rgba(0,0,0,.20)!important;
+    text-shadow:none!important;
+  }
+
+  .detail-screen #detailCompleteButton:hover,
+  .detail-screen #detailCompleteButton:focus-visible{
+    background:#1B221E!important;
+    border-color:rgba(242,201,76,.34)!important;
+  }
+
+  .detail-screen #detailCompleteButton:disabled{
+    background:rgba(17,23,22,.52)!important;
+    color:rgba(255,255,255,.56)!important;
+    border-color:rgba(255,255,255,.08)!important;
+    box-shadow:none!important;
+  }
+
+  /* 4) Tela de confirmação inteira na mesma paleta */
+  .completion-screen{
+    background:
+      radial-gradient(circle at 82% 4%,rgba(242,201,76,.045),transparent 22%),
+      linear-gradient(180deg,#526047 0%,#4A5640 100%)!important;
+  }
+
+  .completion-screen .completion-heading small{
+    color:rgba(255,255,255,.62)!important;
+  }
+
+  .completion-screen .completion-heading strong{
+    color:#FFFFFF!important;
+  }
+
+  .completion-screen .completion-summary{
+    background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+    box-shadow:
+      0 12px 26px rgba(24,31,20,.15),
+      inset 0 1px 0 rgba(255,255,255,.05)!important;
+  }
+
+  .completion-screen .completion-summary > small{
+    color:#D4DBCF!important;
+  }
+
+  .completion-screen .completion-summary h2{
+    color:#FFFFFF!important;
+  }
+
+  .completion-screen .completion-summary p{
+    color:rgba(255,255,255,.72)!important;
+  }
+
+  .completion-screen .completion-info{
+    background:rgba(255,255,255,.085)!important;
+    border:1px solid rgba(255,255,255,.15)!important;
+  }
+
+  .completion-screen .completion-info small{
+    color:#CFD7C9!important;
+  }
+
+  .completion-screen .completion-info strong{
+    color:#FFFFFF!important;
+  }
+
+  .completion-screen .field-group > label{
+    color:#FFFFFF!important;
+  }
+
+  .completion-screen #applicationDate{
+    background:rgba(255,255,255,.095)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(242,201,76,.42)!important;
+    box-shadow:none!important;
+  }
+
+  .completion-screen #applicationDate:focus{
+    border-color:#F2C94C!important;
+    box-shadow:0 0 0 3px rgba(242,201,76,.14)!important;
+  }
+
+  .completion-screen input[type="date"]::-webkit-calendar-picker-indicator{
+    filter:invert(1)!important;
+    opacity:.78!important;
+  }
+
+  .completion-screen .history-unknown-date{
+    color:rgba(255,255,255,.80)!important;
+  }
+
+  .completion-screen .history-unknown-date input,
+  .completion-screen .confirmation-box input{
+    accent-color:#F2C94C!important;
+  }
+
+  .completion-screen .completion-help,
+  .completion-screen .confirmation-box{
+    background:rgba(255,255,255,.075)!important;
+    border:1px solid rgba(255,255,255,.15)!important;
+    color:rgba(255,255,255,.78)!important;
+  }
+
+  .completion-screen #saveCompletionButton{
+    min-height:54px!important;
+    background:#111716!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    border-radius:18px!important;
+    box-shadow:0 10px 22px rgba(0,0,0,.20)!important;
+    text-shadow:none!important;
+  }
+
+  .completion-screen #saveCompletionButton:hover,
+  .completion-screen #saveCompletionButton:focus-visible{
+    background:#1B221E!important;
+    border-color:rgba(242,201,76,.34)!important;
+  }
+
+  .completion-screen #saveCompletionButton:disabled{
+    background:rgba(17,23,22,.48)!important;
+    color:rgba(255,255,255,.52)!important;
+    border-color:rgba(255,255,255,.08)!important;
+    box-shadow:none!important;
+  }
+
+  /* Voltar / cabeçalho da conclusão */
+  .completion-screen .detail-back{
+    background:rgba(255,255,255,.08)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+  }
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
