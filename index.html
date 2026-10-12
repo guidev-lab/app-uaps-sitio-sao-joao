@@ -5381,6 +5381,136 @@ body,
   box-shadow:none!important;
 }
 
+
+/* =========================================================
+   CORREÇÃO PONTUAL — REGISTRAR VACINA APLICADA
+   Mantém toda a aplicação na paleta azul/branca.
+   Somente #completionScreen é alterada.
+   ========================================================= */
+
+#completionScreen{
+  background:linear-gradient(180deg,#F8FBFF 0%,#F3F8FD 100%)!important;
+  color:#0B1F3A!important;
+}
+
+/* Cabeçalho */
+#completionScreen .completion-heading small{
+  color:#667A91!important;
+}
+#completionScreen .completion-heading strong{
+  color:#0B1F3A!important;
+}
+#completionScreen .detail-back{
+  background:#FFFFFF!important;
+  color:#1351B4!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:none!important;
+}
+
+/* Card da vacina */
+#completionScreen .completion-summary{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #BFD2E8!important;
+  color:#0B1F3A!important;
+  box-shadow:0 10px 28px rgba(11,59,130,.07)!important;
+}
+#completionScreen .completion-summary > small{
+  color:#5F7188!important;
+}
+#completionScreen .completion-summary h2{
+  color:#0B1F3A!important;
+}
+#completionScreen .completion-summary p{
+  color:#44536A!important;
+}
+
+/* Caixas "data prevista" e "quando tomar" */
+#completionScreen .completion-info{
+  background:#EEF5FC!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  color:#0B1F3A!important;
+}
+#completionScreen .completion-info small{
+  color:#5F7188!important;
+}
+#completionScreen .completion-info strong{
+  color:#0B1F3A!important;
+}
+
+/* Pergunta e campo de data */
+#completionScreen .field-group > label,
+#completionScreen .history-date-label{
+  color:#0B1F3A!important;
+}
+#completionScreen #applicationDate{
+  background:#FFFFFF!important;
+  color:#0B1F3A!important;
+  border:1px solid #AFC8E4!important;
+  box-shadow:none!important;
+}
+#completionScreen #applicationDate:focus{
+  border-color:#1351B4!important;
+  box-shadow:0 0 0 3px rgba(19,81,180,.12)!important;
+}
+#completionScreen input[type="date"]::-webkit-calendar-picker-indicator{
+  filter:none!important;
+  opacity:.82!important;
+}
+
+/* Checkbox "não sei a data" */
+#completionScreen .history-unknown-date{
+  color:#44536A!important;
+}
+#completionScreen .history-unknown-date input,
+#completionScreen .confirmation-box input{
+  accent-color:#1351B4!important;
+}
+
+/* Cards informativos */
+#completionScreen .completion-help,
+#completionScreen .confirmation-box{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  color:#44536A!important;
+  box-shadow:0 6px 18px rgba(11,59,130,.04)!important;
+}
+#completionScreen .confirmation-box{
+  color:#0B1F3A!important;
+}
+
+/* Botão salvar */
+#completionScreen #saveCompletionButton{
+  min-height:54px!important;
+  background:#1351B4!important;
+  color:#FFFFFF!important;
+  border:1px solid #0B3B82!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 20px rgba(19,81,180,.18)!important;
+  text-shadow:none!important;
+}
+#completionScreen #saveCompletionButton:hover,
+#completionScreen #saveCompletionButton:focus-visible{
+  background:#0B3B82!important;
+  border-color:#0B3B82!important;
+}
+#completionScreen #saveCompletionButton:disabled{
+  background:#D8E1EA!important;
+  color:#6B7A8C!important;
+  border-color:#D0DAE4!important;
+  box-shadow:none!important;
+  opacity:1!important;
+}
+
+/* Sucesso */
+#completionScreen .completion-success{
+  background:#EAF2FF!important;
+  color:#0B3B82!important;
+  border:1px solid #B6CCF3!important;
+}
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do Vacina SJ">
