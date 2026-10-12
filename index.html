@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<meta content="#4A5640" name="theme-color"/>
+<meta content="#1351B4" name="theme-color"/>
 
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
@@ -3497,6 +3497,670 @@
     background:rgba(79,154,98,.12);
     border-color:rgba(98,186,120,.24);
     color:#C9F2D1;
+  }
+
+
+  /* =========================================================
+     TEMA AZUL + BRANCO — VACINSUS+
+     Paleta principal:
+     #1351B4 azul principal
+     #0B3B82 azul escuro
+     #1E6FD9 azul médio
+     #DCEBFA azul claro
+     #F3F8FD fundo
+     #FFFFFF cards
+     #C7D8EA bordas
+     #0B1F3A texto principal
+     #44536A texto secundário
+     ========================================================= */
+
+  :root{
+    --vs-bg:#F3F8FD;
+    --vs-surface:#FFFFFF;
+    --vs-surface-soft:#F8FBFF;
+    --vs-primary:#1351B4;
+    --vs-primary-dark:#0B3B82;
+    --vs-primary-mid:#1E6FD9;
+    --vs-primary-soft:#DCEBFA;
+    --vs-border:#C7D8EA;
+    --vs-text:#0B1F3A;
+    --vs-muted:#44536A;
+    --vs-warning:#F2C94C;
+    --vs-danger:#C94B43;
+    --vs-success:#2F8F5B;
+  }
+
+  html,body{
+    background:var(--vs-bg)!important;
+    color:var(--vs-text)!important;
+  }
+
+  /* TELAS PRINCIPAIS */
+  .standard-screen,
+  .home-screen,
+  .calendar-screen,
+  .records-history-screen,
+  .children-screen,
+  .profile-screen,
+  .detail-screen,
+  .completion-screen,
+  .feature-screen,
+  .invite-screen,
+  .linked-screen{
+    background:linear-gradient(180deg,#F8FBFF 0%,#F3F8FD 100%)!important;
+    color:var(--vs-text)!important;
+  }
+
+  /* SPLASH */
+  .splash-screen{
+    background:
+      radial-gradient(circle at 50% 40%,#2C70C8 0%,#1351B4 34%,#0B3B82 100%)!important;
+  }
+  .splash-screen .app-name,
+  .splash-screen .unit-name{
+    color:#FFFFFF!important;
+  }
+  .splash-screen .app-name-plus{
+    color:#F2C94C!important;
+  }
+  .splash-screen .splash-description{
+    color:#E8F1FB!important;
+  }
+  .splash-progress{
+    background:rgba(255,255,255,.24)!important;
+  }
+
+  /* LOGIN */
+  .vacinsus-login{
+    background:
+      radial-gradient(circle at 82% 10%,rgba(143,208,240,.18),transparent 24%),
+      linear-gradient(180deg,#1351B4 0%,#0B3B82 100%)!important;
+  }
+  .vacinsus-copy h1,
+  .vacinsus-brand,
+  .vacinsus-login .vacinsus-support-copy{
+    color:#FFFFFF!important;
+  }
+  .vacinsus-copy p,
+  .vacinsus-terms{
+    color:#DCEBFA!important;
+  }
+  .vacinsus-terms button{
+    color:#FFFFFF!important;
+  }
+  .vacinsus-google-btn{
+    background:#FFFFFF!important;
+    color:#1F1F1F!important;
+    border:1px solid #D3DAE2!important;
+    box-shadow:0 10px 28px rgba(4,32,72,.16)!important;
+  }
+
+  /* CABEÇALHOS */
+  .home-greeting small,
+  .profile-header-text small,
+  .records-history-header p,
+  .page-header small,
+  .feature-heading small,
+  .completion-heading small{
+    color:var(--vs-muted)!important;
+  }
+
+  .home-greeting h1,
+  .profile-header-text h1,
+  .records-history-header h1,
+  .page-header h1,
+  .feature-heading strong,
+  .completion-heading strong,
+  .children-top-text strong,
+  .linked-top-text strong{
+    color:var(--vs-text)!important;
+  }
+
+  .profile-circle,
+  .premium-avatar,
+  .profile-avatar{
+    background:linear-gradient(145deg,#1E6FD9,#1351B4)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(11,59,130,.18)!important;
+    box-shadow:0 8px 20px rgba(19,81,180,.18)!important;
+  }
+
+  /* CARDS GERAIS */
+  .child-selector,
+  .clean-child-selector,
+  .premium-child-selector,
+  .next-vaccine-card,
+  .clean-next-vaccine-card,
+  .quick-card,
+  .calendar-child,
+  .calendar-card,
+  .records-child-card,
+  .record-card,
+  .profile-card,
+  .detail-hero,
+  .detail-info-card,
+  .detail-section,
+  .completion-summary,
+  .completion-info,
+  .feature-card,
+  .invite-note,
+  .invite-result,
+  .invite-card,
+  .linked-child-card,
+  .linked-info,
+  .responsible-card,
+  .children-screen .child-card-manage,
+  .where-card,
+  .where-intro,
+  .records-consistency-banner,
+  .official-source-note,
+  .detail-trust-note{
+    background:var(--vs-surface)!important;
+    color:var(--vs-text)!important;
+    border:1px solid var(--vs-border)!important;
+    box-shadow:0 10px 28px rgba(11,59,130,.07)!important;
+  }
+
+  /* CARD PERFIL ATIVO / CRIANÇA */
+  .home-screen .child-selector,
+  .home-screen .clean-child-selector,
+  .home-screen .premium-child-selector{
+    background:linear-gradient(145deg,#FFFFFF,#F8FBFF)!important;
+    border-color:#AFC8E4!important;
+  }
+  .child-selector small,
+  .calendar-child small,
+  .records-child-card small{
+    color:#6D7F95!important;
+  }
+  .child-selector strong,
+  .calendar-child strong,
+  .records-child-card strong{
+    color:var(--vs-text)!important;
+  }
+  .child-age,
+  .calendar-child-age,
+  .record-dose{
+    color:var(--vs-muted)!important;
+  }
+
+  .child-vaccine-status,
+  .records-count{
+    background:#EAF2FB!important;
+    color:var(--vs-primary-dark)!important;
+    border:1px solid #C6D8ED!important;
+  }
+
+  /* ALERTA DE ATRASO */
+  .status-summary.warning,
+  .late-box,
+  .detail-alert.late{
+    background:#FFF1EF!important;
+    color:#8E322C!important;
+    border:1px solid #F2C7C3!important;
+    box-shadow:none!important;
+  }
+  .status-summary.warning strong,
+  .late-box strong,
+  .detail-alert.late strong{
+    color:#8E322C!important;
+  }
+  .late-action-buttons button,
+  .inline-location-btn{
+    background:#FFFFFF!important;
+    color:#8E322C!important;
+    border:1px solid #E8B8B3!important;
+  }
+
+  /* PRÓXIMA VACINA */
+  .next-vaccine-card,
+  .clean-next-vaccine-card{
+    background:
+      radial-gradient(circle at 90% 10%,rgba(255,255,255,.18),transparent 25%),
+      linear-gradient(145deg,#1E6FD9 0%,#1351B4 55%,#0B3B82 100%)!important;
+    color:#FFFFFF!important;
+    border:1px solid #2F75C9!important;
+    box-shadow:0 16px 32px rgba(19,81,180,.20)!important;
+  }
+  .next-label,
+  .next-dose{
+    color:#DDEBFA!important;
+  }
+  .next-vaccine-name,
+  .next-info-box strong{
+    color:#FFFFFF!important;
+  }
+  .next-info-box{
+    background:rgba(255,255,255,.12)!important;
+    border:1px solid rgba(255,255,255,.22)!important;
+  }
+  .next-info-box small{
+    color:#DDEBFA!important;
+  }
+  .next-vaccine-icon{
+    background:rgba(255,255,255,.14)!important;
+    border-color:rgba(255,255,255,.22)!important;
+    color:#FFFFFF!important;
+  }
+
+  /* ACESSO RÁPIDO */
+  .quick-card{
+    background:#FFFFFF!important;
+  }
+  .quick-card strong{
+    color:var(--vs-text)!important;
+  }
+  .quick-card span{
+    color:var(--vs-muted)!important;
+  }
+  .quick-icon{
+    background:var(--vs-primary)!important;
+    color:#FFFFFF!important;
+    border:1px solid var(--vs-primary-dark)!important;
+  }
+  .selector-arrow,
+  .quick-caret{
+    color:var(--vs-primary)!important;
+  }
+
+  /* SEÇÕES / TÍTULOS */
+  .section-label,
+  .clean-section-label,
+  .profile-card-title,
+  .detail-section-title,
+  .linked-section-title,
+  .calendar-age-title{
+    color:var(--vs-primary-dark)!important;
+  }
+  .calendar-age-dot{
+    background:var(--vs-primary)!important;
+  }
+
+  /* CALENDÁRIO */
+  .calendar-card-title,
+  .record-title{
+    color:var(--vs-text)!important;
+  }
+  .calendar-card-dose,
+  .record-meta,
+  .profile-field-label{
+    color:var(--vs-muted)!important;
+  }
+  .calendar-card-date,
+  .record-date-box{
+    background:#EDF4FC!important;
+    color:var(--vs-primary-dark)!important;
+    border:1px solid #C7D8EA!important;
+  }
+  .calendar-card-date{
+    font-weight:750!important;
+  }
+
+  .calendar-status-icon{
+    background:#EAF2FB!important;
+    color:var(--vs-primary)!important;
+    border-color:#C6D8ED!important;
+  }
+  .calendar-status-icon.late{
+    background:#FFF1EF!important;
+    color:#C94B43!important;
+    border-color:#F0C1BC!important;
+  }
+  .calendar-status-icon.completed{
+    background:#EAF7EF!important;
+    color:#2F8F5B!important;
+    border-color:#BEE2CC!important;
+  }
+
+  .status-badge{
+    background:#EDF4FC!important;
+    color:var(--vs-primary-dark)!important;
+    border:1px solid #C7D8EA!important;
+  }
+  .status-badge.status-late,
+  .status-late,
+  .badge-late{
+    background:#FFF1EF!important;
+    color:#A33B34!important;
+    border-color:#F0C1BC!important;
+  }
+  .status-badge.status-completed,
+  .record-completed-badge{
+    background:#EAF7EF!important;
+    color:#257348!important;
+    border-color:#BEE2CC!important;
+  }
+
+  /* FILTROS */
+  .filter-btn{
+    background:#FFFFFF!important;
+    color:var(--vs-muted)!important;
+    border:1px solid var(--vs-border)!important;
+  }
+  .filter-btn.active{
+    background:var(--vs-primary)!important;
+    color:#FFFFFF!important;
+    border-color:var(--vs-primary)!important;
+    box-shadow:0 6px 16px rgba(19,81,180,.18)!important;
+  }
+
+  /* HISTÓRICO */
+  .records-info,
+  .completion-help,
+  .confirmation-box,
+  .profile-note,
+  .linked-info,
+  .children-empty{
+    background:#F8FBFF!important;
+    color:var(--vs-muted)!important;
+    border:1px solid var(--vs-border)!important;
+  }
+  .record-date-box small{
+    color:#6D7F95!important;
+  }
+  .record-date-box strong{
+    color:var(--vs-text)!important;
+  }
+  .record-meta{
+    border-color:#D9E5F2!important;
+  }
+
+  /* DETALHE DA VACINA */
+  .detail-hero{
+    background:linear-gradient(145deg,#1E6FD9,#1351B4)!important;
+    color:#FFFFFF!important;
+    border-color:#2D73C7!important;
+  }
+  .detail-vaccine-name{
+    color:#FFFFFF!important;
+  }
+  .detail-dose,
+  .detail-status-label{
+    color:#DCEBFA!important;
+  }
+  .detail-status{
+    background:rgba(255,255,255,.14)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.20)!important;
+  }
+  .detail-info-card small,
+  .detail-section-text,
+  .detail-trust-note span,
+  .detail-action-help{
+    color:var(--vs-muted)!important;
+  }
+  .detail-info-card strong,
+  .detail-section-title,
+  .detail-trust-note strong{
+    color:var(--vs-text)!important;
+  }
+
+  /* FORMULÁRIOS */
+  .input,
+  input,
+  select,
+  textarea,
+  #applicationDate,
+  #editApplicationDate{
+    background:#FFFFFF!important;
+    color:var(--vs-text)!important;
+    border:1px solid #AFC8E4!important;
+  }
+  .input:focus,
+  input:focus,
+  select:focus,
+  textarea:focus,
+  #applicationDate:focus,
+  #editApplicationDate:focus{
+    border-color:var(--vs-primary)!important;
+    box-shadow:0 0 0 3px rgba(19,81,180,.12)!important;
+  }
+  label,
+  .field-group label{
+    color:var(--vs-text)!important;
+  }
+  input[type="checkbox"]{
+    accent-color:var(--vs-primary)!important;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator{
+    filter:none!important;
+    opacity:.72!important;
+  }
+
+  /* BOTÕES */
+  .primary-btn,
+  #detailCompleteButton,
+  #saveCompletionButton,
+  #saveEditRecordButton,
+  .children-add-btn,
+  .linked-add-btn,
+  .where-primary{
+    background:var(--vs-primary)!important;
+    color:#FFFFFF!important;
+    border:1px solid var(--vs-primary-dark)!important;
+    box-shadow:0 8px 20px rgba(19,81,180,.18)!important;
+  }
+  .primary-btn:hover,
+  #detailCompleteButton:hover,
+  #saveCompletionButton:hover,
+  #saveEditRecordButton:hover{
+    background:var(--vs-primary-dark)!important;
+  }
+  .primary-btn:disabled,
+  #detailCompleteButton:disabled,
+  #saveCompletionButton:disabled,
+  #saveEditRecordButton:disabled{
+    background:#AFC4DD!important;
+    color:#F7FAFD!important;
+    border-color:#AFC4DD!important;
+    box-shadow:none!important;
+  }
+
+  .secondary-btn,
+  .profile-card .secondary-btn,
+  .responsible-actions button,
+  .invite-actions button,
+  .mini-btn,
+  .child-change-btn{
+    background:#FFFFFF!important;
+    color:var(--vs-primary)!important;
+    border:1px solid #AFC8E4!important;
+    box-shadow:none!important;
+  }
+
+  .danger-btn,
+  .mini-danger{
+    background:#FFF4F2!important;
+    color:#B03F37!important;
+    border:1px solid #E8B8B3!important;
+  }
+
+  /* PERFIL */
+  .profile-user-main strong,
+  .profile-field-value,
+  .profile-switch-copy strong,
+  .profile-action span:first-child,
+  .profile-selected-child-row strong{
+    color:var(--vs-text)!important;
+  }
+  .profile-user-main span,
+  .profile-switch-copy span,
+  .profile-note,
+  .profile-selected-child-row span{
+    color:var(--vs-muted)!important;
+  }
+  .profile-field,
+  .profile-switch-row+.profile-switch-row,
+  .profile-action+.profile-action{
+    border-color:#D9E5F2!important;
+  }
+  .profile-action{
+    color:var(--vs-text)!important;
+  }
+  .profile-action span:last-child{
+    color:var(--vs-primary)!important;
+  }
+
+  /* SWITCHES */
+  .slider{
+    background:#D5E0EB!important;
+    border:1px solid #C7D8EA!important;
+  }
+  .switch input:checked + .slider{
+    background:var(--vs-primary)!important;
+    border-color:var(--vs-primary)!important;
+  }
+  .slider:before{
+    background:#FFFFFF!important;
+  }
+
+  /* MINHAS CRIANÇAS / RESPONSÁVEIS */
+  .children-screen .child-card-manage.active,
+  .linked-child-card{
+    border-color:#AFC8E4!important;
+  }
+  .active-child-badge,
+  .linked-count,
+  .role-badge{
+    background:#EAF2FB!important;
+    color:var(--vs-primary-dark)!important;
+    border:1px solid #C6D8ED!important;
+  }
+  .responsible-name,
+  .invite-email{
+    color:var(--vs-text)!important;
+  }
+  .responsible-email,
+  .invite-date{
+    color:var(--vs-muted)!important;
+  }
+  .pending-badge{
+    background:#FFF6D8!important;
+    color:#7A5B00!important;
+    border:1px solid #E6D18C!important;
+  }
+
+  /* ONDE SE VACINAR / AJUDA */
+  #whereToVaccinateScreen{
+    background:linear-gradient(180deg,#F8FBFF,#F3F8FD)!important;
+    color:var(--vs-text)!important;
+  }
+  .where-intro,
+  .where-card{
+    color:var(--vs-text)!important;
+  }
+  .where-card small{
+    color:#6D7F95!important;
+  }
+  .where-card strong{
+    color:var(--vs-text)!important;
+  }
+
+  /* PUSH */
+  .push-device-row{
+    border-color:#D9E5F2!important;
+  }
+  .push-enable-btn{
+    background:#EAF2FB!important;
+    color:var(--vs-primary-dark)!important;
+    border:1px solid #C6D8ED!important;
+  }
+  .push-enable-btn.is-active,
+  .push-enable-btn:disabled{
+    background:#EAF7EF!important;
+    color:#257348!important;
+    border-color:#BEE2CC!important;
+  }
+  .push-center-status{
+    background:#F8FBFF!important;
+    color:var(--vs-muted)!important;
+    border:1px solid var(--vs-border)!important;
+  }
+  .push-center-status.is-active{
+    background:#EAF7EF!important;
+    color:#257348!important;
+    border-color:#BEE2CC!important;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav,
+  .profile-screen .bottom-nav,
+  .children-screen .bottom-nav,
+  .linked-screen .bottom-nav{
+    background:var(--vs-primary-dark)!important;
+    border:1px solid #174C90!important;
+    box-shadow:0 14px 30px rgba(11,59,130,.24)!important;
+  }
+  .bottom-nav .nav-button,
+  .bottom-nav .nav-button .nav-icon,
+  .profile-screen .nav-button,
+  .profile-screen .nav-button .nav-icon{
+    color:#FFFFFF!important;
+  }
+  .bottom-nav .nav-button.active,
+  .profile-screen .nav-button.active,
+  .children-screen .nav-button.active,
+  .linked-screen .nav-button.active{
+    background:rgba(255,255,255,.14)!important;
+    color:#FFFFFF!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+  }
+
+  /* BACK BUTTONS */
+  .detail-back,
+  .children-screen .detail-back,
+  .linked-screen .detail-back,
+  .completion-screen .detail-back{
+    background:#FFFFFF!important;
+    color:var(--vs-primary)!important;
+    border:1px solid var(--vs-border)!important;
+  }
+
+  /* LINKS / FOCUS */
+  a,
+  .legal-link{
+    color:var(--vs-primary)!important;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible{
+    outline:3px solid #FFCD07!important;
+    outline-offset:2px!important;
+  }
+
+  /* TOAST */
+  .pwa-toast{
+    background:var(--vs-primary-dark)!important;
+    color:#FFFFFF!important;
+    border-color:#285F9E!important;
+  }
+
+  /* MANTÉM CORES SEMÂNTICAS */
+  .completion-success,
+  .detail-alert.completed{
+    background:#EAF7EF!important;
+    color:#257348!important;
+    border-color:#BEE2CC!important;
+  }
+  .field-error.show,
+  .danger-text{
+    color:#B03F37!important;
+  }
+
+  @media(max-width:430px){
+    .home-screen,
+    .calendar-screen,
+    .records-history-screen,
+    .profile-screen,
+    .children-screen,
+    .linked-screen,
+    .detail-screen,
+    .completion-screen,
+    .feature-screen{
+      background:linear-gradient(180deg,#F8FBFF,#F3F8FD)!important;
+    }
   }
 
 </style></head>
