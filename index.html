@@ -4163,6 +4163,717 @@
     }
   }
 
+
+/* =========================================================
+   AUDITORIA FINAL DE PALETA — AZUL + BRANCO
+   Esta camada fica por último para neutralizar estilos antigos
+   oliva/roxo que ainda tinham maior especificidade.
+   ========================================================= */
+
+/* Base de todas as telas internas */
+#responsibleScreen,
+#childScreen,
+#vaccineHistoryScreen,
+#homeScreen,
+#calendarScreen,
+#recordsHistoryScreen,
+#childrenScreen,
+#linkedResponsiblesScreen,
+#inviteResponsibleScreen,
+#profileScreen,
+#whereToVaccinateScreen,
+#vaccineDetailScreen,
+#completionScreen,
+#consistencyScreen,
+#editRecordScreen,
+#notificationScreen,
+#adminScreen{
+  background:#F3F8FD!important;
+  background-image:linear-gradient(180deg,#F8FBFF 0%,#F3F8FD 100%)!important;
+  color:#0B1F3A!important;
+}
+
+/* Cabeçalhos e textos-base */
+#responsibleScreen h1,#responsibleScreen h2,#responsibleScreen h3,
+#childScreen h1,#childScreen h2,#childScreen h3,
+#vaccineHistoryScreen h1,#vaccineHistoryScreen h2,#vaccineHistoryScreen h3,
+#homeScreen h1,#homeScreen h2,#homeScreen h3,
+#calendarScreen h1,#calendarScreen h2,#calendarScreen h3,
+#recordsHistoryScreen h1,#recordsHistoryScreen h2,#recordsHistoryScreen h3,
+#childrenScreen h1,#childrenScreen h2,#childrenScreen h3,
+#linkedResponsiblesScreen h1,#linkedResponsiblesScreen h2,#linkedResponsiblesScreen h3,
+#inviteResponsibleScreen h1,#inviteResponsibleScreen h2,#inviteResponsibleScreen h3,
+#profileScreen h1,#profileScreen h2,#profileScreen h3,
+#whereToVaccinateScreen h1,#whereToVaccinateScreen h2,#whereToVaccinateScreen h3,
+#vaccineDetailScreen h1,#vaccineDetailScreen h2,#vaccineDetailScreen h3,
+#completionScreen h1,#completionScreen h2,#completionScreen h3,
+#consistencyScreen h1,#consistencyScreen h2,#consistencyScreen h3,
+#editRecordScreen h1,#editRecordScreen h2,#editRecordScreen h3,
+#notificationScreen h1,#notificationScreen h2,#notificationScreen h3,
+#adminScreen h1,#adminScreen h2,#adminScreen h3{
+  color:#0B1F3A!important;
+}
+
+/* HOME */
+#homeScreen .home-greeting small{
+  color:#6B7D92!important;
+}
+#homeScreen .home-greeting h1{
+  color:#0B1F3A!important;
+}
+#homeScreen .profile-circle{
+  background:linear-gradient(145deg,#1E6FD9,#1351B4)!important;
+  border:1px solid #8CB5E3!important;
+  box-shadow:0 8px 22px rgba(19,81,180,.18)!important;
+}
+#homeScreen .child-selector{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #AFC8E4!important;
+  box-shadow:0 10px 28px rgba(11,59,130,.08)!important;
+}
+#homeScreen .child-selector small{
+  color:#667A91!important;
+}
+#homeScreen .child-selector strong{
+  color:#0B1F3A!important;
+}
+#homeScreen .child-age,
+#homeScreen .child-stage-label,
+#homeScreen .child-age-separator{
+  color:#44536A!important;
+}
+#homeScreen .selector-arrow{
+  color:#1351B4!important;
+}
+#homeScreen .child-vaccine-status{
+  background:#EAF2FB!important;
+  color:#0B3B82!important;
+  border:1px solid #C7D8EA!important;
+}
+#homeScreen .child-vaccine-status.is-success{
+  background:#EAF7EF!important;
+  color:#257348!important;
+  border-color:#BEE2CC!important;
+}
+#homeScreen .child-vaccine-status.is-warning{
+  background:#FFF1EF!important;
+  color:#A33B34!important;
+  border-color:#F0C1BC!important;
+}
+
+/* O card "em dia" deixa de ser verde e passa a ser azul claro */
+#homeScreen .status-summary{
+  background:#EAF3FC!important;
+  background-image:none!important;
+  border:1px solid #BFD5EC!important;
+  color:#0B3B82!important;
+  box-shadow:none!important;
+}
+#homeScreen .status-summary strong{
+  color:#0B3B82!important;
+}
+#homeScreen .status-summary span{
+  color:#44536A!important;
+}
+#homeScreen .status-summary.warning{
+  background:#FFF1EF!important;
+  border-color:#F0C1BC!important;
+}
+#homeScreen .status-summary.warning strong{
+  color:#9E3831!important;
+}
+#homeScreen .status-summary.warning span{
+  color:#7A4844!important;
+}
+
+#homeScreen .section-label,
+#homeScreen .clean-section-label,
+#homeScreen .quick-eyebrow,
+#homeScreen .quick-section-head h2{
+  color:#0B3B82!important;
+}
+#homeScreen .quick-section-line{
+  background:#C7D8EA!important;
+}
+
+/* Próxima vacina: azul institucional */
+#homeScreen .next-vaccine-card,
+#homeScreen .clean-next-vaccine-card{
+  background:
+    radial-gradient(circle at 92% 8%,rgba(255,255,255,.14),transparent 26%),
+    linear-gradient(145deg,#1E6FD9 0%,#1351B4 58%,#0B3B82 100%)!important;
+  border:1px solid #2F75C9!important;
+  box-shadow:0 16px 34px rgba(19,81,180,.20)!important;
+  color:#FFFFFF!important;
+}
+#homeScreen .next-label,
+#homeScreen .next-dose,
+#homeScreen .next-info-box small{
+  color:#DCEBFA!important;
+}
+#homeScreen .next-vaccine-name,
+#homeScreen .next-info-box strong{
+  color:#FFFFFF!important;
+}
+#homeScreen .next-vaccine-icon{
+  background:rgba(255,255,255,.13)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  color:#FFFFFF!important;
+}
+#homeScreen .next-info-box{
+  background:rgba(255,255,255,.12)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+}
+#homeScreen .next-vaccine-action{
+  background:#FFFFFF!important;
+  color:#0B3B82!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 7px 18px rgba(6,42,92,.16)!important;
+}
+
+/* Acesso rápido */
+#homeScreen .quick-card{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 9px 24px rgba(11,59,130,.07)!important;
+}
+#homeScreen .quick-card strong{
+  color:#0B1F3A!important;
+}
+#homeScreen .quick-card .quick-copy span{
+  color:#44536A!important;
+}
+#homeScreen .quick-icon{
+  background:#1351B4!important;
+  color:#FFFFFF!important;
+  border:1px solid #0B3B82!important;
+}
+#homeScreen .quick-caret{
+  color:#1351B4!important;
+}
+
+/* CALENDÁRIO */
+#calendarScreen .calendar-header h1{
+  color:#0B1F3A!important;
+}
+#calendarScreen .calendar-header p{
+  color:#44536A!important;
+}
+#calendarScreen .calendar-child{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #AFC8E4!important;
+  box-shadow:0 9px 24px rgba(11,59,130,.07)!important;
+}
+#calendarScreen .calendar-child small{
+  color:#667A91!important;
+}
+#calendarScreen .calendar-child strong{
+  color:#0B1F3A!important;
+}
+#calendarScreen .calendar-child-age{
+  color:#44536A!important;
+}
+#calendarScreen .official-source-note{
+  background:#F8FBFF!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:none!important;
+}
+#calendarScreen .official-source-note strong{
+  color:#0B3B82!important;
+}
+#calendarScreen .official-source-note span{
+  color:#44536A!important;
+}
+#calendarScreen .child-change-btn{
+  background:#FFFFFF!important;
+  color:#1351B4!important;
+  border:1px solid #AFC8E4!important;
+}
+#calendarScreen .filter-btn{
+  background:#FFFFFF!important;
+  color:#44536A!important;
+  border:1px solid #C7D8EA!important;
+}
+#calendarScreen .filter-btn.active,
+#calendarScreen .filter-btn[data-filter="all"].active{
+  background:#1351B4!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border-color:#1351B4!important;
+  box-shadow:0 6px 16px rgba(19,81,180,.18)!important;
+}
+#calendarScreen .calendar-age-title{
+  color:#0B3B82!important;
+}
+#calendarScreen .calendar-age-dot{
+  background:#1351B4!important;
+}
+#calendarScreen .calendar-card{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.06)!important;
+}
+#calendarScreen .calendar-card-title{
+  color:#0B1F3A!important;
+}
+#calendarScreen .calendar-card-dose{
+  color:#667A91!important;
+}
+#calendarScreen .calendar-card-date{
+  background:#EDF4FC!important;
+  color:#0B3B82!important;
+  border:1px solid #C7D8EA!important;
+}
+#calendarScreen .calendar-arrow{
+  color:#1351B4!important;
+}
+
+/* HISTÓRICO */
+#recordsHistoryScreen .records-history-header h1{
+  color:#0B1F3A!important;
+}
+#recordsHistoryScreen .records-history-header p{
+  color:#44536A!important;
+}
+#recordsHistoryScreen .records-child-card,
+#recordsHistoryScreen .record-card{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.06)!important;
+}
+#recordsHistoryScreen .records-child-card small,
+#recordsHistoryScreen .record-dose,
+#recordsHistoryScreen .record-meta{
+  color:#667A91!important;
+}
+#recordsHistoryScreen .records-child-card strong,
+#recordsHistoryScreen .record-title{
+  color:#0B1F3A!important;
+}
+#recordsHistoryScreen .records-info,
+#recordsHistoryScreen .records-consistency-banner{
+  background:#F8FBFF!important;
+  color:#44536A!important;
+  border:1px solid #C7D8EA!important;
+}
+#recordsHistoryScreen .records-info strong,
+#recordsHistoryScreen .records-consistency-banner strong{
+  color:#0B3B82!important;
+}
+#recordsHistoryScreen .record-date-box{
+  background:#EDF4FC!important;
+  border:1px solid #C7D8EA!important;
+}
+#recordsHistoryScreen .record-date-box small{
+  color:#667A91!important;
+}
+#recordsHistoryScreen .record-date-box strong{
+  color:#0B1F3A!important;
+}
+#recordsHistoryScreen .record-meta{
+  border-top-color:#D9E5F2!important;
+}
+
+/* PERFIL */
+#profileScreen .profile-header-text small{
+  color:#667A91!important;
+}
+#profileScreen .profile-header-text h1{
+  color:#0B1F3A!important;
+}
+#profileScreen .profile-avatar{
+  background:linear-gradient(145deg,#1E6FD9,#1351B4)!important;
+  color:#FFFFFF!important;
+  border:1px solid #8CB5E3!important;
+}
+#profileScreen .profile-card{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.06)!important;
+}
+#profileScreen .profile-card-title{
+  color:#0B3B82!important;
+}
+#profileScreen .profile-user-main strong,
+#profileScreen .profile-field-value,
+#profileScreen .profile-switch-copy strong,
+#profileScreen .profile-action span:first-child,
+#profileScreen .profile-selected-child-row strong{
+  color:#0B1F3A!important;
+}
+#profileScreen .profile-user-main span,
+#profileScreen .profile-field-label,
+#profileScreen .profile-switch-copy span,
+#profileScreen .profile-note,
+#profileScreen .profile-selected-child-row span{
+  color:#44536A!important;
+}
+#profileScreen .profile-field,
+#profileScreen .profile-switch-row + .profile-switch-row,
+#profileScreen .profile-action + .profile-action{
+  border-color:#D9E5F2!important;
+}
+#profileScreen .profile-action{
+  background:transparent!important;
+  color:#0B1F3A!important;
+}
+#profileScreen .profile-action span:last-child{
+  color:#1351B4!important;
+}
+#profileScreen .secondary-btn{
+  background:#FFFFFF!important;
+  color:#1351B4!important;
+  border:1px solid #AFC8E4!important;
+}
+#profileScreen .slider{
+  background:#D6E2EE!important;
+  border:1px solid #C7D8EA!important;
+}
+#profileScreen .switch input:checked + .slider{
+  background:#1351B4!important;
+  background-image:none!important;
+  border-color:#1351B4!important;
+}
+#profileScreen .push-device-row{
+  border-color:#D9E5F2!important;
+}
+#profileScreen .push-enable-btn{
+  background:#EAF2FB!important;
+  color:#0B3B82!important;
+  border:1px solid #C7D8EA!important;
+}
+#profileScreen .push-enable-btn.is-active,
+#profileScreen .push-enable-btn:disabled{
+  background:#EAF7EF!important;
+  color:#257348!important;
+  border-color:#BEE2CC!important;
+}
+
+/* MINHAS CRIANÇAS */
+#childrenScreen .children-top-text small{
+  color:#667A91!important;
+}
+#childrenScreen .children-top-text strong{
+  color:#0B1F3A!important;
+}
+#childrenScreen .children-intro{
+  color:#44536A!important;
+}
+#childrenScreen .child-card-manage{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.06)!important;
+}
+#childrenScreen .child-card-manage.active{
+  border-color:#7EAFE0!important;
+  box-shadow:0 0 0 2px rgba(19,81,180,.08),0 8px 22px rgba(11,59,130,.07)!important;
+}
+#childrenScreen .child-card-name{
+  color:#0B1F3A!important;
+}
+#childrenScreen .child-card-age{
+  color:#44536A!important;
+}
+#childrenScreen .children-add-btn{
+  background:#1351B4!important;
+  color:#FFFFFF!important;
+  border:1px solid #0B3B82!important;
+}
+
+/* RESPONSÁVEIS */
+#linkedResponsiblesScreen .linked-top-text small{
+  color:#667A91!important;
+}
+#linkedResponsiblesScreen .linked-top-text strong{
+  color:#0B1F3A!important;
+}
+#linkedResponsiblesScreen .linked-child-card,
+#linkedResponsiblesScreen .linked-info,
+#linkedResponsiblesScreen .responsible-card,
+#linkedResponsiblesScreen .invite-card{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.06)!important;
+}
+#linkedResponsiblesScreen .linked-child-card small,
+#linkedResponsiblesScreen .responsible-email,
+#linkedResponsiblesScreen .invite-date,
+#linkedResponsiblesScreen .linked-info{
+  color:#44536A!important;
+}
+#linkedResponsiblesScreen .linked-child-card strong,
+#linkedResponsiblesScreen .responsible-name,
+#linkedResponsiblesScreen .invite-email,
+#linkedResponsiblesScreen .linked-section-title{
+  color:#0B1F3A!important;
+}
+#linkedResponsiblesScreen .linked-add-btn{
+  background:#1351B4!important;
+  color:#FFFFFF!important;
+  border-color:#0B3B82!important;
+}
+
+/* DETALHES DA VACINA */
+#vaccineDetailScreen .detail-hero{
+  background:linear-gradient(145deg,#1E6FD9,#1351B4)!important;
+  background-image:linear-gradient(145deg,#1E6FD9,#1351B4)!important;
+  border:1px solid #2F75C9!important;
+  box-shadow:0 14px 30px rgba(19,81,180,.18)!important;
+}
+#vaccineDetailScreen .detail-hero .detail-vaccine-name{
+  color:#FFFFFF!important;
+}
+#vaccineDetailScreen .detail-hero .detail-dose,
+#vaccineDetailScreen .detail-hero .detail-status-label{
+  color:#DCEBFA!important;
+}
+#vaccineDetailScreen .detail-status{
+  background:rgba(255,255,255,.14)!important;
+  color:#FFFFFF!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+}
+#vaccineDetailScreen .detail-info-card,
+#vaccineDetailScreen .detail-section,
+#vaccineDetailScreen .detail-trust-note{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.05)!important;
+}
+#vaccineDetailScreen .detail-info-card small,
+#vaccineDetailScreen .detail-section-text,
+#vaccineDetailScreen .detail-trust-note span,
+#vaccineDetailScreen .detail-action-help{
+  color:#44536A!important;
+}
+#vaccineDetailScreen .detail-info-card strong,
+#vaccineDetailScreen .detail-section-title,
+#vaccineDetailScreen .detail-trust-note strong{
+  color:#0B1F3A!important;
+}
+
+/* CONCLUSÃO / EDITAR / FEATURES */
+#completionScreen .completion-summary,
+#completionScreen .completion-info,
+#completionScreen .completion-help,
+#completionScreen .confirmation-box,
+#editRecordScreen .feature-card,
+#editRecordScreen .profile-note,
+#notificationScreen .feature-card,
+#consistencyScreen .feature-card,
+#adminScreen .feature-card,
+#whereToVaccinateScreen .where-intro,
+#whereToVaccinateScreen .where-card,
+#inviteResponsibleScreen .invite-note,
+#inviteResponsibleScreen .invite-result{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  color:#0B1F3A!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.05)!important;
+}
+#completionScreen .completion-summary h2,
+#completionScreen .completion-info strong,
+#editRecordScreen .feature-card h3,
+#notificationScreen .feature-card h3,
+#consistencyScreen .feature-card h3,
+#adminScreen .feature-card h3,
+#whereToVaccinateScreen .where-card strong{
+  color:#0B1F3A!important;
+}
+#completionScreen .completion-summary p,
+#completionScreen .completion-summary > small,
+#completionScreen .completion-info small,
+#completionScreen .completion-help,
+#completionScreen .confirmation-box,
+#editRecordScreen .feature-card p,
+#editRecordScreen .profile-note,
+#notificationScreen .feature-card p,
+#consistencyScreen .feature-card p,
+#adminScreen .feature-card p,
+#whereToVaccinateScreen .where-card p,
+#whereToVaccinateScreen .where-intro{
+  color:#44536A!important;
+}
+
+/* ONBOARDING/CADASTROS */
+#responsibleScreen .form-card,
+#childScreen .form-card,
+#vaccineHistoryScreen .history-card,
+#inviteResponsibleScreen .form-card{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.06)!important;
+}
+#responsibleScreen p,#childScreen p,#vaccineHistoryScreen p,#inviteResponsibleScreen p{
+  color:#44536A!important;
+}
+
+/* Inputs */
+#responsibleScreen input,#responsibleScreen select,#responsibleScreen textarea,
+#childScreen input,#childScreen select,#childScreen textarea,
+#vaccineHistoryScreen input,#vaccineHistoryScreen select,
+#inviteResponsibleScreen input,
+#profileScreen input,#profileScreen select,#profileScreen textarea,
+#completionScreen input,#completionScreen select,#completionScreen textarea,
+#editRecordScreen input,#editRecordScreen select,#editRecordScreen textarea,
+#adminScreen input,#adminScreen select,#adminScreen textarea{
+  background:#FFFFFF!important;
+  color:#0B1F3A!important;
+  border:1px solid #AFC8E4!important;
+}
+#responsibleScreen input:focus,#childScreen input:focus,#vaccineHistoryScreen input:focus,
+#inviteResponsibleScreen input:focus,#profileScreen input:focus,#completionScreen input:focus,
+#editRecordScreen input:focus,#adminScreen input:focus{
+  border-color:#1351B4!important;
+  box-shadow:0 0 0 3px rgba(19,81,180,.12)!important;
+}
+
+/* Botões primários */
+#responsibleScreen .primary-btn,
+#childScreen .primary-btn,
+#vaccineHistoryScreen .primary-btn,
+#inviteResponsibleScreen .primary-btn,
+#completionScreen .primary-btn,
+#editRecordScreen #saveEditRecordButton,
+#whereToVaccinateScreen .where-primary,
+#notificationScreen .primary-btn,
+#adminScreen .primary-btn{
+  background:#1351B4!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid #0B3B82!important;
+  box-shadow:0 8px 20px rgba(19,81,180,.17)!important;
+}
+
+/* Voltar */
+#childrenScreen .detail-back,
+#linkedResponsiblesScreen .detail-back,
+#inviteResponsibleScreen .detail-back,
+#whereToVaccinateScreen .detail-back,
+#vaccineDetailScreen .detail-back,
+#completionScreen .detail-back,
+#consistencyScreen .detail-back,
+#editRecordScreen .detail-back,
+#notificationScreen .detail-back,
+#adminScreen .detail-back{
+  background:#FFFFFF!important;
+  color:#1351B4!important;
+  border:1px solid #C7D8EA!important;
+  box-shadow:none!important;
+}
+
+/* BOTTOM NAV em todas as telas */
+#homeScreen .bottom-nav,
+#calendarScreen .bottom-nav,
+#recordsHistoryScreen .bottom-nav,
+#childrenScreen .bottom-nav,
+#linkedResponsiblesScreen .bottom-nav,
+#profileScreen .bottom-nav{
+  background:#0B3B82!important;
+  background-image:none!important;
+  border:1px solid #174C90!important;
+  box-shadow:0 14px 32px rgba(11,59,130,.22)!important;
+}
+#homeScreen .bottom-nav .nav-button,
+#calendarScreen .bottom-nav .nav-button,
+#recordsHistoryScreen .bottom-nav .nav-button,
+#childrenScreen .bottom-nav .nav-button,
+#linkedResponsiblesScreen .bottom-nav .nav-button,
+#profileScreen .bottom-nav .nav-button{
+  color:#FFFFFF!important;
+}
+#homeScreen .bottom-nav .nav-icon,
+#calendarScreen .bottom-nav .nav-icon,
+#recordsHistoryScreen .bottom-nav .nav-icon,
+#childrenScreen .bottom-nav .nav-icon,
+#linkedResponsiblesScreen .bottom-nav .nav-icon,
+#profileScreen .bottom-nav .nav-icon,
+#homeScreen .bottom-nav svg,
+#calendarScreen .bottom-nav svg,
+#recordsHistoryScreen .bottom-nav svg,
+#childrenScreen .bottom-nav svg,
+#linkedResponsiblesScreen .bottom-nav svg,
+#profileScreen .bottom-nav svg{
+  color:#FFFFFF!important;
+  stroke:#FFFFFF!important;
+}
+#homeScreen .bottom-nav .nav-button.active,
+#calendarScreen .bottom-nav .nav-button.active,
+#recordsHistoryScreen .bottom-nav .nav-button.active,
+#childrenScreen .bottom-nav .nav-button.active,
+#linkedResponsiblesScreen .bottom-nav .nav-button.active,
+#profileScreen .bottom-nav .nav-button.active{
+  background:rgba(255,255,255,.14)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  color:#FFFFFF!important;
+}
+
+/* Semânticos: mantidos somente para status */
+.status-badge.status-completed,
+.record-completed-badge,
+.calendar-status-icon.completed,
+.completion-success,
+.detail-alert.completed{
+  background:#EAF7EF!important;
+  color:#257348!important;
+  border-color:#BEE2CC!important;
+}
+.status-badge.status-late,
+.status-late,
+.badge-late,
+.calendar-status-icon.late{
+  background:#FFF1EF!important;
+  color:#A33B34!important;
+  border-color:#F0C1BC!important;
+}
+.pending-badge{
+  background:#FFF6D8!important;
+  color:#725600!important;
+  border-color:#E7D38E!important;
+}
+
+/* Evita textos brancos herdados em superfícies claras */
+#homeScreen .child-selector *,
+#homeScreen .quick-card *,
+#calendarScreen .calendar-child *,
+#calendarScreen .calendar-card *,
+#recordsHistoryScreen .records-child-card *,
+#recordsHistoryScreen .record-card *,
+#profileScreen .profile-card *,
+#childrenScreen .child-card-manage *,
+#linkedResponsiblesScreen .linked-child-card *,
+#linkedResponsiblesScreen .responsible-card *,
+#vaccineDetailScreen .detail-info-card *,
+#vaccineDetailScreen .detail-section *,
+#completionScreen .completion-info *,
+#editRecordScreen .feature-card *{
+  text-shadow:none!important;
+}
+
+/* Mantém branco onde o fundo realmente é azul */
+#homeScreen .next-vaccine-card *,
+#vaccineDetailScreen .detail-hero *{
+  --forced-blue-card:white;
+}
+
+/* Focus acessível */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #FFCD07!important;
+  outline-offset:2px!important;
+}
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
