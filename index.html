@@ -105,7 +105,7 @@
   
 
     /* ==================================================
-       FUNCIONALIDADES FINAIS DO PROTÓTIPO
+       FUNCIONALIDADES FINAIS DO APLICATIVO
     ================================================== */
     .feature-screen{padding-bottom:calc(32px + env(safe-area-inset-bottom));background:#f4f9fc}.feature-container{width:100%;max-width:480px;margin:0 auto}.feature-top{display:flex;align-items:center;gap:13px;margin-bottom:22px}.feature-heading small{display:block;margin-bottom:3px;color:#7d919f;font-size:11px;text-transform:uppercase}.feature-heading strong{color:#24465e;font-size:18px}.feature-card{margin-bottom:13px;padding:16px;border:1px solid #dce7ed;border-radius:17px;background:#fff}.feature-card h3{margin-bottom:7px;color:#2c5069;font-size:15px}.feature-card p{color:#728895;font-size:12px;line-height:1.55}.feature-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf1f4}.feature-row:last-child{border-bottom:none}.feature-row-main{min-width:0;flex:1}.feature-row-main strong{display:block;margin-bottom:4px;color:#315169;font-size:13px}.feature-row-main span{display:block;color:#7a8f9c;font-size:11px;line-height:1.45}.feature-badge{flex-shrink:0;padding:5px 9px;border-radius:999px;background:#edf5fa;color:#3e6f8f;font-size:10px;font-weight:700}.feature-badge.alert{background:#fff1ee;color:#a5574f}.feature-badge.ok{background:#e9f7ef;color:#417b55}.compact-actions{display:flex;gap:9px;margin-top:13px}.compact-actions button{flex:1;min-height:44px;margin:0}.warning-panel{margin-bottom:14px;padding:14px;border-radius:15px;background:#fff5df;color:#7f631f;font-size:12px;line-height:1.55}.error-panel{margin-bottom:14px;padding:14px;border-radius:15px;background:#fff0ee;color:#95534c;font-size:12px;line-height:1.55}.success-panel{margin-bottom:14px;padding:14px;border-radius:15px;background:#e9f7ef;color:#3f7753;font-size:12px;line-height:1.55}.notification-card{margin-bottom:11px;padding:15px;border:1px solid #dce7ed;border-radius:16px;background:#fff}.notification-card.unread{border-left:4px solid #1d668f}.notification-card small{display:block;margin-bottom:4px;color:#8295a1;font-size:10px;text-transform:uppercase}.notification-card strong{display:block;margin-bottom:5px;color:#2c5069;font-size:14px}.notification-card p{color:#708694;font-size:12px;line-height:1.5}.notification-empty{padding:24px;border:1px solid #dce7ed;border-radius:17px;background:#fff;color:#728895;text-align:center;font-size:13px;line-height:1.5}.admin-list{display:flex;flex-direction:column;gap:9px}.admin-vaccine{padding:13px;border:1px solid #dce7ed;border-radius:14px;background:#fff}.admin-vaccine-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-vaccine strong{display:block;color:#315169;font-size:13px}.admin-vaccine span{display:block;margin-top:3px;color:#81939f;font-size:11px}.holiday-form{display:grid;grid-template-columns:1fr 1.25fr;gap:9px}.holiday-form .full{grid-column:1/-1}.holiday-form .primary-btn{grid-column:1/-1}.special-date-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.special-date-tag{display:inline-flex;padding:3px 7px;border-radius:999px;background:#edf5fa;color:#587487;font-size:9px;font-weight:700}.special-date-tag.open{background:#e9f7ef;color:#417b55}.special-date-tag.closed{background:#fff1ee;color:#a5574f}.holiday-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #edf1f4}.holiday-item:last-child{border-bottom:none}.holiday-item strong{display:block;color:#36566c;font-size:12px}.holiday-item span{display:block;color:#81939f;font-size:11px}.mini-danger{border:1px solid #e4c4c1;border-radius:10px;background:#fff;color:#a6544d;padding:8px 10px;font-size:11px;font-weight:700}.dependency-link{width:100%;margin-top:10px;padding:11px 12px;border:1px solid #ead8a5;border-radius:12px;background:#fffaf0;color:#775d1d;text-align:left;font-size:12px;font-weight:700}.audit-item{padding:11px 0;border-bottom:1px solid #edf1f4}.audit-item:last-child{border-bottom:none}.audit-item strong{display:block;margin-bottom:3px;color:#36566c;font-size:12px}.audit-item span{display:block;color:#81939f;font-size:10px;line-height:1.45}.integration-box{padding:14px;border-radius:14px;background:#edf5fa;color:#587487;font-size:12px;line-height:1.55}.inline-check{display:flex;align-items:flex-start;gap:9px;margin-top:12px;color:#5f7787;font-size:12px;line-height:1.45}.inline-check input{margin-top:2px;width:17px;height:17px;accent-color:#1d668f}.data-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}.data-tools button{margin:0;min-height:44px}.file-label{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #bfd0db;border-radius:14px;background:#fff;color:#355d77;font-size:12px;font-weight:700;cursor:pointer}.file-label input{display:none}
 
@@ -5511,6 +5511,150 @@ body,
   border:1px solid #B6CCF3!important;
 }
 
+
+/* Contatos oficiais — Onde se vacinar */
+#whereToVaccinateScreen .where-card a{
+  color:#1351B4!important;
+  font-weight:700!important;
+  text-decoration:none!important;
+}
+#whereToVaccinateScreen .where-card a:hover,
+#whereToVaccinateScreen .where-card a:focus-visible{
+  color:#0B3B82!important;
+  text-decoration:underline!important;
+  text-underline-offset:2px!important;
+}
+
+
+/* Área final — Onde se vacinar / Ajuda e contato */
+#whereToVaccinateScreen{
+  background:linear-gradient(180deg,#F8FBFF 0%,#F3F8FD 100%)!important;
+  color:#0B1F3A!important;
+}
+#whereToVaccinateScreen .feature-heading small{
+  color:#667A91!important;
+}
+#whereToVaccinateScreen .feature-heading strong{
+  color:#0B1F3A!important;
+}
+#whereToVaccinateScreen .where-intro{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  margin-bottom:14px!important;
+  padding:16px!important;
+  background:#EAF2FF!important;
+  border:1px solid #B6CCF3!important;
+  border-radius:17px!important;
+  color:#44536A!important;
+}
+#whereToVaccinateScreen .where-intro strong{
+  color:#0B3B82!important;
+  font-size:14px!important;
+}
+#whereToVaccinateScreen .where-intro span{
+  color:#44536A!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+#whereToVaccinateScreen .where-card{
+  background:#FFFFFF!important;
+  background-image:none!important;
+  border:1px solid #C7D8EA!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 22px rgba(11,59,130,.05)!important;
+}
+#whereToVaccinateScreen .where-card.where-highlight{
+  border-color:#AFC8E4!important;
+}
+#whereToVaccinateScreen .where-card small{
+  color:#667A91!important;
+}
+#whereToVaccinateScreen .where-card > strong{
+  display:block!important;
+  color:#0B1F3A!important;
+  margin-bottom:7px!important;
+}
+#whereToVaccinateScreen .where-card p{
+  color:#44536A!important;
+  line-height:1.55!important;
+}
+#whereToVaccinateScreen .where-actions{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:9px!important;
+  margin-top:13px!important;
+}
+#whereToVaccinateScreen .where-actions .primary-btn,
+#whereToVaccinateScreen .where-actions .secondary-btn{
+  margin:0!important;
+}
+#whereToVaccinateScreen .where-primary{
+  background:#1351B4!important;
+  color:#FFFFFF!important;
+  border:1px solid #0B3B82!important;
+  box-shadow:0 8px 18px rgba(19,81,180,.16)!important;
+}
+#whereToVaccinateScreen .secondary-btn{
+  background:#FFFFFF!important;
+  color:#1351B4!important;
+  border:1px solid #AFC8E4!important;
+}
+#whereToVaccinateScreen .where-contact-actions{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:9px!important;
+  margin-top:13px!important;
+}
+#whereToVaccinateScreen .where-contact-button{
+  min-height:62px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:4px!important;
+  padding:11px 12px!important;
+  background:#F4F8FD!important;
+  border:1px solid #C7D8EA!important;
+  border-radius:14px!important;
+  text-decoration:none!important;
+}
+#whereToVaccinateScreen .where-contact-button span{
+  color:#667A91!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  text-transform:uppercase!important;
+}
+#whereToVaccinateScreen .where-contact-button strong{
+  color:#1351B4!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+  word-break:break-word!important;
+}
+#whereToVaccinateScreen .where-note{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:4px!important;
+  margin-top:4px!important;
+  padding:14px 15px!important;
+  background:#FFFFFF!important;
+  border:1px solid #C7D8EA!important;
+  border-radius:15px!important;
+}
+#whereToVaccinateScreen .where-note strong{
+  color:#0B3B82!important;
+  font-size:12px!important;
+}
+#whereToVaccinateScreen .where-note span{
+  color:#44536A!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+@media(max-width:380px){
+  #whereToVaccinateScreen .where-contact-actions{
+    grid-template-columns:1fr!important;
+  }
+}
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -5957,12 +6101,12 @@ body,
 <div class="profile-card-title">Vacinação e ajuda</div>
 <button class="profile-action" onclick="openNotificationCenter()" type="button"><span>Central de notificações</span><span>›</span></button>
 <button class="profile-action" onclick="openConsistencyReview()" type="button"><span>Conferir registros de vacinação</span><span>›</span></button>
-<button class="profile-action" onclick="openWhereToVaccinate()" type="button"><span>Onde se vacinar</span><span>›</span></button>
-<button class="profile-action" onclick="openWhereToVaccinate()" type="button"><span>Ajuda e contato</span><span>›</span></button>
+<button class="profile-action" onclick="openWhereToVaccinate('vaccination')" type="button"><span>Onde se vacinar</span><span>›</span></button>
+<button class="profile-action" onclick="openWhereToVaccinate('help')" type="button"><span>Ajuda e contato</span><span>›</span></button>
 </div>
-<div class="profile-card">
+<div class="profile-card hidden" id="adminProfileCard">
 <div class="profile-card-title">Administração</div>
-<button class="profile-action hidden" id="adminProfileButton" onclick="openAdmin()" type="button"><span>Área administrativa</span><span>›</span></button>
+<button class="profile-action" id="adminProfileButton" onclick="openAdmin()" type="button"><span>Área administrativa</span><span>›</span></button>
 </div>
 <div class="profile-card">
 <div class="profile-card-title">Informações e privacidade</div>
@@ -5982,12 +6126,55 @@ body,
 
 <section class="screen feature-screen hidden" id="whereToVaccinateScreen">
 <main class="feature-container">
-<div class="feature-top"><button class="detail-back" type="button" onclick="openProfile()">‹</button><div class="feature-heading"><small>Vacinação e suporte</small><strong>Onde se vacinar</strong></div></div>
-<div class="where-intro">Se houver vacina atrasada, procure uma unidade de saúde próxima para atualizar a vacinação. Você não precisa se limitar à unidade de referência exibida no app.</div>
-<div class="where-card"><small>Unidade de referência</small><strong>UAPS Sítio São João</strong><p>Use esta unidade como referência do acompanhamento no app. Para vacinação, você também pode procurar outro posto que ofereça a dose necessária.</p></div>
-<button class="primary-btn where-primary" type="button" onclick="findNearbyVaccinationPost()">Encontrar posto de vacinação próximo</button>
-<div class="where-card"><small>Ajuda com registros</small><strong>Encontrou uma informação diferente da caderneta?</strong><p>Confira a caderneta e, se necessário, corrija a marcação no app. Em caso de dúvida sobre qual dose tomar, procure uma equipe de saúde.</p><button class="secondary-btn" type="button" onclick="openConsistencyReview()">Conferir registros de vacinação</button></div>
-<div class="where-card"><small>Contato</small><strong>Dados de contato da unidade</strong><p>Telefone e outros canais da UAPS ainda não foram cadastrados nesta versão do app.</p></div>
+<div class="feature-top"><button class="detail-back" type="button" onclick="openProfile()">‹</button><div class="feature-heading"><small>Vacinação e suporte</small><strong>Onde se vacinar e ajuda</strong></div></div>
+
+<div class="where-intro">
+<strong>Precisa vacinar ou tirar uma dúvida?</strong>
+<span>Encontre uma unidade próxima, consulte os dados da UAPS de referência ou use os canais oficiais de atendimento.</span>
+</div>
+
+<div class="where-card where-highlight">
+<small>Onde se vacinar</small>
+<strong>Você pode procurar a unidade mais conveniente</strong>
+<p>Para uma vacina atrasada, prevista para hoje ou próxima, procure uma unidade de saúde que ofereça a dose necessária. Você não precisa se limitar à UAPS de referência do aplicativo.</p>
+<div class="where-actions">
+<button class="primary-btn where-primary" type="button" onclick="findNearbyVaccinationPost()">Encontrar posto próximo</button>
+<button class="secondary-btn" type="button" onclick="openReferenceUnitMap()">Ver UAPS Sítio São João no mapa</button>
+</div>
+</div>
+
+<div class="where-card">
+<small>Unidade de referência</small>
+<strong>UAPS Sítio São João</strong>
+<p><strong>Endereço:</strong> Rua Verde Cinco, 71, Jangurussu, Fortaleza - CE, CEP 60876-350<br>
+<strong>Horário:</strong> segunda a sexta, das 7h às 19h</p>
+<div class="where-contact-actions">
+<a class="where-contact-button" href="tel:+558534883293"><span>Ligar</span><strong>(85) 3488-3293</strong></a>
+<a class="where-contact-button" href="mailto:uapssaude.sitiosaojoao@gmail.com"><span>Enviar e-mail</span><strong>Contato da unidade</strong></a>
+</div>
+</div>
+
+<div class="where-card">
+<small>Ajuda com vacinação</small>
+<strong>Dúvida sobre dose, atraso ou registro?</strong>
+<p>Confira primeiro a caderneta de vacinação. Se a informação registrada no aplicativo estiver diferente, você pode revisar o histórico. Para decidir qual vacina deve ser aplicada ou esclarecer uma situação clínica, procure uma equipe de saúde.</p>
+<button class="secondary-btn" type="button" onclick="openConsistencyReview()">Conferir registros de vacinação</button>
+</div>
+
+<div class="where-card">
+<small>Canais oficiais de atendimento</small>
+<strong>Prefeitura de Fortaleza</strong>
+<p>Use os canais abaixo para informações e orientações sobre serviços municipais.</p>
+<div class="where-contact-actions">
+<a class="where-contact-button" href="tel:156"><span>Central de atendimento</span><strong>156</strong></a>
+<a class="where-contact-button" href="tel:08002850880"><span>Fala Fortaleza</span><strong>0800 285 0880</strong></a>
+</div>
+</div>
+
+<div class="where-note">
+<strong>Importante</strong>
+<span>O aplicativo ajuda no acompanhamento, mas não confirma disponibilidade de vacinas em tempo real. Antes de se deslocar, você pode entrar em contato com a unidade.</span>
+</div>
 </main>
 </section>
 
@@ -7060,9 +7247,23 @@ body,
       showScreen(calendarScreen);
     }
 
-    function openWhereToVaccinate(){showScreen(whereToVaccinateScreen)}
+    function openWhereToVaccinate(section='vaccination'){
+      showScreen(whereToVaccinateScreen);
+      requestAnimationFrame(()=>{
+        if(section==='help'){
+          const cards=whereToVaccinateScreen.querySelectorAll('.where-card');
+          const helpCard=cards[2];
+          if(helpCard)helpCard.scrollIntoView({behavior:'smooth',block:'start'});
+        }else{
+          whereToVaccinateScreen.scrollTo({top:0,behavior:'auto'});
+        }
+      });
+    }
     function findNearbyVaccinationPost(){
       window.open('https://www.google.com/maps/search/posto+de+vacinação+perto+de+mim','_blank','noopener,noreferrer');
+    }
+    function openReferenceUnitMap(){
+      window.open('https://www.google.com/maps/search/?api=1&query=UAPS+Sítio+São+João+Rua+Verde+Cinco+71+Fortaleza+CE','_blank','noopener,noreferrer');
     }
 
     function setCalendarFilter(filter,button){calendarFilter=filter;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));button.classList.add('active');buildCalendarList()}
@@ -7539,8 +7740,54 @@ body,
       const selectedAge=document.getElementById('profileSelectedChildAge');
       if(selectedName)selectedName.textContent=selectedChild?.nome||'Nenhuma criança selecionada';
       if(selectedAge)selectedAge.textContent=selectedChild?calculateAgeText(selectedChild.dataNascimento):'Selecione uma criança para acompanhar';
+      syncAdminAccessUI();
+    }
+
+    function syncAdminAccessUI(){
+      const isAdmin=currentUserRole==='admin';
+      const adminCard=document.getElementById('adminProfileCard');
       const adminButton=document.getElementById('adminProfileButton');
-      if(adminButton)adminButton.classList.toggle('hidden',currentUserRole!=='admin');
+
+      if(adminCard)adminCard.classList.toggle('hidden',!isAdmin);
+
+      if(adminButton){
+        adminButton.classList.toggle('hidden',!isAdmin);
+        adminButton.setAttribute('aria-hidden',isAdmin?'false':'true');
+        adminButton.tabIndex=isAdmin?0:-1;
+      }
+
+      return isAdmin;
+    }
+
+    async function refreshCurrentUserRole({refreshProfile=false}={}){
+      if(!currentAuthUser){
+        currentUserRole='responsavel';
+        syncAdminAccessUI();
+        return currentUserRole;
+      }
+
+      try{
+        const {data,error}=await supabaseClient
+          .from('profiles')
+          .select('role')
+          .eq('user_id',currentAuthUser.id)
+          .maybeSingle();
+
+        if(error)throw error;
+
+        currentUserRole=data?.role==='admin'?'admin':'responsavel';
+        syncAdminAccessUI();
+
+        if(refreshProfile && !profileScreen.classList.contains('hidden')){
+          buildProfilePage();
+        }
+      }catch(error){
+        console.error('Falha ao atualizar permissão do usuário:',error);
+        currentUserRole='responsavel';
+        syncAdminAccessUI();
+      }
+
+      return currentUserRole;
     }
 
     function openProfileEdit(){
@@ -7636,7 +7883,7 @@ body,
 
     const legalTexts={
       terms:{title:'Termos de Uso',html:'<p><strong>{{APP_NAME}}</strong> é uma ferramenta de apoio ao acompanhamento do calendário vacinal infantil vinculado à {{UNIT_NAME}}.</p><p>O aplicativo organiza informações sobre vacinas, doses, datas previstas, registros informados pelos responsáveis e lembretes. As informações exibidas não substituem a caderneta de vacinação, o registro oficial da unidade de saúde nem a orientação de profissionais de saúde.</p><p>Os registros de vacina realizada são informados pelos responsáveis e devem corresponder ao que foi efetivamente aplicado. Sempre que possível, confirme as informações com a caderneta de vacinação ou com a equipe de saúde.</p><p>O usuário é responsável por manter corretos e atualizados os dados cadastrais, os dados da criança e os registros informados no aplicativo.</p><p>O acesso ao aplicativo é realizado por conta Google. Quando houver mais de um responsável vinculado à mesma criança, esses responsáveis poderão visualizar o mesmo calendário, histórico e registros compartilhados daquela criança.</p><p>Convites para novos responsáveis devem ser aceitos com a mesma conta Google para a qual o convite foi enviado. O acesso poderá ser revogado conforme as regras do aplicativo.</p><p>As notificações e lembretes são recursos de apoio e podem depender das permissões do dispositivo, conexão com a internet e funcionamento dos serviços de notificação. A ausência de uma notificação não altera a data prevista de uma vacina.</p><p>O aplicativo pode passar por atualizações para corrigir falhas, melhorar a segurança, atualizar regras de funcionamento ou adequar informações institucionais e de calendário.</p><p>Ao utilizar o aplicativo, o usuário declara que compreende que ele serve como apoio ao acompanhamento e não como comprovante oficial de vacinação.</p>'},privacy:{title:'Política de Privacidade',html:'<p>O aplicativo utiliza dados do responsável e das crianças vinculadas somente para as funções de acompanhamento vacinal previstas no projeto.</p><p>O acesso deve ser restrito aos responsáveis autorizados. A autenticação utiliza Supabase Auth com login Google. Os dados do aplicativo serão armazenados no backend com regras de acesso por usuário autorizado.</p>'},
-      about:{title:'Sobre o aplicativo',html:'<p><strong>{{APP_NAME}}</strong><br>{{UNIT_NAME}}</p><p>Aplicativo em desenvolvimento para facilitar o acompanhamento do calendário vacinal infantil, histórico de doses e lembretes aos responsáveis.</p><p>Versão de protótipo funcional.</p>'}
+      about:{title:'Sobre o aplicativo',html:'<p><strong>{{APP_NAME}}</strong><br>{{UNIT_NAME}}</p><p>O aplicativo foi criado para apoiar responsáveis no acompanhamento do calendário vacinal infantil, reunindo em um só lugar as próximas doses, o histórico informado de vacinação e lembretes relacionados às datas previstas.</p><p>As datas e doses exibidas seguem o calendário vacinal configurado no sistema. Os registros de aplicação são informados pelos responsáveis e podem ser corrigidos quando necessário.</p><p>Quando uma criança possui mais de um responsável vinculado, os responsáveis autorizados compartilham o mesmo calendário e histórico daquela criança.</p><p>O aplicativo também pode enviar lembretes sobre vacinas próximas, previstas para o dia ou em atraso, desde que as notificações estejam habilitadas no dispositivo.</p><p><strong>Importante:</strong> o aplicativo não substitui a caderneta de vacinação, o registro oficial da unidade de saúde nem a orientação de profissionais de saúde. As informações registradas no app servem como apoio ao acompanhamento.</p>'}
     };
 
     function openLegal(type){
@@ -8164,10 +8411,7 @@ body,
     async function requestNotificationPermission(){return enablePushNotifications();}
 
     async function ensureAdmin(){
-      if(!currentAuthUser)return false;
-      const {data,error}=await supabaseClient.from('profiles').select('role').eq('user_id',currentAuthUser.id).single();
-      if(error){console.error('Falha ao validar perfil administrativo:',error);return false}
-      currentUserRole=data?.role||'responsavel';
+      await refreshCurrentUserRole();
       return currentUserRole==='admin';
     }
 
@@ -8300,7 +8544,12 @@ body,
     }
 
     function goHome(){refreshNotifications(false);buildHome();showScreen(homeScreen)}
-    function openProfile(){refreshNotifications(false);buildProfilePage();showScreen(profileScreen)}
+    async function openProfile(){
+      refreshNotifications(false);
+      await refreshCurrentUserRole();
+      buildProfilePage();
+      showScreen(profileScreen);
+    }
 
     // Segurança adicional no detalhe: mostra dependência pendente antes de concluir.
     function buildVaccineDetail(vaccineId){
@@ -8453,6 +8702,18 @@ body,
       deferredPwaInstallPrompt=null;
       updateInstallPwaButton();
       showPwaToast(`${APP_NAME} instalado com sucesso.`);
+    });
+
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible' && currentAuthUser){
+        refreshCurrentUserRole({refreshProfile:true}).catch(()=>{});
+      }
+    });
+
+    window.addEventListener('focus',()=>{
+      if(currentAuthUser){
+        refreshCurrentUserRole({refreshProfile:true}).catch(()=>{});
+      }
     });
 
     window.addEventListener('DOMContentLoaded',async()=>{
