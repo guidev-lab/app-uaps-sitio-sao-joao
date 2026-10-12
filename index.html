@@ -4989,7 +4989,26 @@
     function getStatusSymbol(key){return key==='completed'?'✓':key==='late'?'!':key==='review'?'?':key==='today'?'•':key==='upcoming'?'→':'○'}
     function getStatusIconClass(key){return key==='completed'?'status-completed':key==='late'?'status-late':key==='review'?'status-review':key==='today'?'status-today':key==='upcoming'?'status-upcoming':'status-future'}
     function getBadgeClass(key){return key==='completed'?'badge-completed':key==='late'?'badge-late':key==='review'?'badge-review':key==='today'?'badge-today':key==='upcoming'?'badge-upcoming':'badge-future'}
-    function buildCalendarList(){const child=JSON.parse(localStorage.getItem('criancaAtual'));if(!child)return;const calendar=getCalendar(child).map(v=>({...v,status:getVaccineStatus(v,child)}));const filtered=calendar.filter(v=>calendarFilter==='all'||(calendarFilter==='late'&&v.status.key==='late')||(calendarFilter==='completed'&&v.status.key==='completed')||(calendarFilter==='upcoming'&&(v.status.key==='today'||v.status.key==='upcoming')));const container=document.getElementById('calendarList');container.innerHTML='';if(!filtered.length){container.innerHTML='<div class="calendar-empty-filter">Nenhuma vacina encontrada neste filtro.</div>';return}const groups={};filtered.forEach(v=>(groups[v.grupo]??=[]).push(v));Object.entries(groups).forEach(([groupName,vaccines])=>{const section=document.createElement('section');section.className='calendar-age-group';section.innerHTML=`<div class="calendar-age-title"><span class="calendar-age-dot"></span>${groupName}</div>`;vaccines.forEach(v=>{const card=document.createElement('button');card.type='button';card.className='calendar-card';card.onclick=()=>openVaccineDetail(v.id);card.innerHTML=`<div class="calendar-status-icon ${getStatusIconClass(v.status.key)}">${getStatusSymbol(v.status.key)}</div><div class="calendar-card-main"><div class="calendar-card-title">${v.nome}</div><div class="calendar-card-dose">${v.dose}</div><div class="calendar-card-date">Prevista para ${formatDateBR(v.dateObject)}</div></div><div class="calendar-card-right"><span class="status-badge ${getBadgeClass(v.status.key)}">${v.status.label}</span><span class="calendar-arrow">›</span></div>`;section.appendChild(card)});container.appendChild(section)})}
+    function buildCalendarList(){const child=JSON.parse(localStorage.getItem('criancaAtual'));if(!child)return;const calendar=getCalendar(child).map(v=>({...v,status:getVaccineStatus(v,child)}));const filtered=calendar.filter(v=>calendarFilter==='all'||(calendarFilter==='late'&&v.status.key==='late')||(calendarFilter==='completed'&&v.status.key==='completed')||(calendarFilter==='upcoming'&&(v.status.key==='today'||v.status.key==='upcoming')));const container=document.getElementById('calendarList');container.innerHTML='';if(!filtered.length){container.innerHTML='<div class="calendar-empty-filter">Nenhuma vacina encontrada neste filtro.</div>';return}const groups={};filtered.forEach(v=>(groups[v.grupo]??=[]).push(v));Object.entries(groups).forEach(([groupName,vaccines])=>{const section=document.createElement('section');section.className='calendar-age-group';section.innerHTML=`<div class="calendar-age-title"><span class="calendar-age-dot"></span>${groupName}</div>`;vaccines.forEach(v=>{
+        const card=document.createElement('button');
+        card.type='button';
+        card.className='calendar-card';
+        card.onclick=()=>openVaccineDetail(v.id);
+
+        const historyItem=(child.historicoInicial||[]).find(item=>item.vacinaId===v.id);
+        let dateLabel=`Prevista para ${formatDateBR(v.dateObject)}`;
+
+        if(v.status.key==='completed'){
+          if(historyItem?.dataAplicacao&&!historyItem?.dataAplicacaoDesconhecida){
+            dateLabel=`Aplicada em ${formatDateBR(parseDate(historyItem.dataAplicacao))}`;
+          }else{
+            dateLabel='Aplicação: data não informada';
+          }
+        }
+
+        card.innerHTML=`<div class="calendar-status-icon ${getStatusIconClass(v.status.key)}">${getStatusSymbol(v.status.key)}</div><div class="calendar-card-main"><div class="calendar-card-title">${v.nome}</div><div class="calendar-card-dose">${v.dose}</div><div class="calendar-card-date">${dateLabel}</div></div><div class="calendar-card-right"><span class="status-badge ${getBadgeClass(v.status.key)}">${v.status.label}</span><span class="calendar-arrow">›</span></div>`;
+        section.appendChild(card)
+      });container.appendChild(section)})}
 
     function openHistory(){buildHistoryPage();showScreen(recordsHistoryScreen)}
     function buildHistoryPage(){
