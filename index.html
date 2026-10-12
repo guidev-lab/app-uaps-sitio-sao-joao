@@ -3456,6 +3456,49 @@
     #installPwaButton{display:none!important}
   }
 
+
+  /* ===== PUSH NOTIFICATIONS ===== */
+  .push-device-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:10px 0 14px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .push-enable-btn{
+    min-width:78px;
+    min-height:40px;
+    padding:0 14px;
+    border-radius:14px;
+    border:1px solid rgba(242,201,76,.28);
+    background:rgba(242,201,76,.10);
+    color:#FFF1B8;
+    font-weight:750;
+  }
+  .push-enable-btn.is-active,
+  .push-enable-btn:disabled{
+    background:rgba(79,154,98,.16)!important;
+    border-color:rgba(98,186,120,.28)!important;
+    color:#C9F2D1!important;
+    opacity:1!important;
+  }
+  .push-center-status{
+    margin:12px 0;
+    padding:11px 12px;
+    border-radius:12px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    color:rgba(255,255,255,.72);
+    font-size:12px;
+    line-height:1.45;
+  }
+  .push-center-status.is-active{
+    background:rgba(79,154,98,.12);
+    border-color:rgba(98,186,120,.24);
+    color:#C9F2D1;
+  }
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
@@ -3882,8 +3925,17 @@
 </div>
 <div class="profile-card">
 <div class="profile-card-title">Notificações</div>
-<div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembrete da próxima vacina</strong><span>Preparar aviso um dia antes da data prevista.</span></div><label class="switch"><input id="notificationTomorrow" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
-<div class="profile-switch-row"><div class="profile-switch-copy"><strong>Lembretes de atraso</strong><span>Manter lembretes para doses registradas como atrasadas.</span></div><label class="switch"><input id="notificationLate" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
+<div class="push-device-row">
+  <div class="profile-switch-copy">
+    <strong>Notificações neste dispositivo</strong>
+    <span id="pushDeviceStatus">Verificando disponibilidade...</span>
+  </div>
+  <button class="push-enable-btn" id="pushEnableButton" type="button" onclick="enablePushNotifications()">Ativar</button>
+</div>
+<div class="profile-switch-row"><div class="profile-switch-copy"><strong>Um dia antes</strong><span>Avisar quando uma vacina estiver prevista para o dia seguinte.</span></div><label class="switch"><input id="notificationTomorrow" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
+<div class="profile-switch-row"><div class="profile-switch-copy"><strong>No dia da vacina</strong><span>Avisar pela manhã quando uma dose estiver prevista para hoje.</span></div><label class="switch"><input id="notificationToday" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
+<div class="profile-switch-row"><div class="profile-switch-copy"><strong>Vacinas atrasadas</strong><span>Lembrar no primeiro dia de atraso e depois semanalmente.</span></div><label class="switch"><input id="notificationLate" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
+<div class="profile-switch-row"><div class="profile-switch-copy"><strong>Convites e acessos</strong><span>Avisar sobre convites e novos responsáveis vinculados.</span></div><label class="switch"><input id="notificationAccess" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
 </div>
 <div class="profile-card">
 <div class="profile-card-title">Crianças e responsáveis</div>
@@ -4007,9 +4059,14 @@
 <main class="feature-container">
 <div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Lembretes</small><strong>Central de notificações</strong></div></div>
 <div class="feature-card">
-<h3>Notificações do dispositivo</h3>
-<p>No momento, os lembretes são verificados quando o aplicativo é aberto. O envio em segundo plano será ativado na etapa de PWA e notificações push.</p>
-<div class="compact-actions"><button class="secondary-btn" onclick="requestNotificationPermission()" type="button">Permitir no navegador</button><button class="primary-btn" onclick="refreshNotifications(true)" type="button">Verificar agora</button></div>
+<h3>Notificações push</h3>
+<p>Quando ativadas, os avisos podem chegar mesmo com o VacinSUS+ fechado. Os lembretes de vacina são enviados pela manhã.</p>
+<div class="push-center-status" id="pushCenterStatus">Verificando este dispositivo...</div>
+<div class="compact-actions">
+  <button class="secondary-btn" onclick="enablePushNotifications()" type="button">Ativar notificações</button>
+  <button class="secondary-btn" onclick="sendTestPushNotification()" type="button">Enviar teste</button>
+  <button class="primary-btn" onclick="refreshNotifications(true)" type="button">Verificar agora</button>
+</div>
 </div>
 <div id="notificationList"></div>
 </main>
@@ -4365,7 +4422,7 @@
 
     async function loadResponsibleFromSupabase(user){
       if(!user)return null;
-      const {data,error}=await supabaseClient.from('profiles').select('user_id,full_name,email,cpf,phone,address,role,notify_day_before,notify_late_weekly').eq('user_id',user.id).maybeSingle();
+      const {data,error}=await supabaseClient.from('profiles').select('user_id,full_name,email,cpf,phone,address,role,notify_day_before,notify_today,notify_late_weekly,notify_access').eq('user_id',user.id).maybeSingle();
       if(error)throw error;
       if(!data)return null;
       currentUserRole=data.role||'responsavel';
@@ -4624,6 +4681,7 @@
         if(responsibleIsComplete(responsible)&&child&&children.length){
           refreshNotifications(false);
           buildHome();
+          syncExistingPushSubscription();
           showScreen(homeScreen);
           return;
         }
@@ -5370,9 +5428,12 @@
       document.getElementById('profileAddress').textContent=responsible.endereco||'-';
       document.getElementById('profileEditCard').classList.add('hidden');
       document.getElementById('profileDataCard').classList.remove('hidden');
-      const settings=JSON.parse(localStorage.getItem('configuracoesResponsavel')||'null')||{lembreteUmDiaAntes:true,lembreteAtrasadas:true};
+      const settings=JSON.parse(localStorage.getItem('configuracoesResponsavel')||'null')||{lembreteUmDiaAntes:true,lembreteHoje:true,lembreteAtrasadas:true,lembreteAcessos:true};
       document.getElementById('notificationTomorrow').checked=settings.lembreteUmDiaAntes!==false;
+      document.getElementById('notificationToday').checked=settings.lembreteHoje!==false;
       document.getElementById('notificationLate').checked=settings.lembreteAtrasadas!==false;
+      document.getElementById('notificationAccess').checked=settings.lembreteAcessos!==false;
+      updatePushNotificationStatus();
       const selectedChild=JSON.parse(localStorage.getItem('criancaAtual')||'null');
       const selectedName=document.getElementById('profileSelectedChildName');
       const selectedAge=document.getElementById('profileSelectedChildAge');
@@ -5457,13 +5518,17 @@
     async function saveProfileSettings(){
       const settings={
         lembreteUmDiaAntes:document.getElementById('notificationTomorrow').checked,
-        lembreteAtrasadas:document.getElementById('notificationLate').checked
+        lembreteHoje:document.getElementById('notificationToday').checked,
+        lembreteAtrasadas:document.getElementById('notificationLate').checked,
+        lembreteAcessos:document.getElementById('notificationAccess').checked
       };
       localStorage.setItem('configuracoesResponsavel',JSON.stringify(settings));
       if(!currentAuthUser)return;
       const {error}=await supabaseClient.from('profiles').update({
         notify_day_before:settings.lembreteUmDiaAntes,
+        notify_today:settings.lembreteHoje,
         notify_late_weekly:settings.lembreteAtrasadas,
+        notify_access:settings.lembreteAcessos,
         updated_at:new Date().toISOString()
       }).eq('user_id',currentAuthUser.id);
       if(error){console.error('Falha ao salvar preferências:',error);alert('A preferência foi salva neste dispositivo, mas não foi possível sincronizar com o servidor.');}
@@ -5487,6 +5552,15 @@
 
     async function logoutApp(){
       if(!confirm('Deseja sair da conta neste dispositivo?'))return;
+      try{
+        const subscription=await getPushSubscription();
+        if(subscription&&currentAuthUser){
+          await supabaseClient.rpc('disable_push_subscription',{p_endpoint:subscription.endpoint});
+          await subscription.unsubscribe();
+        }
+      }catch(err){
+        console.error('Falha ao remover assinatura push no logout:',err);
+      }
       const {error}=await supabaseClient.auth.signOut();
       if(error){alert('Não foi possível encerrar a sessão. Tente novamente.');return}
       clearAuthenticatedSessionCache();
@@ -5809,7 +5883,7 @@
     }
 
     function generateNotifications(){
-      const settings=JSON.parse(localStorage.getItem('configuracoesResponsavel')||'null')||{lembreteUmDiaAntes:true,lembreteAtrasadas:true};
+      const settings=JSON.parse(localStorage.getItem('configuracoesResponsavel')||'null')||{lembreteUmDiaAntes:true,lembreteHoje:true,lembreteAtrasadas:true,lembreteAcessos:true};
       const children=JSON.parse(localStorage.getItem('criancas')||'[]');
       const today=startOfDay(new Date());
       const generated=[];
@@ -5826,6 +5900,15 @@
               title:'Vacina amanhã',
               message:`${child.nome}: ${v.nome} — ${v.dose}, prevista para ${formatDateBR(v.dateObject)}. Confira a caderneta e programe a ida à unidade de saúde.`,
               childId:child.id,vaccineId:v.id,type:'proxima'
+            });
+          }
+
+          if(settings.lembreteHoje!==false&&diff===0){
+            generated.push({
+              key:`today:${child.id}:${v.id}:${formatDateInput(today)}`,
+              title:'Vacina prevista para hoje',
+              message:`Hoje é dia de vacina de ${child.nome}. ${v.nome} — ${v.dose} está prevista para hoje.`,
+              childId:child.id,vaccineId:v.id,type:'hoje'
             });
           }
 
@@ -5848,7 +5931,135 @@
     function openNotificationCenter(){refreshNotifications(false);buildNotificationCenter();showScreen(notificationScreen)}
     function buildNotificationCenter(){const list=document.getElementById('notificationList');const items=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');if(!items.length){list.innerHTML='<div class="notification-empty">Nenhum lembrete gerado até o momento.</div>';return}list.innerHTML='';items.forEach(item=>{const card=document.createElement('button');card.type='button';card.className=`notification-card ${item.read?'':'unread'}`;card.style.width='100%';card.style.textAlign='left';card.innerHTML=`<small>${escapeHtml(formatDateTimeBR(item.createdAt))}</small><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.message)}</p>`;card.onclick=()=>{markNotificationRead(item.id);const children=JSON.parse(localStorage.getItem('criancas')||'[]');const child=children.find(c=>String(c.id)===String(item.childId));if(child){localStorage.setItem('criancaAtual',JSON.stringify(child));openVaccineDetail(item.vaccineId)}};list.appendChild(card)})}
     function markNotificationRead(id){let items=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');items=items.map(n=>String(n.id)===String(id)?{...n,read:true}:n);localStorage.setItem('notificacoesApp',JSON.stringify(items))}
-    async function requestNotificationPermission(){if(!('Notification' in window)){alert('Este navegador não oferece notificações do sistema.');return}const result=await Notification.requestPermission();alert(result==='granted'?'Permissão concedida.':'Permissão não concedida.')}
+    const PUSH_VAPID_PUBLIC_KEY='BLLUu6PK8zafYHgKhA-SvN1Q4S4OngfiE3P2-oqihbhuNj-9nhc2EN8s95PwoTgtJFx17ivQ_SccNpYnOw_Tv6g';
+
+    function urlBase64ToUint8Array(base64String){
+      const padding='='.repeat((4-base64String.length%4)%4);
+      const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');
+      const rawData=atob(base64);
+      return Uint8Array.from([...rawData].map(char=>char.charCodeAt(0)));
+    }
+
+    async function getPushSubscription(){
+      if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;
+      const registration=await navigator.serviceWorker.ready;
+      return registration.pushManager.getSubscription();
+    }
+
+    async function registerPushSubscriptionOnServer(subscription){
+      if(!currentAuthUser)throw new Error('Faça login antes de ativar notificações.');
+      const json=subscription.toJSON();
+      const keys=json.keys||{};
+      const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Fortaleza';
+      const {error}=await supabaseClient.rpc('register_push_subscription',{
+        p_endpoint:subscription.endpoint,
+        p_p256dh:keys.p256dh,
+        p_auth_key:keys.auth,
+        p_timezone:timezone,
+        p_user_agent:navigator.userAgent
+      });
+      if(error)throw error;
+    }
+
+    async function enablePushNotifications(){
+      try{
+        if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
+          alert('Este dispositivo ou navegador não oferece suporte a notificações push.');
+          return;
+        }
+        if(!currentAuthUser){
+          alert('Entre na sua conta antes de ativar as notificações.');
+          return;
+        }
+
+        const permission=await Notification.requestPermission();
+        if(permission!=='granted'){
+          alert('As notificações não foram autorizadas. Você pode liberá-las nas configurações do navegador ou do aplicativo.');
+          updatePushNotificationStatus();
+          return;
+        }
+
+        const registration=await navigator.serviceWorker.ready;
+        let subscription=await registration.pushManager.getSubscription();
+        if(!subscription){
+          subscription=await registration.pushManager.subscribe({
+            userVisibleOnly:true,
+            applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)
+          });
+        }
+
+        await registerPushSubscriptionOnServer(subscription);
+        showPwaToast('Notificações ativadas neste dispositivo.');
+        await updatePushNotificationStatus();
+      }catch(err){
+        console.error('Falha ao ativar push:',err);
+        alert('Não foi possível ativar as notificações neste dispositivo. Tente novamente.');
+      }
+    }
+
+    async function syncExistingPushSubscription(){
+      try{
+        if(Notification.permission!=='granted'||!currentAuthUser)return;
+        const subscription=await getPushSubscription();
+        if(subscription)await registerPushSubscriptionOnServer(subscription);
+      }catch(err){
+        console.error('Falha ao sincronizar push existente:',err);
+      }
+    }
+
+    async function updatePushNotificationStatus(){
+      const profileStatus=document.getElementById('pushDeviceStatus');
+      const centerStatus=document.getElementById('pushCenterStatus');
+      const enableButton=document.getElementById('pushEnableButton');
+
+      let text='Notificações indisponíveis neste dispositivo.';
+      let active=false;
+
+      if('Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window){
+        if(Notification.permission==='denied'){
+          text='Bloqueadas nas configurações do dispositivo.';
+        }else if(Notification.permission==='granted'){
+          const subscription=await getPushSubscription();
+          active=!!subscription;
+          text=active?'Ativas neste dispositivo.':'Permissão concedida. Toque em Ativar para concluir.';
+        }else{
+          text='Ainda não ativadas neste dispositivo.';
+        }
+      }
+
+      if(profileStatus)profileStatus.textContent=text;
+      if(centerStatus){
+        centerStatus.textContent=text;
+        centerStatus.classList.toggle('is-active',active);
+      }
+      if(enableButton){
+        enableButton.textContent=active?'Ativas':'Ativar';
+        enableButton.disabled=active;
+        enableButton.classList.toggle('is-active',active);
+      }
+    }
+
+    async function sendTestPushNotification(){
+      try{
+        if(Notification.permission!=='granted'){
+          await enablePushNotifications();
+          if(Notification.permission!=='granted')return;
+        }
+        const registration=await navigator.serviceWorker.ready;
+        await registration.showNotification('VacinSUS+ — teste',{
+          body:'As notificações estão funcionando neste dispositivo.',
+          icon:'/icon-192.png',
+          badge:'/icon-192.png',
+          tag:'vacinsus-test',
+          data:{url:'/'}
+        });
+      }catch(err){
+        console.error(err);
+        alert('Não foi possível enviar a notificação de teste.');
+      }
+    }
+
+    async function requestNotificationPermission(){return enablePushNotifications();}
 
     async function ensureAdmin(){
       if(!currentAuthUser)return false;
@@ -6144,6 +6355,7 @@
 
     window.addEventListener('DOMContentLoaded',()=>{
       updateInstallPwaButton();
+      updatePushNotificationStatus().catch(()=>{});
 
       if('serviceWorker' in navigator){
         navigator.serviceWorker.register('/sw.js',{scope:'/'})
