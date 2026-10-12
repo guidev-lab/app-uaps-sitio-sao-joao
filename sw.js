@@ -1,4 +1,4 @@
-const CACHE_NAME='vacinsus-shell-v3';
+const CACHE_NAME='vacina-sj-shell-v4';
 const APP_SHELL=[
   '/',
   '/index.html',
@@ -69,10 +69,10 @@ self.addEventListener('push',event=>{
   try{
     payload=event.data?event.data.json():{};
   }catch{
-    payload={title:'VacinSUS+',body:event.data?.text()||'Você recebeu uma nova notificação.',url:'/'};
+    payload={title:'Vacina SJ',body:event.data?.text()||'Você recebeu uma nova notificação.',url:'/'};
   }
 
-  const title=payload.title||'VacinSUS+';
+  const title=payload.title||'Vacina SJ';
   const options={
     body:payload.body||'',
     icon:'/icon-192.png',

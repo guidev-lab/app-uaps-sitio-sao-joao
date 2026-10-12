@@ -10,14 +10,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-<meta name="application-name" content="VacinSUS+"/>
+<meta name="application-name" content="Vacina SJ"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="VacinSUS+"/>
+<meta name="apple-mobile-web-app-title" content="Vacina SJ"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="format-detection" content="telephone=no"/>
 
-<title>VacinSUS+</title>
+<title>Vacina SJ</title>
 <style>
     *{margin:0;padding:0;box-sizing:border-box}
     html,body{width:100%;min-height:100%}
@@ -4876,14 +4876,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 </style></head>
 <body>
-<section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do VacinSUS+">
+<section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do Vacina SJ">
   <div class="splash-content">
     <div class="splash-mascot-wrap" data-mascot-size="120" data-mascot-context="splash"></div>
 
     <div class="splash-brand-copy">
-      <h1 class="app-name" id="splashAppName">
-        <span class="app-name-main">VacinSUS</span><span class="app-name-plus">+</span>
-      </h1>
+      <h1 class="app-name" id="splashAppName"><span class="app-name-main">Vacina SJ</span></h1>
       <p class="unit-name" id="splashUnitName">UAPS Sítio São João</p>
       <p class="splash-description">Suas vacinas, sempre em dia.</p>
     </div>
@@ -4966,8 +4964,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <section class="vacinsus-zone-top"><header class="vacinsus-top">
 <div class="vacinsus-mascot" data-mascot-size="40" data-mascot-context="login"></div>
-<div aria-label="VacinSUS mais" class="vacinsus-brand">
-<span>VacinSUS</span><b>+</b>
+<div aria-label="Vacina SJ mais" class="vacinsus-brand">
+<span>Vacina SJ</span><b>+</b>
 </div>
 </header><div class="vacinsus-copy">
 <h1 id="loginWelcomeTitle">Bem-vindo!</h1>
@@ -5316,7 +5314,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="profile-card-title">Crianças e responsáveis</div>
 <button class="profile-action" onclick="openChildren()" type="button"><span>Minhas crianças</span><span>›</span></button>
 <button class="profile-action" onclick="openLinkedResponsibles()" type="button"><span>Responsáveis vinculados</span><span>›</span></button>
-<button class="profile-action hidden" id="installPwaButton" onclick="installPwa()" type="button"><span>Instalar VacinSUS+</span><span>↓</span></button>
+<button class="profile-action hidden" id="installPwaButton" onclick="installPwa()" type="button"><span>Instalar Vacina SJ</span><span>↓</span></button>
 </div>
 <div class="profile-card">
 <div class="profile-card-title">Vacinação e ajuda</div>
@@ -5435,7 +5433,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Lembretes</small><strong>Central de notificações</strong></div></div>
 <div class="feature-card">
 <h3>Notificações push</h3>
-<p>Quando ativadas, os avisos podem chegar mesmo com o VacinSUS+ fechado. Os lembretes de vacina são enviados pela manhã.</p>
+<p>Quando ativadas, os avisos podem chegar mesmo com o Vacina SJ fechado. Os lembretes de vacina são enviados pela manhã.</p>
 <div class="push-center-status" id="pushCenterStatus">Verificando este dispositivo...</div>
 <div class="compact-actions">
   <button class="secondary-btn" onclick="enablePushNotifications()" type="button">Ativar notificações</button>
@@ -5480,7 +5478,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    const APP_NAME='VacinSUS+';
+    const APP_NAME='Vacina SJ';
     const UNIT_NAME='UAPS Sítio São João';
 
     function Mascot(size=40){
@@ -5492,7 +5490,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           height="${safeSize}"
           viewBox="0 0 120 120"
           role="img"
-          aria-label="Mascote do VacinSUS+"
+          aria-label="Mascote do Vacina SJ"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
@@ -5540,15 +5538,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         const size=Number(node.dataset.mascotSize||40);
         node.innerHTML=Mascot(size);
         node.setAttribute('role','img');
-        node.setAttribute('aria-label','Mascote do VacinSUS+');
+        node.setAttribute('aria-label','Mascote do Vacina SJ');
       });
 
       const splashAppName=document.getElementById('splashAppName');
       const splashUnitName=document.getElementById('splashUnitName');
       if(splashAppName){
-        const base=APP_NAME.endsWith('+')?APP_NAME.slice(0,-1):APP_NAME;
-        const plus=APP_NAME.endsWith('+')?'+':'';
-        splashAppName.innerHTML=`<span class="app-name-main">${base}</span><span class="app-name-plus">${plus}</span>`;
+        splashAppName.innerHTML=`<span class="app-name-main">${APP_NAME}</span>`;
       }
       if(splashUnitName)splashUnitName.textContent=UNIT_NAME;
     }
@@ -7440,7 +7436,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           if(Notification.permission!=='granted')return;
         }
         const registration=await navigator.serviceWorker.ready;
-        await registration.showNotification('VacinSUS+ — teste',{
+        await registration.showNotification('Vacina SJ — teste',{
           body:'As notificações estão funcionando neste dispositivo.',
           icon:'/icon-192.png',
           badge:'/icon-192.png',
@@ -7714,7 +7710,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
     async function installPwa(){
       if(isStandaloneMode()){
-        showPwaToast('O VacinSUS+ já está instalado neste dispositivo.');
+        showPwaToast('O Vacina SJ já está instalado neste dispositivo.');
         return;
       }
 
@@ -7744,7 +7740,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     window.addEventListener('appinstalled',()=>{
       deferredPwaInstallPrompt=null;
       updateInstallPwaButton();
-      showPwaToast('VacinSUS+ instalado com sucesso.');
+      showPwaToast('Vacina SJ instalado com sucesso.');
     });
 
     window.addEventListener('DOMContentLoaded',()=>{

@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "VacinSUS+",
-  "short_name": "VacinSUS+",
+  "name": "Vacina SJ",
+  "short_name": "Vacina SJ",
   "description": "Acompanhamento do calendário vacinal infantil da UAPS Sítio São João.",
   "lang": "pt-BR",
   "dir": "ltr",
@@ -11,7 +11,10 @@
   "orientation": "portrait-primary",
   "background_color": "#F3F8FD",
   "theme_color": "#1351B4",
-  "categories": ["health", "medical"],
+  "categories": [
+    "health",
+    "medical"
+  ],
   "icons": [
     {
       "src": "/icon-192.png",
