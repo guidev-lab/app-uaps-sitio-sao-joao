@@ -8722,20 +8722,90 @@ body,
       updatePushNotificationStatus().catch(()=>{});
 
       if('serviceWorker' in navigator){
-        navigator.serviceWorker.register('/sw.js',{scope:'/'})
+        const AUTO_UPDATE_INTERVAL_MS=5*60*1000;
+        const RELOAD_GUARD_KEY='vacinaSjSwReloadGuard';
+        let refreshing=false;
+        let swRegistration=null;
+        let updateTimer=null;
+
+        const requestServiceWorkerUpdate=async()=>{
+          if(!swRegistration)return;
+          try{
+            await swRegistration.update();
+
+            if(swRegistration.waiting){
+              swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+            }
+          }catch(error){
+            console.warn('Não foi possível verificar atualização do aplicativo:',error);
+          }
+        };
+
+        const scheduleServiceWorkerChecks=()=>{
+          if(updateTimer)clearInterval(updateTimer);
+          updateTimer=setInterval(()=>{
+            if(document.visibilityState==='visible' && navigator.onLine){
+              requestServiceWorkerUpdate();
+            }
+          },AUTO_UPDATE_INTERVAL_MS);
+        };
+
+        navigator.serviceWorker.register('/sw.js',{
+          scope:'/',
+          updateViaCache:'none'
+        })
           .then(registration=>{
-            registration.update().catch(()=>{});
+            swRegistration=registration;
+
+            registration.addEventListener('updatefound',()=>{
+              const installing=registration.installing;
+              if(!installing)return;
+
+              installing.addEventListener('statechange',()=>{
+                if(
+                  installing.state==='installed' &&
+                  navigator.serviceWorker.controller &&
+                  registration.waiting
+                ){
+                  registration.waiting.postMessage({type:'SKIP_WAITING'});
+                }
+              });
+            });
+
+            requestServiceWorkerUpdate();
+            scheduleServiceWorkerChecks();
           })
           .catch(error=>{
             console.error('Falha ao registrar o Service Worker:',error);
           });
 
-        let refreshing=false;
-        navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        const refreshAfterServiceWorkerChange=()=>{
           if(refreshing)return;
+
+          const lastReload=Number(sessionStorage.getItem(RELOAD_GUARD_KEY)||'0');
+          const now=Date.now();
+
+          // Evita ciclos de reload caso o navegador dispare controllerchange repetidamente.
+          if(now-lastReload<10000)return;
+
           refreshing=true;
+          sessionStorage.setItem(RELOAD_GUARD_KEY,String(now));
+
+          // localStorage não é alterado: sessão, criança selecionada,
+          // histórico local e preferências permanecem intactos.
           window.location.reload();
+        };
+
+        navigator.serviceWorker.addEventListener('controllerchange',refreshAfterServiceWorkerChange);
+
+        document.addEventListener('visibilitychange',()=>{
+          if(document.visibilityState==='visible'){
+            requestServiceWorkerUpdate();
+          }
         });
+
+        window.addEventListener('focus',requestServiceWorkerUpdate);
+        window.addEventListener('online',requestServiceWorkerUpdate);
       }
     });
 

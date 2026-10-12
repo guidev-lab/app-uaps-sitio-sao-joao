@@ -1,4 +1,4 @@
-const CACHE_NAME='vacina-app-shell-v5';
+const CACHE_NAME='vacina-app-shell-v6';
 const APP_SHELL=[
   '/',
   '/index.html',
@@ -26,6 +26,13 @@ self.addEventListener('install',event=>{
       .then(cache=>cache.addAll(APP_SHELL))
       .then(()=>self.skipWaiting())
   );
+});
+
+
+self.addEventListener('message',event=>{
+  if(event.data?.type==='SKIP_WAITING'){
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate',event=>{
