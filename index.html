@@ -6,18 +6,18 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#1351B4" name="theme-color"/>
 
-<link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="manifest" id="appManifest"/>
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-<meta name="application-name" content="Vacina SJ"/>
+<meta name="application-name" content=""/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="Vacina SJ"/>
+<meta name="apple-mobile-web-app-title" content=""/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="format-detection" content="telephone=no"/>
 
-<title>Vacina SJ</title>
+<title></title>
 <style>
     *{margin:0;padding:0;box-sizing:border-box}
     html,body{width:100%;min-height:100%}
@@ -5513,13 +5513,13 @@ body,
 
 </style></head>
 <body>
-<section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do Vacina SJ">
+<section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
   <div class="splash-content">
     <div class="splash-mascot-wrap" data-mascot-size="120" data-mascot-context="splash"></div>
 
     <div class="splash-brand-copy">
-      <h1 class="app-name" id="splashAppName"><span class="app-name-main">Vacina SJ</span></h1>
-      <p class="unit-name" id="splashUnitName">UAPS Sítio São João</p>
+      <h1 class="app-name" id="splashAppName"><span class="app-name-main" data-app-name></span></h1>
+      <p class="unit-name" id="splashUnitName" data-unit-name></p>
       <p class="splash-description">Suas vacinas, sempre em dia.</p>
     </div>
 
@@ -5601,8 +5601,8 @@ body,
 
 <section class="vacinsus-zone-top"><header class="vacinsus-top">
 <div class="vacinsus-mascot" data-mascot-size="40" data-mascot-context="login"></div>
-<div aria-label="Vacina SJ mais" class="vacinsus-brand">
-<span>Vacina SJ</span><b>+</b>
+<div aria-label="Marca do aplicativo" class="vacinsus-brand">
+<span data-app-name></span>
 </div>
 </header><div class="vacinsus-copy">
 <h1 id="loginWelcomeTitle">Bem-vindo!</h1>
@@ -5951,7 +5951,7 @@ body,
 <div class="profile-card-title">Crianças e responsáveis</div>
 <button class="profile-action" onclick="openChildren()" type="button"><span>Minhas crianças</span><span>›</span></button>
 <button class="profile-action" onclick="openLinkedResponsibles()" type="button"><span>Responsáveis vinculados</span><span>›</span></button>
-<button class="profile-action hidden" id="installPwaButton" onclick="installPwa()" type="button"><span>Instalar Vacina SJ</span><span>↓</span></button>
+<button class="profile-action hidden" id="installPwaButton" onclick="installPwa()" type="button"><span data-app-name-template="Instalar {APP_NAME}"></span><span>↓</span></button>
 </div>
 <div class="profile-card">
 <div class="profile-card-title">Vacinação e ajuda</div>
@@ -6070,7 +6070,7 @@ body,
 <div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Lembretes</small><strong>Central de notificações</strong></div></div>
 <div class="feature-card">
 <h3>Notificações push</h3>
-<p>Quando ativadas, os avisos podem chegar mesmo com o Vacina SJ fechado. Os lembretes de vacina são enviados pela manhã.</p>
+<p data-app-name-template="Quando ativadas, os avisos podem chegar mesmo com o {APP_NAME} fechado. Os lembretes de vacina são enviados pela manhã."></p>
 <div class="push-center-status" id="pushCenterStatus">Verificando este dispositivo...</div>
 <div class="compact-actions">
   <button class="secondary-btn" onclick="enablePushNotifications()" type="button">Ativar notificações</button>
@@ -6115,8 +6115,81 @@ body,
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    const APP_NAME='Vacina SJ';
-    const UNIT_NAME='UAPS Sítio São João';
+    let APP_NAME='Aplicativo';
+    let UNIT_NAME='Unidade de Saúde';
+
+    function applyAppIdentity(){
+      document.title=APP_NAME;
+
+      const applicationName=document.querySelector('meta[name="application-name"]');
+      if(applicationName)applicationName.setAttribute('content',APP_NAME);
+
+      const appleTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');
+      if(appleTitle)appleTitle.setAttribute('content',APP_NAME);
+
+      document.querySelectorAll('[data-app-name]').forEach(el=>{
+        el.textContent=APP_NAME;
+      });
+
+      document.querySelectorAll('[data-unit-name]').forEach(el=>{
+        el.textContent=UNIT_NAME;
+      });
+
+      document.querySelectorAll('[data-app-name-template]').forEach(el=>{
+        const template=el.getAttribute('data-app-name-template')||'';
+        el.textContent=template.replaceAll('{APP_NAME}',APP_NAME);
+      });
+
+      const manifestLink=document.getElementById('appManifest');
+      if(manifestLink){
+        const manifestData={
+          id:'/',
+          name:APP_NAME,
+          short_name:APP_NAME,
+          description:`Acompanhamento do calendário vacinal infantil da ${UNIT_NAME}.`,
+          lang:'pt-BR',
+          dir:'ltr',
+          start_url:'/',
+          scope:'/',
+          display:'standalone',
+          orientation:'portrait-primary',
+          background_color:'#F3F8FD',
+          theme_color:'#1351B4',
+          categories:['health','medical'],
+          icons:[
+            {src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
+            {src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},
+            {src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}
+          ]
+        };
+        if(window.__appManifestUrl)URL.revokeObjectURL(window.__appManifestUrl);
+        window.__appManifestUrl=URL.createObjectURL(
+          new Blob([JSON.stringify(manifestData)],{type:'application/manifest+json'})
+        );
+        manifestLink.setAttribute('href',window.__appManifestUrl);
+      }
+    }
+
+    async function loadAppConfig(){
+      try{
+        const response=await fetch('/app-config.json',{cache:'no-store'});
+        if(!response.ok)throw new Error(`HTTP ${response.status}`);
+        const config=await response.json();
+
+        const configuredName=String(config.appName||'').trim();
+        const configuredUnit=String(config.unitName||'').trim();
+
+        if(!configuredName)throw new Error('appName ausente em app-config.json');
+
+        APP_NAME=configuredName;
+        if(configuredUnit)UNIT_NAME=configuredUnit;
+      }catch(error){
+        console.error('Falha ao carregar app-config.json:',error);
+      }
+
+      applyAppIdentity();
+      return {appName:APP_NAME,unitName:UNIT_NAME};
+    }
 
     function Mascot(size=40){
       const safeSize=Math.max(24,Number(size)||40);
@@ -6127,7 +6200,7 @@ body,
           height="${safeSize}"
           viewBox="0 0 120 120"
           role="img"
-          aria-label="Mascote do Vacina SJ"
+          aria-label="Mascote do aplicativo"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
@@ -6175,7 +6248,7 @@ body,
         const size=Number(node.dataset.mascotSize||40);
         node.innerHTML=Mascot(size);
         node.setAttribute('role','img');
-        node.setAttribute('aria-label','Mascote do Vacina SJ');
+        node.setAttribute('aria-label',`Mascote do ${APP_NAME}`);
       });
 
       const splashAppName=document.getElementById('splashAppName');
@@ -7562,16 +7635,19 @@ body,
     }
 
     const legalTexts={
-      terms:{title:'Termos de Uso',html:'<p>Esta é uma versão de protótipo do aplicativo Vacina SJ. Os registros inseridos servem para acompanhamento no aplicativo e não substituem a caderneta de vacinação ou o registro oficial da unidade de saúde.</p><p>Na versão final, os Termos de Uso deverão ser revisados e publicados oficialmente antes da disponibilização do aplicativo.</p>'},
+      terms:{title:'Termos de Uso',html:'<p>Esta é uma versão de protótipo do aplicativo {{APP_NAME}}. Os registros inseridos servem para acompanhamento no aplicativo e não substituem a caderneta de vacinação ou o registro oficial da unidade de saúde.</p><p>Na versão final, os Termos de Uso deverão ser revisados e publicados oficialmente antes da disponibilização do aplicativo.</p>'},
       privacy:{title:'Política de Privacidade',html:'<p>O aplicativo utiliza dados do responsável e das crianças vinculadas somente para as funções de acompanhamento vacinal previstas no projeto.</p><p>O acesso deve ser restrito aos responsáveis autorizados. A autenticação utiliza Supabase Auth com login Google. Os dados do aplicativo serão armazenados no backend com regras de acesso por usuário autorizado.</p>'},
-      about:{title:'Sobre o aplicativo',html:'<p><strong>Vacina SJ</strong><br>UAPS Sítio São João</p><p>Aplicativo em desenvolvimento para facilitar o acompanhamento do calendário vacinal infantil, histórico de doses e lembretes aos responsáveis.</p><p>Versão de protótipo funcional.</p>'}
+      about:{title:'Sobre o aplicativo',html:'<p><strong>{{APP_NAME}}</strong><br>{{UNIT_NAME}}</p><p>Aplicativo em desenvolvimento para facilitar o acompanhamento do calendário vacinal infantil, histórico de doses e lembretes aos responsáveis.</p><p>Versão de protótipo funcional.</p>'}
     };
 
     function openLegal(type){
       const item=legalTexts[type];
       if(!item)return;
       document.getElementById('legalTitle').textContent=item.title;
-      document.getElementById('legalContent').innerHTML=item.html;
+      const resolvedHtml=item.html
+        .replaceAll('{{APP_NAME}}',escapeHtml(APP_NAME))
+        .replaceAll('{{UNIT_NAME}}',escapeHtml(UNIT_NAME));
+      document.getElementById('legalContent').innerHTML=resolvedHtml;
       document.getElementById('legalModal').classList.remove('hidden');
     }
 
@@ -8073,7 +8149,7 @@ body,
           if(Notification.permission!=='granted')return;
         }
         const registration=await navigator.serviceWorker.ready;
-        await registration.showNotification('Vacina SJ — teste',{
+        await registration.showNotification(`${APP_NAME} — teste`,{
           body:'As notificações estão funcionando neste dispositivo.',
           icon:'/icon-192.png',
           badge:'/icon-192.png',
@@ -8347,7 +8423,7 @@ body,
 
     async function installPwa(){
       if(isStandaloneMode()){
-        showPwaToast('O Vacina SJ já está instalado neste dispositivo.');
+        showPwaToast(`O ${APP_NAME} já está instalado neste dispositivo.`);
         return;
       }
 
@@ -8377,10 +8453,11 @@ body,
     window.addEventListener('appinstalled',()=>{
       deferredPwaInstallPrompt=null;
       updateInstallPwaButton();
-      showPwaToast('Vacina SJ instalado com sucesso.');
+      showPwaToast(`${APP_NAME} instalado com sucesso.`);
     });
 
-    window.addEventListener('DOMContentLoaded',()=>{
+    window.addEventListener('DOMContentLoaded',async()=>{
+      await loadAppConfig();
       updateInstallPwaButton();
       updatePushNotificationStatus().catch(()=>{});
 

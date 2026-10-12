@@ -1,0 +1,24 @@
+NOME CENTRALIZADO
+
+Único ponto para mudar o nome comercial:
+app-config.json
+
+Exemplo:
+{
+  "appName": "Novo Nome",
+  "unitName": "UAPS Sítio São João"
+}
+
+A partir desse arquivo, o app atualiza:
+- título da página
+- application-name
+- título iOS
+- splash
+- marca/login
+- botão de instalação
+- textos que citam o app
+- Termos/Sobre
+- manifest PWA em tempo de execução
+- título padrão das notificações push
+
+Não é necessário procurar o nome comercial em index.html ou sw.js.

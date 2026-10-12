@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Vacina SJ",
-  "short_name": "Vacina SJ",
-  "description": "Acompanhamento do calendário vacinal infantil da UAPS Sítio São João.",
+  "name": "Aplicativo",
+  "short_name": "Aplicativo",
+  "description": "Acompanhamento do calendário vacinal infantil.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "/",

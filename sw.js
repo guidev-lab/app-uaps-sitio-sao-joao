@@ -1,4 +1,4 @@
-const CACHE_NAME='vacina-sj-shell-v4';
+const CACHE_NAME='vacina-app-shell-v5';
 const APP_SHELL=[
   '/',
   '/index.html',
@@ -6,8 +6,19 @@ const APP_SHELL=[
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',
-  '/apple-touch-icon.png'
+  '/apple-touch-icon.png',
+  '/app-config.json'
 ];
+
+async function getAppConfig(){
+  try{
+    const response=await fetch('/app-config.json',{cache:'no-store'});
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  }catch{
+    return {appName:'Aplicativo'};
+  }
+}
 
 self.addEventListener('install',event=>{
   event.waitUntil(
@@ -65,15 +76,17 @@ self.addEventListener('fetch',event=>{
 
 
 self.addEventListener('push',event=>{
-  let payload={};
-  try{
-    payload=event.data?event.data.json():{};
-  }catch{
-    payload={title:'Vacina SJ',body:event.data?.text()||'Você recebeu uma nova notificação.',url:'/'};
-  }
+  event.waitUntil((async()=>{
+    let payload={};
+    try{
+      payload=event.data?event.data.json():{};
+    }catch{
+      payload={body:event.data?.text()||'Você recebeu uma nova notificação.',url:'/'};
+    }
 
-  const title=payload.title||'Vacina SJ';
-  const options={
+    const config=await getAppConfig();
+    const title=payload.title||config.appName||'Aplicativo';
+    const options={
     body:payload.body||'',
     icon:'/icon-192.png',
     badge:'/icon-192.png',
@@ -87,7 +100,8 @@ self.addEventListener('push',event=>{
     }
   };
 
-  event.waitUntil(self.registration.showNotification(title,options));
+    await self.registration.showNotification(title,options);
+  })());
 });
 
 self.addEventListener('notificationclick',event=>{
