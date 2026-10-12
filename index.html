@@ -4874,6 +4874,358 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   outline-offset:2px!important;
 }
 
+
+/* =========================================================
+   CORREÇÃO FINAL DE CONTRASTE — FUNDO CLARO / TEXTO ESCURO
+   Neutraliza restos de temas antigos que deixavam texto branco
+   em cards e telas claras. Mantém branco apenas sobre superfícies azuis.
+   ========================================================= */
+
+/* Base clara */
+body,
+.standard-screen,
+.home-screen,
+.calendar-screen,
+.records-history-screen,
+.children-screen,
+.linked-screen,
+.profile-screen,
+.detail-screen,
+.completion-screen,
+.feature-screen,
+.invite-screen{
+  color:#0B1F3A!important;
+}
+
+/* Cabeçalhos e textos gerais das telas claras */
+.home-screen .home-greeting h1,
+.home-screen .home-greeting small,
+.calendar-screen .calendar-header h1,
+.calendar-screen .calendar-header p,
+.records-history-screen .records-history-header h1,
+.records-history-screen .records-history-header p,
+.children-screen .children-top-text strong,
+.children-screen .children-top-text small,
+.linked-screen .linked-top-text strong,
+.linked-screen .linked-top-text small,
+.profile-screen .profile-header-text h1,
+.profile-screen .profile-header-text small,
+.feature-screen .feature-heading strong,
+.feature-screen .feature-heading small,
+.detail-screen .detail-top-text strong,
+.detail-screen .detail-top-text small,
+.completion-screen .completion-heading strong,
+.completion-screen .completion-heading small{
+  color:#0B1F3A!important;
+}
+.home-screen .home-greeting small,
+.calendar-screen .calendar-header p,
+.records-history-screen .records-history-header p,
+.children-screen .children-top-text small,
+.linked-screen .linked-top-text small,
+.profile-screen .profile-header-text small,
+.feature-screen .feature-heading small,
+.detail-screen .detail-top-text small,
+.completion-screen .completion-heading small{
+  color:#44536A!important;
+}
+
+/* Cards brancos: sempre texto escuro */
+.home-screen .child-selector,
+.home-screen .clean-child-selector,
+.home-screen .premium-child-selector,
+.home-screen .quick-card,
+.calendar-screen .calendar-child,
+.calendar-screen .calendar-card,
+.calendar-screen .official-source-note,
+.records-history-screen .records-child-card,
+.records-history-screen .record-card,
+.records-history-screen .records-info,
+.records-history-screen .records-consistency-banner,
+.children-screen .child-card-manage,
+.linked-screen .linked-child-card,
+.linked-screen .linked-info,
+.linked-screen .responsible-card,
+.linked-screen .invite-card,
+.profile-screen .profile-card,
+.detail-screen .detail-info-card,
+.detail-screen .detail-section,
+.detail-screen .detail-trust-note,
+.completion-screen .completion-summary,
+.completion-screen .completion-info,
+.completion-screen .completion-help,
+.completion-screen .confirmation-box,
+.feature-screen .feature-card,
+.feature-screen .where-card,
+.feature-screen .where-intro,
+.invite-screen .invite-note,
+.invite-screen .invite-result{
+  color:#0B1F3A!important;
+}
+
+/* Títulos e valores dentro de cards brancos */
+.home-screen .child-selector strong,
+.home-screen .clean-child-selector strong,
+.home-screen .premium-child-selector strong,
+.home-screen .quick-card strong,
+.calendar-screen .calendar-child strong,
+.calendar-screen .calendar-card-title,
+.calendar-screen .official-source-note strong,
+.records-history-screen .records-child-card strong,
+.records-history-screen .record-title,
+.records-history-screen .records-info strong,
+.records-history-screen .records-consistency-banner strong,
+.children-screen .child-card-name,
+.linked-screen .linked-child-card strong,
+.linked-screen .responsible-name,
+.linked-screen .invite-email,
+.profile-screen .profile-card-title,
+.profile-screen .profile-user-main strong,
+.profile-screen .profile-field-value,
+.profile-screen .profile-switch-copy strong,
+.profile-screen .profile-action span:first-child,
+.profile-screen .profile-selected-child-row strong,
+.detail-screen .detail-info-card strong,
+.detail-screen .detail-section-title,
+.detail-screen .detail-trust-note strong,
+.completion-screen .completion-summary h2,
+.completion-screen .completion-info strong,
+.feature-screen .feature-card h3,
+.feature-screen .where-card strong{
+  color:#0B1F3A!important;
+}
+
+/* Textos secundários em cards brancos */
+.home-screen .child-selector small,
+.home-screen .clean-child-selector small,
+.home-screen .premium-child-selector small,
+.home-screen .child-age,
+.home-screen .child-stage-label,
+.home-screen .quick-card span,
+.calendar-screen .calendar-child small,
+.calendar-screen .calendar-child-age,
+.calendar-screen .calendar-card-dose,
+.calendar-screen .official-source-note span,
+.records-history-screen .records-child-card small,
+.records-history-screen .record-dose,
+.records-history-screen .record-meta,
+.records-history-screen .records-info,
+.records-history-screen .records-consistency-banner span,
+.children-screen .child-card-age,
+.linked-screen .linked-child-card small,
+.linked-screen .linked-info,
+.linked-screen .responsible-email,
+.linked-screen .invite-date,
+.profile-screen .profile-user-main span,
+.profile-screen .profile-field-label,
+.profile-screen .profile-switch-copy span,
+.profile-screen .profile-note,
+.profile-screen .profile-selected-child-row span,
+.detail-screen .detail-info-card small,
+.detail-screen .detail-section-text,
+.detail-screen .detail-trust-note span,
+.detail-screen .detail-action-help,
+.completion-screen .completion-summary p,
+.completion-screen .completion-summary > small,
+.completion-screen .completion-info small,
+.completion-screen .completion-help,
+.completion-screen .confirmation-box,
+.feature-screen .feature-card p,
+.feature-screen .where-card p,
+.feature-screen .where-card small,
+.feature-screen .where-intro{
+  color:#44536A!important;
+}
+
+/* Filtros e botões claros */
+.calendar-screen .filter-btn{
+  background:#FFFFFF!important;
+  color:#44536A!important;
+  border-color:#C7D8EA!important;
+}
+.calendar-screen .filter-btn:hover,
+.calendar-screen .filter-btn:focus-visible{
+  background:#EDF4FC!important;
+  color:#0B3B82!important;
+  border-color:#AFC8E4!important;
+}
+.calendar-screen .filter-btn.active,
+.calendar-screen .filter-btn[data-filter="all"].active{
+  background:#1351B4!important;
+  color:#FFFFFF!important;
+  border-color:#1351B4!important;
+}
+
+/* Inputs em superfícies claras */
+.standard-screen .input,
+.profile-screen .input,
+.completion-screen .input,
+.feature-screen .input,
+.invite-screen .input,
+.standard-screen input,
+.profile-screen input,
+.completion-screen input,
+.feature-screen input,
+.invite-screen input,
+.standard-screen select,
+.profile-screen select,
+.completion-screen select,
+.feature-screen select,
+.invite-screen select,
+.standard-screen textarea,
+.profile-screen textarea,
+.completion-screen textarea,
+.feature-screen textarea,
+.invite-screen textarea{
+  background:#FFFFFF!important;
+  color:#0B1F3A!important;
+  border-color:#AFC8E4!important;
+}
+.standard-screen label,
+.profile-screen label,
+.completion-screen label,
+.feature-screen label,
+.invite-screen label{
+  color:#0B1F3A!important;
+}
+
+/* Botões secundários sobre fundo claro */
+.secondary-btn,
+.profile-screen .secondary-btn,
+.children-screen .secondary-btn,
+.linked-screen .secondary-btn,
+.feature-screen .secondary-btn,
+.child-change-btn{
+  background:#FFFFFF!important;
+  color:#1351B4!important;
+  border:1px solid #AFC8E4!important;
+}
+
+/* Seções/títulos que estavam herdando branco */
+.home-screen .section-label,
+.home-screen .clean-section-label,
+.calendar-screen .calendar-age-title,
+.linked-screen .linked-section-title,
+.profile-screen .profile-card-title,
+.detail-screen .detail-section-title{
+  color:#0B3B82!important;
+}
+
+/* Ícones e setas em superfícies claras */
+.home-screen .selector-arrow,
+.home-screen .quick-caret,
+.calendar-screen .calendar-arrow,
+.profile-screen .profile-action span:last-child{
+  color:#1351B4!important;
+}
+
+/* Datas e badges */
+.calendar-screen .calendar-card-date,
+.records-history-screen .record-date-box{
+  background:#EDF4FC!important;
+  color:#0B3B82!important;
+  border:1px solid #C7D8EA!important;
+}
+.records-history-screen .record-date-box small{
+  color:#667A91!important;
+}
+.records-history-screen .record-date-box strong{
+  color:#0B1F3A!important;
+}
+
+/* Status summary claro */
+.home-screen .status-summary{
+  background:#EAF3FC!important;
+  color:#0B3B82!important;
+  border:1px solid #BFD5EC!important;
+}
+.home-screen .status-summary strong{
+  color:#0B3B82!important;
+}
+.home-screen .status-summary span{
+  color:#44536A!important;
+}
+
+/* EXCEÇÕES: texto branco intencional em superfícies azuis */
+.splash-screen,
+.vacinsus-login,
+.home-screen .next-vaccine-card,
+.home-screen .clean-next-vaccine-card,
+.detail-screen .detail-hero,
+.bottom-nav,
+.profile-circle,
+.profile-avatar{
+  color:#FFFFFF!important;
+}
+.splash-screen *,
+.vacinsus-login .vacinsus-copy h1,
+.vacinsus-login .vacinsus-brand,
+.home-screen .next-vaccine-card .next-vaccine-name,
+.home-screen .next-vaccine-card .next-info-box strong,
+.home-screen .clean-next-vaccine-card .next-vaccine-name,
+.home-screen .clean-next-vaccine-card .next-info-box strong,
+.detail-screen .detail-hero .detail-vaccine-name,
+.bottom-nav .nav-button,
+.bottom-nav .nav-icon,
+.bottom-nav svg{
+  color:#FFFFFF!important;
+}
+.bottom-nav svg{
+  stroke:#FFFFFF!important;
+}
+
+/* Mantém textos suaves claros dentro dos cards azuis */
+.home-screen .next-vaccine-card .next-label,
+.home-screen .next-vaccine-card .next-dose,
+.home-screen .next-vaccine-card .next-info-box small,
+.home-screen .clean-next-vaccine-card .next-label,
+.home-screen .clean-next-vaccine-card .next-dose,
+.home-screen .clean-next-vaccine-card .next-info-box small,
+.detail-screen .detail-hero .detail-dose,
+.detail-screen .detail-hero .detail-status-label{
+  color:#DCEBFA!important;
+}
+
+/* Login: botão Google é branco, então texto precisa ser escuro */
+.vacinsus-login .vacinsus-google-btn,
+.vacinsus-login .social-btn{
+  background:#FFFFFF!important;
+  color:#1F1F1F!important;
+  border-color:#D3DAE2!important;
+}
+.vacinsus-login .vacinsus-google-btn *,
+.vacinsus-login .social-btn *{
+  color:#1F1F1F!important;
+}
+
+/* Legal sheet segue escuro, então branco continua correto */
+.legal-sheet,
+.legal-sheet h1,
+.legal-sheet h2,
+.legal-sheet h3,
+.legal-sheet p,
+.legal-sheet li,
+.legal-close{
+  color:#FFFFFF!important;
+}
+
+/* Segurança adicional para elementos legados em cards brancos */
+.home-screen .quick-card .quick-copy strong,
+.home-screen .quick-card .quick-copy span,
+.calendar-screen .calendar-card-main *,
+.records-history-screen .record-card *,
+.children-screen .child-card-manage *,
+.linked-screen .responsible-card *,
+.linked-screen .invite-card *,
+.profile-screen .profile-card *,
+.detail-screen .detail-info-card *,
+.detail-screen .detail-section *,
+.completion-screen .completion-summary *,
+.completion-screen .completion-info *,
+.feature-screen .feature-card *{
+  text-shadow:none!important;
+}
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do Vacina SJ">
