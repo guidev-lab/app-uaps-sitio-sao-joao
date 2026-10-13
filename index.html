@@ -5656,6 +5656,94 @@ body,
   }
 }
 
+
+
+/* =========================================================
+   REGRA DE IDENTIDADE — LOGO/AVISOS EM AZUL
+   =========================================================
+   Telas de cadastro e onboarding devem usar a identidade
+   azul do aplicativo. Evita fundos roxo/dourado herdados
+   por estilos antigos e garante contraste de leitura.
+*/
+.standard-screen .small-logo{
+  width:72px!important;
+  height:72px!important;
+  margin:0 auto 20px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#1E6FD9,#1351B4)!important;
+  border:1px solid #0B3B82!important;
+  box-shadow:0 10px 28px rgba(19,81,180,.18)!important;
+  color:#FFFFFF!important;
+}
+.standard-screen .small-logo .vacinsus-mascot-svg{
+  width:48px!important;
+  height:48px!important;
+  display:block!important;
+}
+
+#responsibleScreen .invite-origin-notice{
+  max-width:420px!important;
+  margin:0 auto 18px!important;
+  padding:15px 16px!important;
+  border:1px solid #AFC8E4!important;
+  border-radius:16px!important;
+  background:#EAF2FF!important;
+  color:#0B3B82!important;
+  box-shadow:none!important;
+  font-size:12.5px!important;
+  font-weight:600!important;
+  line-height:1.55!important;
+}
+
+/* Regra de contraste para avisos de onboarding/convite */
+.standard-screen .invite-origin-notice,
+.standard-screen .invite-note{
+  text-shadow:none!important;
+}
+
+
+/* Onboarding originado por convite */
+#responsibleScreen .invite-origin-notice{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+#responsibleScreen .invite-origin-notice.hidden{
+  display:none!important;
+}
+#responsibleScreen .invite-origin-badge{
+  width:max-content;
+  max-width:100%;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#1351B4;
+  color:#FFFFFF;
+  font-size:10px;
+  line-height:1;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+#responsibleScreen .invite-origin-notice > strong{
+  color:#0B1F3A!important;
+  font-size:13px;
+  line-height:1.4;
+}
+#responsibleScreen .invite-origin-notice > span{
+  color:#44536A!important;
+  font-size:12px;
+  line-height:1.55;
+}
+#responsibleScreen .invite-origin-notice b{
+  color:#0B3B82!important;
+  font-weight:800;
+  word-break:break-word;
+}
+
 </style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -5833,7 +5921,11 @@ body,
 </section>
 <section class="screen standard-screen hidden" id="responsibleScreen">
 <header class="page-header"><div class="small-logo" data-mascot-size="42"></div><h1 class="page-title">Complete seu cadastro</h1><p class="page-subtitle">Precisamos de algumas informações para criar seu perfil de responsável.</p></header>
-<div class="invite-origin-notice hidden" id="inviteOriginNotice">Você entrou por um convite. Complete seus dados usando a mesma conta Google que recebeu o convite.</div>
+<div class="invite-origin-notice hidden" id="inviteOriginNotice" role="status" aria-live="polite">
+<div class="invite-origin-badge">Acesso por convite</div>
+<strong>Você está criando seu perfil como responsável convidado.</strong>
+<span>Complete seus dados para continuar. Este acesso está vinculado à conta Google <b id="inviteOriginEmail">-</b>.</span>
+</div>
 <form class="form" id="responsibleForm" novalidate="">
 <div class="field-group"><label for="responsibleName">Nome completo</label><input class="input" id="responsibleName" type="text"/><span class="field-error" id="responsibleNameError">Informe nome e sobrenome válidos.</span></div>
 <div class="field-group"><label for="responsibleEmail">E-mail</label><input class="input" id="responsibleEmail" type="email"/><span class="field-error" id="responsibleEmailError">Informe um e-mail válido.</span></div>
@@ -6803,8 +6895,12 @@ body,
       const {data,error}=await supabaseClient.from('vaccination_records').select('*').eq('child_id',child.supabaseId||child.id).order('created_at',{ascending:true});if(error)throw error;return (data||[]).map(vaccinationDbToLocal);
     }
     async function syncVaccinationHistory(child){
-      for(const record of (child.historicoInicial||[])){if(record?.vacinaId)await saveVaccinationRecordToSupabase(child,record)}
-      child.historicoInicial=await loadVaccinationRecordsForChild(child);return child;
+      // O servidor é a fonte canônica do histórico compartilhado.
+      // Nunca reenviamos automaticamente o cache local ao carregar a criança,
+      // pois um cache antigo de outro responsável poderia sobrescrever um
+      // registro mais recente feito por alguém também vinculado.
+      child.historicoInicial=await loadVaccinationRecordsForChild(child);
+      return child;
     }
 
     async function loadMyGuardianLinks(){
@@ -6859,34 +6955,129 @@ body,
       return merged;
     }
 
+    function getInviteUserMessage(error,fallback='Não foi possível concluir esta ação com o convite. Tente novamente.'){
+      const raw=String(
+        error?.message||
+        error?.error_description||
+        error?.error||
+        error||
+        ''
+      ).trim();
+
+      const normalized=raw.toLowerCase();
+
+      if(normalized.includes('invite expired')||normalized.includes('invitation expired')){
+        return 'Este convite expirou. Peça ao responsável principal para enviar um novo convite.';
+      }
+      if(normalized.includes('invite is not pending')||normalized.includes('only pending invitations')){
+        return 'Este convite não está mais pendente. Ele pode já ter sido aceito, recusado, cancelado ou expirado.';
+      }
+      if(normalized.includes('invite email does not match')||normalized.includes('authenticated account')){
+        return 'Esta conta Google não corresponde ao Gmail que recebeu o convite.';
+      }
+      if(normalized.includes('invite not found')){
+        return 'Este convite não foi encontrado ou não está mais disponível.';
+      }
+      if(normalized.includes('already linked')){
+        return 'Esta conta já possui acesso à criança.';
+      }
+      if(normalized.includes('already')&&normalized.includes('invite')){
+        return 'Já existe um convite pendente para este e-mail.';
+      }
+      if(normalized.includes('not authorized')||normalized.includes('not allowed')){
+        return 'Você não tem permissão para realizar esta ação neste convite.';
+      }
+      if(normalized.includes('authentication required')){
+        return 'Sua sessão expirou. Entre novamente com a conta Google correta.';
+      }
+      if(normalized.includes('network')||normalized.includes('fetch')||normalized.includes('connection')){
+        return 'Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.';
+      }
+
+      return fallback;
+    }
+
+    async function copyInviteLinkWithFeedback(inviteUrl){
+      try{
+        if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');
+        await navigator.clipboard.writeText(inviteUrl);
+        alert('Link do convite copiado com sucesso.');
+      }catch(error){
+        console.error('Falha ao copiar link do convite:',error);
+        alert('Não foi possível copiar o link automaticamente. Tente novamente ou envie o convite por e-mail.');
+      }
+    }
+
     async function processPendingGuardianInvites(user){
       const email=String(user?.email||'').trim().toLowerCase();
-      if(!user?.id||!email)return 0;
-      const {data,error}=await supabaseClient
+      if(!user?.id||!email)return {accepted:0,declined:0,failed:0,childIds:[]};
+
+      const ctx=getInviteContextFromUrl();
+
+      let query=supabaseClient
         .from('guardian_invites')
-        .select('id,child_id,invited_email,status,created_at,expires_at')
+        .select('id,child_id,invited_email,invite_code,status,created_at,expires_at')
         .eq('status','pending')
         .ilike('invited_email',email)
         .gt('expires_at',new Date().toISOString())
         .order('created_at',{ascending:true});
+
+      if(ctx.inviteCode){
+        query=query.eq('invite_code',ctx.inviteCode);
+      }
+
+      const {data,error}=await query;
       if(error)throw error;
+
       let accepted=0;
+      let declined=0;
+      let failed=0;
+      const childIds=[];
+
       for(const invite of data||[]){
-        const wantsAccess=confirm('Você recebeu um convite para compartilhar o acesso ao calendário vacinal de uma criança. Deseja aceitar agora?');
-        if(!wantsAccess)continue;
-        const {data:acceptResult,error:updateError}=await supabaseClient
-          .rpc('accept_guardian_invite_safe',{p_invite_id:invite.id});
-        if(updateError||!acceptResult?.ok){
-          console.error('Falha ao aceitar convite:',updateError||acceptResult);
-          alert(acceptResult?.message||'Não foi possível aceitar o convite agora. Tente novamente.');
+        const wantsAccess=confirm(
+          'Convite encontrado para esta conta. Toque em OK para aceitar o acesso. Toque em Cancelar para recusar este convite.'
+        );
+
+        if(!wantsAccess){
+          const {data:rejectResult,error:rejectError}=await supabaseClient
+            .rpc('reject_guardian_invite_safe',{p_invite_id:invite.id});
+
+          if(rejectError||!rejectResult?.ok){
+            failed++;
+            console.error('Falha ao recusar convite:',rejectError||rejectResult);
+            alert(getInviteUserMessage(rejectError||rejectResult,'Não foi possível recusar o convite agora. Tente novamente.'));
+          }else{
+            declined++;
+            alert('Convite recusado. Nenhum acesso à criança foi criado para esta conta.');
+            if(ctx.inviteCode===invite.invite_code&&ctx.invitedEmail===email){
+              clearPendingInviteContext();
+            }
+          }
           continue;
         }
+
+        const {data:acceptResult,error:updateError}=await supabaseClient
+          .rpc('accept_guardian_invite_safe',{p_invite_id:invite.id});
+
+        if(updateError||!acceptResult?.ok){
+          failed++;
+          console.error('Falha ao aceitar convite:',updateError||acceptResult);
+          alert(getInviteUserMessage(updateError||acceptResult,'Não foi possível aceitar o convite agora. Tente novamente.'));
+          continue;
+        }
+
         localStorage.setItem('accountCreationOrigin','guardian_invite');
-        const ctx=getInviteContextFromUrl();
-        if(ctx.invitedEmail===email)clearPendingInviteContext();
         accepted++;
+        childIds.push(invite.child_id);
+        alert('Convite aceito com sucesso. Seu acesso à criança foi vinculado a esta conta.');
+
+        if(ctx.inviteCode===invite.invite_code&&ctx.invitedEmail===email){
+          clearPendingInviteContext();
+        }
       }
-      return accepted;
+
+      return {accepted,declined,failed,childIds};
     }
 
     const PENDING_INVITE_CONTEXT_KEY='guardianInviteContext';
@@ -6924,12 +7115,125 @@ body,
       history.replaceState({},document.title,url.pathname+url.search+url.hash);
     }
 
+    function updateInviteOnboardingUI(isInvited,user=null){
+      const notice=document.getElementById('inviteOriginNotice');
+      const emailNode=document.getElementById('inviteOriginEmail');
+      const ctx=getInviteContextFromUrl();
+      const email=String(user?.email||ctx.invitedEmail||'').trim().toLowerCase();
+
+      if(notice)notice.classList.toggle('hidden',!isInvited);
+      if(emailNode)emailNode.textContent=email||'conta convidada';
+
+      if(isInvited){
+        localStorage.setItem('accountCreationOrigin','guardian_invite');
+        document.body.dataset.onboardingOrigin='guardian_invite';
+      }else{
+        delete document.body.dataset.onboardingOrigin;
+      }
+    }
+
+    async function resolveInviteContextState(user){
+      const ctx=getInviteContextFromUrl();
+      const email=String(user?.email||'').trim().toLowerCase();
+
+      if(!ctx.inviteCode||!ctx.invitedEmail){
+        return {hasContext:false,terminal:false,status:null,invite:null};
+      }
+
+      const {data:invite,error}=await supabaseClient
+        .from('guardian_invites')
+        .select('id,child_id,invited_email,invite_code,status,invited_by,accepted_by,accepted_at,rejected_by,rejected_at,created_at,expires_at')
+        .eq('invite_code',ctx.inviteCode)
+        .ilike('invited_email',email)
+        .maybeSingle();
+
+      if(error)throw error;
+
+      if(!invite){
+        alert('Este link de convite não é válido para esta conta ou não existe mais.');
+        clearPendingInviteContext();
+        return {hasContext:true,terminal:true,status:'invalid',invite:null};
+      }
+
+      let status=String(invite.status||'').toLowerCase();
+
+      // Se o prazo venceu antes da rotina automática, registra a expiração agora.
+      if(status==='pending'&&new Date(invite.expires_at).getTime()<=Date.now()){
+        const {data:expireResult,error:expireError}=await supabaseClient
+          .rpc('expire_guardian_invite_safe',{p_invite_id:invite.id});
+
+        if(expireError||!expireResult?.ok){
+          console.error('Falha ao registrar expiração do convite:',expireError||expireResult);
+        }else{
+          status='expired';
+          invite.status='expired';
+        }
+      }
+
+      if(status==='pending'){
+        return {hasContext:true,terminal:false,status:'pending',invite};
+      }
+
+      if(status==='accepted'){
+        const acceptedByCurrent=String(invite.accepted_by||'')===String(user?.id||'');
+
+        if(!acceptedByCurrent){
+          alert('Este convite já foi aceito e não pode ser utilizado novamente por outra conta.');
+          clearPendingInviteContext();
+          return {hasContext:true,terminal:true,status:'accepted_other',invite};
+        }
+
+        // Um convite aceito cujo vínculo foi posteriormente removido deve ser tratado como acesso revogado.
+        const {data:guardianLink,error:linkError}=await supabaseClient
+          .from('child_guardians')
+          .select('child_id,user_id')
+          .eq('child_id',invite.child_id)
+          .eq('user_id',user.id)
+          .maybeSingle();
+
+        if(linkError)console.error('Falha ao conferir vínculo do convite aceito:',linkError);
+
+        if(!guardianLink){
+          alert('O acesso concedido por este convite foi revogado. Peça ao responsável principal para enviar um novo convite.');
+          clearPendingInviteContext();
+          return {hasContext:true,terminal:true,status:'revoked',invite};
+        }
+
+        localStorage.setItem('accountCreationOrigin','guardian_invite');
+        alert('Este convite já foi aceito por esta conta. O acesso à criança já está vinculado.');
+        clearPendingInviteContext();
+        return {hasContext:true,terminal:true,status:'accepted',invite};
+      }
+
+      if(status==='expired'){
+        alert('Este convite expirou. Peça ao responsável principal para enviar um novo convite.');
+        clearPendingInviteContext();
+        return {hasContext:true,terminal:true,status:'expired',invite};
+      }
+
+      if(status==='cancelled'){
+        alert('Este convite foi cancelado ou revogado pelo responsável e não pode mais ser utilizado. Peça um novo convite.');
+        clearPendingInviteContext();
+        return {hasContext:true,terminal:true,status:'cancelled',invite};
+      }
+
+      if(status==='rejected'){
+        alert('Este convite foi recusado e não pode mais ser utilizado. Para ter acesso, será necessário receber um novo convite.');
+        clearPendingInviteContext();
+        return {hasContext:true,terminal:true,status:'rejected',invite};
+      }
+
+      alert('Este convite não está mais disponível para uso.');
+      clearPendingInviteContext();
+      return {hasContext:true,terminal:true,status:status||'invalid',invite};
+    }
+
     async function getMatchingPendingInvites(user){
       const email=String(user?.email||'').trim().toLowerCase();
       if(!user?.id||!email)return [];
       const {data,error}=await supabaseClient
         .from('guardian_invites')
-        .select('id,child_id,invited_email,status,created_at,expires_at')
+        .select('id,child_id,invited_email,invite_code,status,created_at,expires_at')
         .eq('status','pending')
         .ilike('invited_email',email)
         .gt('expires_at',new Date().toISOString())
@@ -6969,14 +7273,29 @@ body,
         const responsible=await loadResponsibleFromSupabase(session.user);
         await loadSystemConfigurationFromSupabase();
 
-        const matchingInvites=await getMatchingPendingInvites(session.user);
-        const invitedFlow=matchingInvites.length>0||!!getInviteContextFromUrl().invitedEmail;
-        if(invitedFlow)localStorage.setItem('accountCreationOrigin','guardian_invite');
+        const inviteContextState=await resolveInviteContextState(session.user);
+
+        // Links terminais não iniciam onboarding por convite novamente.
+        const matchingInvites=inviteContextState.terminal
+          ? []
+          : await getMatchingPendingInvites(session.user);
+        const invitedFlow=!inviteContextState.terminal&&matchingInvites.length>0;
+        if(invitedFlow){
+          localStorage.setItem('accountCreationOrigin','guardian_invite');
+          document.body.dataset.onboardingOrigin='guardian_invite';
+        }
 
         let children=[];
         if(responsibleIsComplete(responsible)){
-          await processPendingGuardianInvites(session.user);
+          const inviteResult=inviteContextState.terminal
+            ? {accepted:0,declined:0,failed:0,childIds:[]}
+            : await processPendingGuardianInvites(session.user);
+
           children=await loadChildrenFromSupabase();
+
+          if(invitedFlow && inviteResult.accepted>0 && !children.length){
+            throw new Error('O convite foi aceito, mas o vínculo da criança ainda não ficou disponível.');
+          }
         }
 
         const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
@@ -6994,14 +7313,39 @@ body,
             const refreshedInvites=await getMatchingPendingInvites(session.user);
             if(refreshedInvites.length){
               alert('Existe um convite pendente para esta conta. Aceite o convite para acessar a criança vinculada.');
-              await processPendingGuardianInvites(session.user);
+              const inviteResult=await processPendingGuardianInvites(session.user);
               children=await loadChildrenFromSupabase();
-              if(children.length){buildHome();showScreen(homeScreen);return}
+              if(inviteResult.accepted>0&&children.length){
+                buildHome();
+                showScreen(homeScreen);
+                return;
+              }
+
+              if(invitedFlow){
+                alert('Seu perfil está pronto. Para acessar a criança, é necessário aceitar o convite. Você não precisa cadastrar a criança novamente.');
+                showScreen(responsibleScreen);
+                return;
+              }
             }
           }
+          if(inviteContextState.terminal){
+            buildProfilePage();
+            showScreen(profileScreen);
+            return;
+          }
+
           childRegistrationOrigin='onboarding';
           resetChildForm();
           showScreen(childScreen);
+          return;
+        }
+
+        // Se o link terminou expirado/cancelado/recusado antes de existir um perfil,
+        // não cria cadastro independente silenciosamente a partir daquele convite.
+        if(inviteContextState.terminal&&!responsible){
+          await supabaseClient.auth.signOut();
+          clearAuthenticatedSessionCache();
+          showScreen(loginScreen);
           return;
         }
 
@@ -7014,11 +7358,14 @@ body,
           checkResponsible();
         }
 
-        const inviteNotice=document.getElementById('inviteOriginNotice');
-        if(inviteNotice)inviteNotice.classList.toggle('hidden',!invitedFlow);
+        updateInviteOnboardingUI(invitedFlow,session.user);
         showScreen(responsibleScreen);
       }catch(err){
         console.error('Falha ao restaurar sessão:',err);
+        const ctx=getInviteContextFromUrl();
+        if(ctx.inviteCode||ctx.invitedEmail){
+          alert(getInviteUserMessage(err,'Não foi possível verificar este convite agora. Tente novamente em instantes.'));
+        }
         showScreen(loginScreen);
       }
     }
@@ -7052,7 +7399,7 @@ body,
 
       if(error){
         console.error(error);
-        alert('Não foi possível iniciar o login com Google. Verifique se o provedor Google está habilitado no Supabase.');
+        alert('Não foi possível abrir o login com Google. Tente novamente em instantes.');
       }
     }
 
@@ -7102,6 +7449,7 @@ body,
       responsibleContinue.textContent='Salvando...';
       try{
         const email=currentAuthUser?.email||responsibleEmail.value.trim();
+        const onboardingOrigin=localStorage.getItem('accountCreationOrigin');
         await saveResponsibleToSupabase({
           userId:currentAuthUser?.id||null,
           nome:responsibleName.value.trim(),
@@ -7110,8 +7458,28 @@ body,
           telefone:responsiblePhone.value,
           endereco:responsibleAddress.value.trim()
         });
-        await processPendingGuardianInvites(currentAuthUser);
+
+        if(onboardingOrigin==='guardian_invite'){
+          updateInviteOnboardingUI(true,currentAuthUser);
+        }
+
+        const inviteResult=await processPendingGuardianInvites(currentAuthUser);
         const linkedChildren=await loadChildrenFromSupabase();
+
+        if(onboardingOrigin==='guardian_invite'){
+          if(inviteResult.accepted>0&&linkedChildren.length){
+            refreshNotifications(false);
+            buildHome();
+            showScreen(homeScreen);
+            return;
+          }
+
+          alert('Seus dados foram salvos. Para acessar a criança, aceite o convite pendente. Não é necessário cadastrar a criança novamente.');
+          updateInviteOnboardingUI(true,currentAuthUser);
+          showScreen(responsibleScreen);
+          return;
+        }
+
         if(linkedChildren.length){
           refreshNotifications(false);
           buildHome();
@@ -7303,13 +7671,55 @@ body,
     function getVaccineStatus(vaccine,child){const h=(child.historicoInicial||[]).find(i=>i.vacinaId===vaccine.id);if(h?.status==='concluida')return {key:'completed',label:h.dataAplicacaoDesconhecida===true?'Realizada · sem data':'Realizada · informada'};if(h?.status==='pendente_revisao')return {key:'review',label:'Revisar'};if(h?.status==='atrasada')return {key:'late',label:'Atrasada'};return getAutomaticStatus(vaccine.dateObject)}
 
 
+    async function refreshSharedChildData(){
+      if(!currentAuthUser)return JSON.parse(localStorage.getItem('criancaAtual')||'null');
+
+      const previous=JSON.parse(localStorage.getItem('criancaAtual')||'null');
+      const previousId=String(previous?.supabaseId||previous?.id||'');
+      const children=await loadChildrenFromSupabase();
+
+      if(!children.length)return null;
+
+      const refreshed=previousId
+        ? children.find(child=>String(child?.supabaseId||child?.id||'')===previousId)
+        : children[0];
+
+      if(refreshed){
+        localStorage.setItem('criancaAtual',JSON.stringify(refreshed));
+        return refreshed;
+      }
+
+      return children[0]||null;
+    }
+
     let calendarFilter='all';
-    function openCalendar(){calendarFilter='all';document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));const first=document.querySelector('.filter-btn[data-filter="all"]');if(first)first.classList.add('active');buildCalendarPage();showScreen(calendarScreen)}
-    function openLateVaccines(){
+    async function openCalendar(){
+      calendarFilter='all';
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      const first=document.querySelector('.filter-btn[data-filter="all"]');
+      if(first)first.classList.add('active');
+
+      try{
+        await refreshSharedChildData();
+      }catch(err){
+        console.error('Falha ao atualizar dados compartilhados do calendário:',err);
+      }
+
+      buildCalendarPage();
+      showScreen(calendarScreen);
+    }
+    async function openLateVaccines(){
       calendarFilter='late';
       document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
       const btn=[...document.querySelectorAll('.filter-btn')].find(b=>b.textContent.trim()==='Atrasadas');
       if(btn)btn.classList.add('active');
+
+      try{
+        await refreshSharedChildData();
+      }catch(err){
+        console.error('Falha ao atualizar dados compartilhados do calendário:',err);
+      }
+
       buildCalendarPage();
       showScreen(calendarScreen);
     }
@@ -7359,7 +7769,16 @@ body,
         section.appendChild(card)
       });container.appendChild(section)})}
 
-    function openHistory(){buildHistoryPage();showScreen(recordsHistoryScreen)}
+    async function openHistory(){
+      try{
+        await refreshSharedChildData();
+      }catch(err){
+        console.error('Falha ao atualizar histórico compartilhado:',err);
+      }
+
+      buildHistoryPage();
+      showScreen(recordsHistoryScreen);
+    }
     function buildHistoryPage(){
       const child=JSON.parse(localStorage.getItem('criancaAtual'));
       if(!child)return;
@@ -7637,12 +8056,12 @@ body,
         const resultText=document.getElementById('generatedInviteEmail');
 
         if(emailError || !emailResult?.ok){
-          if(resultTitle)resultTitle.textContent='Convite criado';
-          resultText.innerHTML=`O convite para <strong>${escapeHtml(email)}</strong> foi criado, mas o e-mail ainda não pôde ser enviado.<br><span class="invite-link-hint">Você pode compartilhar o link manualmente enquanto o envio de e-mail não estiver disponível.</span><br><button class="mini-btn" type="button" onclick="navigator.clipboard?.writeText('${inviteUrl}')">Copiar link do convite</button>`;
+          if(resultTitle)resultTitle.textContent='Convite criado, mas e-mail não enviado';
+          resultText.innerHTML=`O convite para <strong>${escapeHtml(email)}</strong> foi criado, mas o e-mail ainda não pôde ser enviado.<br><span class="invite-link-hint">Você pode compartilhar o link manualmente enquanto o envio de e-mail não estiver disponível.</span><br><button class="mini-btn" type="button" onclick="copyInviteLinkWithFeedback('${inviteUrl}')">Copiar link do convite</button>`;
           document.getElementById('inviteResult').classList.remove('hidden');
           console.error('Falha no envio real do convite:',emailError||emailResult);
         }else{
-          if(resultTitle)resultTitle.textContent='Convite enviado';
+          if(resultTitle)resultTitle.textContent='Convite enviado com sucesso';
           resultText.innerHTML=`Enviamos o convite para <strong>${escapeHtml(email)}</strong>.<br><span class="invite-link-hint">A pessoa deve abrir o e-mail e entrar com exatamente esse Gmail.</span>`;
           document.getElementById('inviteResult').classList.remove('hidden');
         }
@@ -7650,7 +8069,7 @@ body,
         inviteResponsibleEmail.value='';
       }catch(err){
         console.error('Falha ao criar convite:',err);
-        alert(err?.message||'Não foi possível criar o convite.');
+        alert(getInviteUserMessage(err,'Não foi possível criar o convite. Verifique os dados e tente novamente.'));
       }finally{
         sendInviteButton.textContent='Enviar convite';
         sendInviteButton.disabled=true;
@@ -7658,16 +8077,17 @@ body,
     });
 
     async function cancelInvite(inviteId){
-      if(!confirm('Cancelar este convite pendente?'))return;
+      if(!confirm('Cancelar este convite? O link deixará de funcionar imediatamente.'))return;
       try{
         const {data,error}=await supabaseClient
           .rpc('cancel_guardian_invite_safe',{p_invite_id:inviteId});
         if(error)throw error;
         if(!data?.ok)throw new Error(data?.message||'Cancelamento bloqueado pelo servidor.');
+        alert('Convite cancelado com sucesso. O link anterior não poderá mais ser utilizado.');
         await openLinkedResponsibles();
       }catch(err){
         console.error('Falha ao cancelar convite:',err);
-        alert('Não foi possível cancelar o convite.');
+        alert(getInviteUserMessage(err,'Não foi possível cancelar o convite. Tente novamente.'));
       }
     }
 
