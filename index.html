@@ -6881,17 +6881,46 @@ body,
           continue;
         }
         localStorage.setItem('accountCreationOrigin','guardian_invite');
+        const ctx=getInviteContextFromUrl();
+        if(ctx.invitedEmail===email)clearPendingInviteContext();
         accepted++;
       }
       return accepted;
     }
 
+    const PENDING_INVITE_CONTEXT_KEY='guardianInviteContext';
+
     function getInviteContextFromUrl(){
       const params=new URLSearchParams(window.location.search);
-      return {
-        inviteCode:params.get('invite'),
+      const fromUrl={
+        inviteCode:String(params.get('invite')||'').trim(),
         invitedEmail:String(params.get('email')||'').trim().toLowerCase()
       };
+
+      if(fromUrl.inviteCode&&fromUrl.invitedEmail){
+        sessionStorage.setItem(PENDING_INVITE_CONTEXT_KEY,JSON.stringify(fromUrl));
+        return fromUrl;
+      }
+
+      try{
+        const stored=JSON.parse(sessionStorage.getItem(PENDING_INVITE_CONTEXT_KEY)||'null');
+        if(stored?.inviteCode&&stored?.invitedEmail){
+          return {
+            inviteCode:String(stored.inviteCode).trim(),
+            invitedEmail:String(stored.invitedEmail).trim().toLowerCase()
+          };
+        }
+      }catch{}
+
+      return {inviteCode:'',invitedEmail:''};
+    }
+
+    function clearPendingInviteContext(){
+      sessionStorage.removeItem(PENDING_INVITE_CONTEXT_KEY);
+      const url=new URL(window.location.href);
+      url.searchParams.delete('invite');
+      url.searchParams.delete('email');
+      history.replaceState({},document.title,url.pathname+url.search+url.hash);
     }
 
     async function getMatchingPendingInvites(user){
@@ -6911,13 +6940,18 @@ body,
     async function validateInviteLoginEmail(user){
       const ctx=getInviteContextFromUrl();
       if(!ctx.invitedEmail)return true;
+
       const signedEmail=String(user?.email||'').trim().toLowerCase();
       if(signedEmail===ctx.invitedEmail)return true;
 
-      alert(`Este convite foi enviado para ${ctx.invitedEmail}. Entre com exatamente esse Gmail para continuar.`);
+      // O contexto do convite é preservado para a próxima tentativa.
+      // A conta errada é imediatamente desconectada e nunca chega ao aceite.
+      alert(`Este convite pertence a ${ctx.invitedEmail}. A conta ${signedEmail||'selecionada'} não pode aceitar este convite. Entre com exatamente o Gmail convidado.`);
+
       await supabaseClient.auth.signOut();
       clearAuthenticatedSessionCache();
-      history.replaceState({},document.title,location.pathname);
+      currentAuthUser=null;
+      currentUserRole='responsavel';
       showScreen(loginScreen);
       return false;
     }
@@ -6991,14 +7025,46 @@ body,
     async function loginSocial(provider){
       if(provider!=='google')return;
       if(location.protocol==='file:'){alert('Para testar o login Google, abra o app por http://localhost ou por uma URL publicada, como a Vercel.');return}
-      const redirectTo='https://app-uaps-sitio-sao-joao.vercel.app';
-      const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
-      if(error){console.error(error);alert('Não foi possível iniciar o login com Google. Verifique se o provedor Google está habilitado no Supabase.')}
+
+      const ctx=getInviteContextFromUrl();
+      const redirectUrl=new URL('https://app-uaps-sitio-sao-joao.vercel.app');
+
+      if(ctx.inviteCode&&ctx.invitedEmail){
+        redirectUrl.searchParams.set('invite',ctx.inviteCode);
+        redirectUrl.searchParams.set('email',ctx.invitedEmail);
+        sessionStorage.setItem(PENDING_INVITE_CONTEXT_KEY,JSON.stringify(ctx));
+      }
+
+      const queryParams={};
+      if(ctx.invitedEmail){
+        // Ajuda o Google a destacar a conta correta; a validação real continua sendo feita após o OAuth.
+        queryParams.login_hint=ctx.invitedEmail;
+      }
+
+      const {error}=await supabaseClient.auth.signInWithOAuth({
+        provider:'google',
+        options:{
+          redirectTo:redirectUrl.toString(),
+          queryParams
+        }
+      });
+
+      if(error){
+        console.error(error);
+        alert('Não foi possível iniciar o login com Google. Verifique se o provedor Google está habilitado no Supabase.');
+      }
     }
 
-    supabaseClient.auth.onAuthStateChange((event,session)=>{
-      if(session?.user){prepareResponsibleFromAuth(session.user)}
-      if(event==='SIGNED_OUT'){clearAuthenticatedSessionCache();showScreen(loginScreen)}
+    supabaseClient.auth.onAuthStateChange(async(event,session)=>{
+      if(session?.user){
+        const validInviteEmail=await validateInviteLoginEmail(session.user);
+        if(!validInviteEmail)return;
+        prepareResponsibleFromAuth(session.user);
+      }
+      if(event==='SIGNED_OUT'){
+        clearAuthenticatedSessionCache();
+        showScreen(loginScreen);
+      }
     });
 
     window.addEventListener('focus',()=>{if(currentAuthUser)reconcileGuardianAccess({navigate:true})});
