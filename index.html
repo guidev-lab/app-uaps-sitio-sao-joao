@@ -6031,10 +6031,10 @@ body,
 <input class="input" id="inviteResponsibleEmail" placeholder="responsavel@exemplo.com" type="email"/>
 <span class="field-error" id="inviteResponsibleEmailError">Informe um e-mail válido que ainda não esteja vinculado ou com convite pendente.</span>
 </div>
-<button class="primary-btn" disabled="" id="sendInviteButton" type="submit">Criar convite</button>
+<button class="primary-btn" disabled="" id="sendInviteButton" type="submit">Enviar convite</button>
 </form>
 <div class="invite-result hidden" id="inviteResult">
-<small>Convite criado</small>
+<small id="inviteResultTitle">Convite</small>
 <p id="generatedInviteEmail">-</p>
 <p style="margin-top:8px">A pessoa deverá abrir o app com exatamente este Gmail. O sistema identificará que o acesso foi iniciado por um convite e vinculará a conta somente após a aceitação.</p>
 </div>
@@ -7537,7 +7537,7 @@ body,
       const childId=child.supabaseId||child.id;
       const email=inviteResponsibleEmail.value.trim().toLowerCase();
       sendInviteButton.disabled=true;
-      sendInviteButton.textContent='Criando...';
+      sendInviteButton.textContent='Enviando...';
       try{
         const linkedData=await loadLinkedResponsiblesData(child);
         if(linkedData.links.some(item=>String(item.email||'').toLowerCase()===email)){
@@ -7555,15 +7555,37 @@ body,
           });
         if(error)throw error;
         if(!data?.ok)throw new Error(data?.message||'Convite bloqueado pelo servidor.');
+
+        const inviteId=data?.data?.id;
+        if(!inviteId)throw new Error('O convite foi criado, mas não foi possível identificar o registro.');
+
         const inviteUrl=`${location.origin}${location.pathname}?invite=${encodeURIComponent(inviteCode)}&email=${encodeURIComponent(email)}`;
-        document.getElementById('generatedInviteEmail').innerHTML=`Convite criado para <strong>${escapeHtml(email)}</strong>.<br><span class="invite-link-hint">A conta convidada deve entrar com exatamente esse Gmail.</span><br><button class="mini-btn" type="button" onclick="navigator.clipboard?.writeText('${inviteUrl}')">Copiar link do convite</button>`;
-        document.getElementById('inviteResult').classList.remove('hidden');
+
+        const {data:emailResult,error:emailError}=await supabaseClient.functions.invoke(
+          'send-guardian-invite-email',
+          {body:{invite_id:inviteId}}
+        );
+
+        const resultTitle=document.getElementById('inviteResultTitle');
+        const resultText=document.getElementById('generatedInviteEmail');
+
+        if(emailError || !emailResult?.ok){
+          if(resultTitle)resultTitle.textContent='Convite criado';
+          resultText.innerHTML=`O convite para <strong>${escapeHtml(email)}</strong> foi criado, mas o e-mail ainda não pôde ser enviado.<br><span class="invite-link-hint">Você pode compartilhar o link manualmente enquanto o envio de e-mail não estiver disponível.</span><br><button class="mini-btn" type="button" onclick="navigator.clipboard?.writeText('${inviteUrl}')">Copiar link do convite</button>`;
+          document.getElementById('inviteResult').classList.remove('hidden');
+          console.error('Falha no envio real do convite:',emailError||emailResult);
+        }else{
+          if(resultTitle)resultTitle.textContent='Convite enviado';
+          resultText.innerHTML=`Enviamos o convite para <strong>${escapeHtml(email)}</strong>.<br><span class="invite-link-hint">A pessoa deve abrir o e-mail e entrar com exatamente esse Gmail.</span>`;
+          document.getElementById('inviteResult').classList.remove('hidden');
+        }
+
         inviteResponsibleEmail.value='';
       }catch(err){
         console.error('Falha ao criar convite:',err);
         alert(err?.message||'Não foi possível criar o convite.');
       }finally{
-        sendInviteButton.textContent='Criar convite';
+        sendInviteButton.textContent='Enviar convite';
         sendInviteButton.disabled=true;
       }
     });
