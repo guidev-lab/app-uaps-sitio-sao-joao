@@ -6626,17 +6626,44 @@ body,
       USER_SCOPED_STORAGE_KEYS.forEach(key=>localStorage.removeItem(key));
     }
 
+    function resetResponsibleFormUI(){
+      const form=document.getElementById('responsibleForm');
+      const nameField=document.getElementById('responsibleName');
+      const emailField=document.getElementById('responsibleEmail');
+      const cpfField=document.getElementById('responsibleCpf');
+      const phoneField=document.getElementById('responsiblePhone');
+      const addressField=document.getElementById('responsibleAddress');
+      const continueButton=document.getElementById('responsibleContinue');
+
+      if(form)form.reset();
+      [nameField,emailField,cpfField,phoneField,addressField].forEach(field=>{
+        if(!field)return;
+        field.value='';
+        field.classList.remove('valid','invalid','profile-readonly');
+      });
+      if(emailField)emailField.readOnly=false;
+      document.querySelectorAll('#responsibleScreen .field-error').forEach(error=>error.classList.remove('show'));
+      if(continueButton){
+        continueButton.disabled=true;
+        continueButton.textContent='Continuar';
+      }
+    }
+
     function bindStorageToAuthenticatedUser(user){
       const incomingUserId=String(user?.id||'');
       if(!incomingUserId)return;
       const storedUserId=String(localStorage.getItem(ACTIVE_STORAGE_USER_KEY)||'');
-      if(storedUserId&&storedUserId!==incomingUserId)clearUserScopedStorage();
+      if(storedUserId&&storedUserId!==incomingUserId){
+        clearUserScopedStorage();
+        resetResponsibleFormUI();
+      }
       localStorage.setItem(ACTIVE_STORAGE_USER_KEY,incomingUserId);
     }
 
     function clearAuthenticatedSessionCache(){
       stopGuardianAccessWatcher();
       clearUserScopedStorage();
+      resetResponsibleFormUI();
       localStorage.removeItem(ACTIVE_STORAGE_USER_KEY);
       localStorage.removeItem('loginProvider');
       currentAuthUser=null;
