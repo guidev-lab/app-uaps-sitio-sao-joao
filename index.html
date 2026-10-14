@@ -1356,6 +1356,102 @@
     .vacinsus-footer-scene{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px}
   }
 
+
+
+/* =========================================================
+   CORREÇÃO — MINHAS CRIANÇAS (layout e contraste)
+   Resolve cards altos/“vazios”, badge e faixa de status ilegíveis.
+   ========================================================= */
+#childrenScreen .children-list{
+  gap:16px!important;
+}
+#childrenScreen .child-card-manage{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:14px!important;
+  padding:22px!important;
+  min-height:auto!important;
+  background:#FFFFFF!important;
+  border:1px solid #C7D8EA!important;
+  border-radius:24px!important;
+  box-shadow:0 10px 26px rgba(11,59,130,.08)!important;
+}
+#childrenScreen .child-card-manage.active{
+  border-color:#7EAFE0!important;
+  box-shadow:0 0 0 2px rgba(19,81,180,.10),0 10px 26px rgba(11,59,130,.10)!important;
+}
+#childrenScreen .child-card-head{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:14px!important;
+  margin-bottom:0!important;
+}
+#childrenScreen .child-card-head > div:first-child{
+  min-width:0!important;
+  flex:1!important;
+}
+#childrenScreen .child-card-name{
+  color:#0B1F3A!important;
+  font-size:18px!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  margin-bottom:6px!important;
+  word-break:break-word!important;
+}
+#childrenScreen .child-card-age{
+  color:#5C7088!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+}
+#childrenScreen .active-child-badge{
+  flex-shrink:0!important;
+  align-self:flex-start!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:38px!important;
+  padding:8px 14px!important;
+  border-radius:999px!important;
+  background:#EAF2FF!important;
+  color:#1351B4!important;
+  border:1px solid #B6CCF3!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+}
+#childrenScreen .child-card-status{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:14px 16px!important;
+  border-radius:18px!important;
+  background:#EEF5FF!important;
+  color:#0B3B82!important;
+  border:1px solid #C7D8EA!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.45!important;
+  text-align:left!important;
+  white-space:normal!important;
+  word-break:break-word!important;
+}
+#childrenScreen .child-card-status.warning{
+  background:#FFF1EF!important;
+  color:#A33D32!important;
+  border:1px solid #F1C6C0!important;
+}
+#childrenScreen .children-add-btn{
+  margin-top:18px!important;
+}
+@media (max-width:420px){
+  #childrenScreen .child-card-manage{padding:20px!important;border-radius:22px!important}
+  #childrenScreen .child-card-head{gap:10px!important}
+  #childrenScreen .child-card-name{font-size:17px!important}
+  #childrenScreen .active-child-badge{padding:7px 12px!important;font-size:11px!important}
+}
+
 </style>
 <style id="premium-glass-theme">
   :root{
@@ -5744,93 +5840,7 @@ body,
   word-break:break-word;
 }
 
-</style>
-<style id="qa-history-contrast-fix">
-  /* QA — Histórico vacinal: força contraste correto no tema claro.
-     Este bloco neutraliza regras antigas do tema escuro que ainda usavam
-     texto branco/cinza-claro sobre cartões brancos. */
-  #vaccineHistoryScreen .history-child-card,
-  #vaccineHistoryScreen .history-warning,
-  #vaccineHistoryScreen .vaccine-history-card,
-  #vaccineHistoryScreen .empty-history{
-    background:#FFFFFF !important;
-    border:1px solid #C7D8EA !important;
-    box-shadow:0 10px 26px rgba(11,31,58,.08) !important;
-    backdrop-filter:none !important;
-    -webkit-backdrop-filter:none !important;
-  }
-
-  #vaccineHistoryScreen .history-child-card span{
-    color:#5C6F86 !important;
-  }
-
-  #vaccineHistoryScreen .history-child-card strong{
-    color:#0B1F3A !important;
-  }
-
-  #vaccineHistoryScreen .history-warning{
-    background:#EAF3FD !important;
-    color:#30445F !important;
-  }
-
-  #vaccineHistoryScreen .vaccine-name{
-    color:#0B1F3A !important;
-  }
-
-  #vaccineHistoryScreen .vaccine-details,
-  #vaccineHistoryScreen .history-progress{
-    color:#5C6F86 !important;
-  }
-
-  #vaccineHistoryScreen .history-question{
-    color:#243B5A !important;
-  }
-
-  #vaccineHistoryScreen .answer-option{
-    background:#F8FBFF !important;
-    border:1px solid #C7D8EA !important;
-    color:#243B5A !important;
-  }
-
-  #vaccineHistoryScreen .answer-option:has(input:checked){
-    background:#EAF3FD !important;
-    border-color:#1E6FD9 !important;
-    box-shadow:0 0 0 3px rgba(30,111,217,.08) !important;
-  }
-
-  #vaccineHistoryScreen .answer-option input,
-  #vaccineHistoryScreen .history-unknown-date input{
-    accent-color:#1351B4 !important;
-  }
-
-  #vaccineHistoryScreen .history-realized-details{
-    background:#F8FBFF !important;
-    border:1px solid #C7D8EA !important;
-  }
-
-  #vaccineHistoryScreen .history-realized-details label.history-date-label,
-  #vaccineHistoryScreen .history-unknown-date{
-    color:#44536A !important;
-  }
-
-  #vaccineHistoryScreen .empty-history strong{
-    color:#0B1F3A !important;
-  }
-
-  #vaccineHistoryScreen .empty-history p{
-    color:#44536A !important;
-  }
-
-  #vaccineHistoryScreen .page-title{
-    color:#0B1F3A !important;
-  }
-
-  #vaccineHistoryScreen .page-subtitle{
-    color:#44536A !important;
-  }
-</style>
-
-</head>
+</style></head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
   <div class="splash-content">
@@ -7652,31 +7662,6 @@ body,
     function validateChildAge(value){if(!value)return false;const birth=parseDate(value),today=new Date();return birth<=today&&today<addYears(birth,5)}
     [childName,childBirth,childAddress].forEach(f=>f.addEventListener('input',checkChild));
     childCpf.addEventListener('input',()=>{maskCPF(childCpf);checkChild()});
-    function getChildSaveUserMessage(error){
-      const code=String(error?.code||'').trim();
-      const raw=String(
-        error?.message||
-        error?.details||
-        error?.hint||
-        error||
-        ''
-      ).toLowerCase();
-
-      if(code==='23505' || raw.includes('children_cpf_unique_when_present') || raw.includes('duplicate key')){
-        return 'Não foi possível cadastrar esta criança porque esse CPF já está associado a um cadastro existente. Para evitar duplicidade e proteger os dados da criança, o acesso deve ser feito por convite de um responsável já vinculado.';
-      }
-
-      if(code==='42501' || raw.includes('row-level security') || raw.includes('permission denied')){
-        return 'Sua conta não tem permissão para concluir este cadastro. Saia e entre novamente com a conta correta. Se o problema continuar, tente mais tarde.';
-      }
-
-      if(!navigator.onLine){
-        return 'Você está sem conexão com a internet. Conecte-se e tente novamente.';
-      }
-
-      return 'Não foi possível salvar os dados da criança agora. Tente novamente em instantes.';
-    }
-
     childForm.addEventListener('submit',async e=>{
       e.preventDefault();
       if(childContinue.disabled)return;
@@ -7699,10 +7684,27 @@ body,
         const idx=children.findIndex(item=>String(item.id)===String(child.id));
         if(idx>=0)children[idx]=child;else children.push(child);
         localStorage.setItem('criancas',JSON.stringify(children));
-        buildVaccineHistory(child);
+        try{
+          await loadChildrenFromSupabase();
+          const syncedChildren=JSON.parse(localStorage.getItem('criancas')||'[]');
+          const syncedChild=syncedChildren.find(item=>String(item.id)===String(child.id));
+          if(syncedChild){
+            localStorage.setItem('criancaAtual',JSON.stringify(syncedChild));
+          }else{
+            localStorage.setItem('criancaAtual',JSON.stringify(child));
+            const fallbackChildren=JSON.parse(localStorage.getItem('criancas')||'[]');
+            if(!fallbackChildren.some(item=>String(item.id)===String(child.id))){
+              fallbackChildren.push(child);
+              localStorage.setItem('criancas',JSON.stringify(fallbackChildren));
+            }
+          }
+        }catch(syncErr){
+          console.error('Falha ao sincronizar a nova criança imediatamente:',syncErr);
+        }
+        buildVaccineHistory(JSON.parse(localStorage.getItem('criancaAtual')||JSON.stringify(child)));
       }catch(err){
         console.error('Falha ao salvar criança no Supabase:',err);
-        alert(getChildSaveUserMessage(err));
+        alert('Não foi possível salvar os dados da criança no servidor. Verifique sua conexão e tente novamente.');
         checkChild();
       }finally{
         childContinue.textContent='Continuar';
@@ -8007,7 +8009,15 @@ body,
       return vaccine?vaccine.grupo:'Não informada';
     }
 
-    function openChildren(){buildChildrenPage();showScreen(childrenScreen)}
+    async function openChildren(){
+      try{
+        await loadChildrenFromSupabase();
+      }catch(err){
+        console.error('Falha ao atualizar a lista de crianças:',err);
+      }
+      buildChildrenPage();
+      showScreen(childrenScreen);
+    }
     function buildChildrenPage(){
       const current=JSON.parse(localStorage.getItem('criancaAtual')||'null');
       let children=JSON.parse(localStorage.getItem('criancas')||'[]');
@@ -8768,7 +8778,28 @@ body,
         alert(`Não foi possível salvar o histórico. Nenhum registro deste envio foi gravado. ${err?.message||''}`.trim());
         return;
       }
-      saveCurrentChild(child);addAudit('Histórico inicial confirmado','Respostas iniciais de vacinação registradas com data da aplicação quando informada.');childRegistrationOrigin='onboarding';const issues=findConsistencyIssues(child);if(issues.length){buildConsistencyPage();showScreen(consistencyScreen)}else{buildHome();showScreen(homeScreen)}
+      saveCurrentChild(child);
+      try{
+        await loadChildrenFromSupabase();
+        const refreshedChildren=JSON.parse(localStorage.getItem('criancas')||'[]');
+        const refreshedCurrent=refreshedChildren.find(item=>String(item.id)===String(child.id));
+        if(refreshedCurrent){
+          child=refreshedCurrent;
+          localStorage.setItem('criancaAtual',JSON.stringify(refreshedCurrent));
+        }
+      }catch(syncErr){
+        console.error('Falha ao atualizar a lista de crianças após o cadastro:',syncErr);
+      }
+      addAudit('Histórico inicial confirmado','Respostas iniciais de vacinação registradas com data da aplicação quando informada.');
+      childRegistrationOrigin='onboarding';
+      const issues=findConsistencyIssues(child);
+      if(issues.length){
+        buildConsistencyPage();
+        showScreen(consistencyScreen);
+      }else{
+        buildHome();
+        showScreen(homeScreen);
+      }
     }
 
     function openConsistencyReview(){buildConsistencyPage();showScreen(consistencyScreen)}
