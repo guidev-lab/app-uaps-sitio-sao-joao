@@ -5877,6 +5877,38 @@ body,
 #consistencyScreen .dependency-link{color:#0B3B82!important;background:#EAF3FD!important;border:1px solid #B6CCF3!important}
 </style>
 
+
+<style id="patch-linked-responsible-danger-button">
+/* Correção QA — botão Desvincular/Sair do acesso sempre visível */
+#linkedResponsiblesScreen .responsible-actions .mini-btn.danger,
+#linkedResponsiblesScreen .responsible-actions button.mini-btn.danger{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:44px!important;
+  padding:0 14px!important;
+  background:#FFF4F2!important;
+  color:#B03F37!important;
+  border:1px solid #E8B8B3!important;
+  border-radius:12px!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+  -webkit-text-fill-color:#B03F37!important;
+  box-shadow:none!important;
+}
+#linkedResponsiblesScreen .responsible-actions .mini-btn.danger:hover,
+#linkedResponsiblesScreen .responsible-actions .mini-btn.danger:focus-visible{
+  background:#FDE9E6!important;
+  color:#982F28!important;
+  border-color:#DFA39D!important;
+  -webkit-text-fill-color:#982F28!important;
+}
+</style>
+
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
