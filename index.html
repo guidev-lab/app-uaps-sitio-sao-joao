@@ -5909,6 +5909,55 @@ body,
 }
 </style>
 
+
+<style id="patch-linked-invite-actions-visible">
+/* QA — ações de responsáveis e convites sempre visíveis */
+#linkedResponsiblesScreen .invite-card,
+#linkedResponsiblesScreen .responsible-card{
+  height:auto!important;
+  min-height:0!important;
+}
+
+#linkedResponsiblesScreen .invite-actions,
+#linkedResponsiblesScreen .responsible-actions{
+  display:flex!important;
+  gap:8px!important;
+  margin-top:14px!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+
+#linkedResponsiblesScreen .invite-actions .mini-btn,
+#linkedResponsiblesScreen .invite-actions button.mini-btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:44px!important;
+  padding:0 14px!important;
+  background:#FFF4F2!important;
+  color:#B03F37!important;
+  border:1px solid #E8B8B3!important;
+  border-radius:12px!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+  -webkit-text-fill-color:#B03F37!important;
+  box-shadow:none!important;
+}
+
+#linkedResponsiblesScreen .invite-actions .mini-btn:hover,
+#linkedResponsiblesScreen .invite-actions .mini-btn:focus-visible{
+  background:#FDE9E6!important;
+  color:#982F28!important;
+  border-color:#DFA39D!important;
+  -webkit-text-fill-color:#982F28!important;
+}
+</style>
+
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
