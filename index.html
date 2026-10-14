@@ -6830,14 +6830,37 @@ body,
 
     function prepareResponsibleFromAuth(user){
       if(!user)return;
+
+      const previousUserId=String(currentAuthUser?.id||'');
+      const incomingUserId=String(user.id||'');
+
+      // Se a autenticação mudou de conta dentro da mesma execução do app,
+      // apaga qualquer dado visual remanescente antes de preencher a nova conta.
+      if(previousUserId&&incomingUserId&&previousUserId!==incomingUserId){
+        clearUserScopedStorage();
+        resetResponsibleFormUI();
+      }
+
       bindStorageToAuthenticatedUser(user);
       currentAuthUser=user;
       startGuardianAccessWatcher();
       localStorage.setItem('loginProvider','google');
-      const email=user.email||'';
+
+      const email=String(user.email||'').trim();
       const metadata=user.user_metadata||{};
-      if(responsibleEmail){responsibleEmail.value=email;responsibleEmail.readOnly=true;responsibleEmail.classList.add('profile-readonly')}
-      if(responsibleName&&!responsibleName.value){responsibleName.value=metadata.full_name||metadata.name||''}
+
+      if(responsibleEmail){
+        responsibleEmail.readOnly=false;
+        responsibleEmail.classList.remove('profile-readonly','valid','invalid');
+        responsibleEmail.value='';
+        responsibleEmail.value=email;
+        responsibleEmail.readOnly=true;
+        responsibleEmail.classList.add('profile-readonly');
+      }
+
+      if(responsibleName){
+        responsibleName.value=metadata.full_name||metadata.name||'';
+      }
     }
 
     function childDbToLocal(row,localMatch){
@@ -7378,7 +7401,10 @@ body,
 
         if(responsible){
           responsibleName.value=responsible.nome||session.user.user_metadata?.full_name||session.user.user_metadata?.name||'';
-          responsibleEmail.value=session.user.email||responsible.email||'';
+          responsibleEmail.readOnly=false;
+          responsibleEmail.value=String(session.user.email||'').trim();
+          responsibleEmail.readOnly=true;
+          responsibleEmail.classList.add('profile-readonly');
           responsibleCpf.value=responsible.cpf||'';
           responsiblePhone.value=responsible.telefone||'';
           responsibleAddress.value=responsible.endereco||'';
@@ -7410,7 +7436,12 @@ body,
         sessionStorage.setItem(PENDING_INVITE_CONTEXT_KEY,JSON.stringify(ctx));
       }
 
-      const queryParams={};
+      const queryParams={
+        // O logout do Supabase encerra a sessão do app, mas o Google pode manter
+        // a conta do navegador ativa. Forçamos a seleção para permitir trocar
+        // de Gmail com segurança em cada novo login.
+        prompt:'select_account'
+      };
       if(ctx.invitedEmail){
         // Ajuda o Google a destacar a conta correta; a validação real continua sendo feita após o OAuth.
         queryParams.login_hint=ctx.invitedEmail;
