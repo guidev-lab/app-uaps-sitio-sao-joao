@@ -5933,9 +5933,8 @@ body,
 <div class="field-group"><label for="responsiblePhone">Telefone</label><input class="input" id="responsiblePhone" maxlength="15" placeholder="(85) 99999-9999" type="tel"/><span class="field-error" id="responsiblePhoneError">Informe um telefone válido.</span></div>
 <div class="field-group"><label for="responsibleAddress">Endereço</label><input class="input" id="responsibleAddress" type="text"/><span class="field-error" id="responsibleAddressError">Informe um endereço válido.</span></div>
 <button class="primary-btn" disabled="" id="responsibleContinue" type="submit">Continuar</button>
-<button class="secondary-btn" id="switchGoogleAccountButton" onclick="switchGoogleAccount()" type="button">Trocar conta Google</button>
 </form>
-<div class="register-note">O e-mail é vinculado à conta autenticada pelo Google e não pode ser alterado nesta etapa. Se esta não for a conta correta, use “Trocar conta Google”.</div>
+<div class="register-note">O e-mail é vinculado à conta autenticada pelo Google e não pode ser alterado nesta etapa.</div>
 </section>
 <section class="screen standard-screen hidden" id="childScreen">
 <button class="back-btn" onclick="handleChildBack()" type="button">‹</button>
@@ -7424,33 +7423,6 @@ body,
       }
     }
 
-    async function switchGoogleAccount(){
-      const button=document.getElementById('switchGoogleAccountButton');
-      if(button){
-        button.disabled=true;
-        button.textContent='Abrindo contas Google...';
-      }
-
-      try{
-        await supabaseClient.auth.signOut({scope:'local'});
-      }catch(error){
-        console.warn('Não foi possível encerrar a sessão local antes de trocar a conta:',error);
-      }
-
-      clearAuthenticatedSessionCache();
-      resetResponsibleFormUI();
-      showScreen(loginScreen);
-
-      try{
-        await loginSocial('google');
-      }finally{
-        if(button){
-          button.disabled=false;
-          button.textContent='Trocar conta Google';
-        }
-      }
-    }
-
     async function loginSocial(provider){
       if(provider!=='google')return;
       if(location.protocol==='file:'){alert('Para testar o login Google, abra o app por http://localhost ou por uma URL publicada, como a Vercel.');return}
@@ -7594,6 +7566,31 @@ body,
     function validateChildAge(value){if(!value)return false;const birth=parseDate(value),today=new Date();return birth<=today&&today<addYears(birth,5)}
     [childName,childBirth,childAddress].forEach(f=>f.addEventListener('input',checkChild));
     childCpf.addEventListener('input',()=>{maskCPF(childCpf);checkChild()});
+    function getChildSaveUserMessage(error){
+      const code=String(error?.code||'').trim();
+      const raw=String(
+        error?.message||
+        error?.details||
+        error?.hint||
+        error||
+        ''
+      ).toLowerCase();
+
+      if(code==='23505' || raw.includes('children_cpf_unique_when_present') || raw.includes('duplicate key')){
+        return 'Não foi possível cadastrar esta criança porque esse CPF já está associado a um cadastro existente. Para evitar duplicidade e proteger os dados da criança, o acesso deve ser feito por convite de um responsável já vinculado.';
+      }
+
+      if(code==='42501' || raw.includes('row-level security') || raw.includes('permission denied')){
+        return 'Sua conta não tem permissão para concluir este cadastro. Saia e entre novamente com a conta correta. Se o problema continuar, tente mais tarde.';
+      }
+
+      if(!navigator.onLine){
+        return 'Você está sem conexão com a internet. Conecte-se e tente novamente.';
+      }
+
+      return 'Não foi possível salvar os dados da criança agora. Tente novamente em instantes.';
+    }
+
     childForm.addEventListener('submit',async e=>{
       e.preventDefault();
       if(childContinue.disabled)return;
@@ -7619,7 +7616,7 @@ body,
         buildVaccineHistory(child);
       }catch(err){
         console.error('Falha ao salvar criança no Supabase:',err);
-        alert('Não foi possível salvar os dados da criança no servidor. Verifique sua conexão e tente novamente.');
+        alert(getChildSaveUserMessage(err));
         checkChild();
       }finally{
         childContinue.textContent='Continuar';
