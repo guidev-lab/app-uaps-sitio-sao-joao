@@ -5933,8 +5933,9 @@ body,
 <div class="field-group"><label for="responsiblePhone">Telefone</label><input class="input" id="responsiblePhone" maxlength="15" placeholder="(85) 99999-9999" type="tel"/><span class="field-error" id="responsiblePhoneError">Informe um telefone válido.</span></div>
 <div class="field-group"><label for="responsibleAddress">Endereço</label><input class="input" id="responsibleAddress" type="text"/><span class="field-error" id="responsibleAddressError">Informe um endereço válido.</span></div>
 <button class="primary-btn" disabled="" id="responsibleContinue" type="submit">Continuar</button>
+<button class="secondary-btn" id="switchGoogleAccountButton" onclick="switchGoogleAccount()" type="button">Trocar conta Google</button>
 </form>
-<div class="register-note">O e-mail é vinculado à conta autenticada pelo Google e não pode ser alterado nesta etapa.</div>
+<div class="register-note">O e-mail é vinculado à conta autenticada pelo Google e não pode ser alterado nesta etapa. Se esta não for a conta correta, use “Trocar conta Google”.</div>
 </section>
 <section class="screen standard-screen hidden" id="childScreen">
 <button class="back-btn" onclick="handleChildBack()" type="button">‹</button>
@@ -7420,6 +7421,33 @@ body,
           alert(getInviteUserMessage(err,'Não foi possível verificar este convite agora. Tente novamente em instantes.'));
         }
         showScreen(loginScreen);
+      }
+    }
+
+    async function switchGoogleAccount(){
+      const button=document.getElementById('switchGoogleAccountButton');
+      if(button){
+        button.disabled=true;
+        button.textContent='Abrindo contas Google...';
+      }
+
+      try{
+        await supabaseClient.auth.signOut({scope:'local'});
+      }catch(error){
+        console.warn('Não foi possível encerrar a sessão local antes de trocar a conta:',error);
+      }
+
+      clearAuthenticatedSessionCache();
+      resetResponsibleFormUI();
+      showScreen(loginScreen);
+
+      try{
+        await loginSocial('google');
+      }finally{
+        if(button){
+          button.disabled=false;
+          button.textContent='Trocar conta Google';
+        }
       }
     }
 
