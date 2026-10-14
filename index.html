@@ -5744,7 +5744,93 @@ body,
   word-break:break-word;
 }
 
-</style></head>
+</style>
+<style id="qa-history-contrast-fix">
+  /* QA — Histórico vacinal: força contraste correto no tema claro.
+     Este bloco neutraliza regras antigas do tema escuro que ainda usavam
+     texto branco/cinza-claro sobre cartões brancos. */
+  #vaccineHistoryScreen .history-child-card,
+  #vaccineHistoryScreen .history-warning,
+  #vaccineHistoryScreen .vaccine-history-card,
+  #vaccineHistoryScreen .empty-history{
+    background:#FFFFFF !important;
+    border:1px solid #C7D8EA !important;
+    box-shadow:0 10px 26px rgba(11,31,58,.08) !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+
+  #vaccineHistoryScreen .history-child-card span{
+    color:#5C6F86 !important;
+  }
+
+  #vaccineHistoryScreen .history-child-card strong{
+    color:#0B1F3A !important;
+  }
+
+  #vaccineHistoryScreen .history-warning{
+    background:#EAF3FD !important;
+    color:#30445F !important;
+  }
+
+  #vaccineHistoryScreen .vaccine-name{
+    color:#0B1F3A !important;
+  }
+
+  #vaccineHistoryScreen .vaccine-details,
+  #vaccineHistoryScreen .history-progress{
+    color:#5C6F86 !important;
+  }
+
+  #vaccineHistoryScreen .history-question{
+    color:#243B5A !important;
+  }
+
+  #vaccineHistoryScreen .answer-option{
+    background:#F8FBFF !important;
+    border:1px solid #C7D8EA !important;
+    color:#243B5A !important;
+  }
+
+  #vaccineHistoryScreen .answer-option:has(input:checked){
+    background:#EAF3FD !important;
+    border-color:#1E6FD9 !important;
+    box-shadow:0 0 0 3px rgba(30,111,217,.08) !important;
+  }
+
+  #vaccineHistoryScreen .answer-option input,
+  #vaccineHistoryScreen .history-unknown-date input{
+    accent-color:#1351B4 !important;
+  }
+
+  #vaccineHistoryScreen .history-realized-details{
+    background:#F8FBFF !important;
+    border:1px solid #C7D8EA !important;
+  }
+
+  #vaccineHistoryScreen .history-realized-details label.history-date-label,
+  #vaccineHistoryScreen .history-unknown-date{
+    color:#44536A !important;
+  }
+
+  #vaccineHistoryScreen .empty-history strong{
+    color:#0B1F3A !important;
+  }
+
+  #vaccineHistoryScreen .empty-history p{
+    color:#44536A !important;
+  }
+
+  #vaccineHistoryScreen .page-title{
+    color:#0B1F3A !important;
+  }
+
+  #vaccineHistoryScreen .page-subtitle{
+    color:#44536A !important;
+  }
+</style>
+
+</head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
   <div class="splash-content">
