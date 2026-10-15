@@ -8724,11 +8724,12 @@ body,
       try{
         const subscription=await getPushSubscription();
         if(subscription&&currentAuthUser){
+          // Desativa somente o vínculo no servidor. Mantemos a assinatura do navegador
+          // para que outro login neste mesmo aparelho possa reutilizá-la e reativá-la.
           await supabaseClient.rpc('disable_push_subscription',{p_endpoint:subscription.endpoint});
-          await subscription.unsubscribe();
         }
       }catch(err){
-        console.error('Falha ao remover assinatura push no logout:',err);
+        console.error('Falha ao desativar assinatura push no logout:',err);
       }
       const {error}=await supabaseClient.auth.signOut();
       if(error){alert('Não foi possível encerrar a sessão. Tente novamente.');return}
@@ -9144,14 +9145,7 @@ body,
       const {error}=await supabaseClient.rpc('register_push_subscription',{
         p_endpoint:subscription.endpoint,
         p_p256dh:keys.p256dh,
-        p_auth_key:keys.auth,
-        p_timezone:timezone,
-        p_user_agent:navigator.userAgent
-      });
-      if(error)throw error;
-    }
-
-    async function enablePushNotifications(){
+        p_a    async function enablePushNotifications(){
       try{
         if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
           alert('Este dispositivo ou navegador não oferece suporte a notificações push.');
@@ -9169,31 +9163,51 @@ body,
           return;
         }
 
-        const registration=await navigator.serviceWorker.ready;
+        let registration=await navigator.serviceWorker.ready;
         let subscription=await registration.pushManager.getSubscription();
 
-        if(subscription){
+        if(!subscription){
           try{
-            await registerPushSubscriptionOnServer(subscription);
-          }catch(firstError){
-            console.warn('Assinatura push existente inválida ou não sincronizável. Criando uma nova assinatura.',firstError);
-            try{await subscription.unsubscribe()}catch(unsubscribeError){console.warn('Falha ao remover assinatura push antiga:',unsubscribeError)}
-            subscription=null;
+            subscription=await registration.pushManager.subscribe({
+              userVisibleOnly:true,
+              applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)
+            });
+          }catch(firstSubscribeError){
+            console.warn('Primeira tentativa de criar assinatura push falhou. Reiniciando o Service Worker.',firstSubscribeError);
+
+            const registrations=await navigator.serviceWorker.getRegistrations();
+            for(const reg of registrations){
+              if(reg.scope===new URL('/',location.origin).href){
+                try{await reg.unregister()}catch(unregisterError){console.warn('Falha ao reiniciar Service Worker:',unregisterError)}
+              }
+            }
+
+            const freshRegistration=await navigator.serviceWorker.register('/sw.js',{
+              scope:'/',
+              updateViaCache:'none'
+            });
+            await freshRegistration.update().catch(()=>{});
+            registration=await navigator.serviceWorker.ready;
+
+            subscription=await registration.pushManager.subscribe({
+              userVisibleOnly:true,
+              applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)
+            });
           }
         }
 
-        if(!subscription){
-          subscription=await registration.pushManager.subscribe({
-            userVisibleOnly:true,
-            applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)
-          });
-          await registerPushSubscriptionOnServer(subscription);
-        }
-
+        await registerPushSubscriptionOnServer(subscription);
         showPwaToast('Notificações ativadas neste dispositivo.');
         await updatePushNotificationStatus();
       }catch(err){
         console.error('Falha ao ativar push:',err);
+        const technicalMessage=String(err?.message||err||'erro desconhecido');
+        alert('Não foi possível ativar as notificações neste dispositivo. Detalhe: '+technicalMessage);
+        await updatePushNotificationStatus().catch(()=>{});
+      }
+    }
+
+a ao ativar push:',err);
         alert('Não foi possível ativar as notificações neste dispositivo. Tente novamente.');
       }
     }
