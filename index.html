@@ -7539,15 +7539,79 @@ body,
       return false;
     }
 
-    async function routeInitialSession(){
+    function restoreOfflineShellFromCache(user=null){
       try{
-        const {data:{session},error}=await supabaseClient.auth.getSession();
+        const activeUserId=String(localStorage.getItem(ACTIVE_STORAGE_USER_KEY)||'');
+        const responsible=JSON.parse(localStorage.getItem('responsavel')||'null');
+        const children=JSON.parse(localStorage.getItem('criancas')||'[]')||[];
+        let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
+
+        if(!activeUserId||!responsible||String(responsible.userId||'')!==activeUserId){
+          return false;
+        }
+
+        if(user&&String(user.id||'')!==activeUserId){
+          return false;
+        }
+
+        // Preserva a identidade da sessão já vinculada ao cache local sem exigir rede.
+        // O logout explícito continua limpando ACTIVE_STORAGE_USER_KEY e os dados do usuário.
+        if(user){
+          prepareResponsibleFromAuth(user);
+        }else if(!currentAuthUser){
+          currentAuthUser={
+            id:activeUserId,
+            email:String(responsible.email||''),
+            user_metadata:{full_name:responsible.nome||''}
+          };
+        }
+
+        if(children.length){
+          const currentId=String(child?.supabaseId||child?.id||'');
+          const cachedCurrent=children.find(item=>String(item?.supabaseId||item?.id||'')===currentId);
+          child=cachedCurrent||children[0];
+          localStorage.setItem('criancaAtual',JSON.stringify(child));
+          refreshNotifications(false);
+          buildHome();
+          showScreen(homeScreen);
+          return true;
+        }
+
+        if(responsibleIsComplete(responsible)){
+          buildProfilePage();
+          showScreen(profileScreen);
+          return true;
+        }
+
+        return false;
+      }catch(err){
+        console.error('Falha ao restaurar app shell offline:',err);
+        return false;
+      }
+    }
+
+    async function routeInitialSession(){
+      let session=null;
+      try{
+        const {data:{session:storedSession},error}=await supabaseClient.auth.getSession();
         if(error)throw error;
-        if(!session){clearAuthenticatedSessionCache();showScreen(loginScreen);return}
+        session=storedSession;
+
+        if(!session){
+          if(!navigator.onLine&&restoreOfflineShellFromCache())return;
+          clearAuthenticatedSessionCache();
+          showScreen(loginScreen);
+          return;
+        }
 
         if(!(await validateInviteLoginEmail(session.user)))return;
 
         prepareResponsibleFromAuth(session.user);
+
+        // Offline: usa somente os dados locais já sincronizados. Não força novo login
+        // e não tenta validar convites, vínculos ou dados remotos até a conexão voltar.
+        if(!navigator.onLine&&restoreOfflineShellFromCache(session.user))return;
+
         const responsible=await loadResponsibleFromSupabase(session.user);
         await loadSystemConfigurationFromSupabase();
 
@@ -7643,6 +7707,11 @@ body,
         showScreen(responsibleScreen);
       }catch(err){
         console.error('Falha ao restaurar sessão:',err);
+
+        // Falha de rede não equivale a logout. Se já existe cache autenticado,
+        // mantém o app utilizável com os últimos dados sincronizados.
+        if(!navigator.onLine&&restoreOfflineShellFromCache(session?.user||null))return;
+
         const ctx=getInviteContextFromUrl();
         if(ctx.inviteCode||ctx.invitedEmail){
           alert(getInviteUserMessage(err,'Não foi possível verificar este convite agora. Tente novamente em instantes.'));
@@ -7650,7 +7719,6 @@ body,
         showScreen(loginScreen);
       }
     }
-
     async function loginSocial(provider){
       if(provider!=='google')return;
       if(location.protocol==='file:'){alert('Para testar o login Google, abra o app por http://localhost ou por uma URL publicada, como a Vercel.');return}
