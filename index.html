@@ -9210,8 +9210,25 @@ body,
           text='Bloqueadas nas configurações do dispositivo.';
         }else if(Notification.permission==='granted'){
           const subscription=await getPushSubscription();
-          active=!!subscription;
-          text=active?'Ativas neste dispositivo.':'Permissão concedida. Toque em Ativar para concluir.';
+
+          if(subscription&&currentAuthUser){
+            try{
+              // Mantém o backend sincronizado com a assinatura real do navegador.
+              // Se a assinatura estiver desativada no servidor, este registro a reativa.
+              await registerPushSubscriptionOnServer(subscription);
+              active=true;
+              text='Ativas neste dispositivo.';
+            }catch(err){
+              console.error('Falha ao sincronizar status push com o servidor:',err);
+              active=false;
+              text='Permissão concedida, mas falta concluir a ativação. Toque em Ativar.';
+            }
+          }else if(subscription){
+            active=true;
+            text='Ativas neste dispositivo. Entre na conta para sincronizar.';
+          }else{
+            text='Permissão concedida. Toque em Ativar para concluir.';
+          }
         }else{
           text='Ainda não ativadas neste dispositivo.';
         }
