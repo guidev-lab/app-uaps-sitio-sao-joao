@@ -6567,7 +6567,7 @@ body,
 <p data-app-name-template="Quando ativadas, os avisos podem chegar mesmo com o {APP_NAME} fechado. Os lembretes de vacina são enviados pela manhã."></p>
 <div class="push-center-status" id="pushCenterStatus">Verificando este dispositivo...</div>
 <div class="compact-actions">
-  <button class="secondary-btn" onclick="enablePushNotifications()" type="button">Ativar notificações</button>
+  <button class="secondary-btn" id="pushCenterEnableButton" onclick="enablePushNotifications()" type="button">Ativar notificações</button>
   <button class="secondary-btn" onclick="sendTestPushNotification()" type="button">Enviar teste</button>
   <button class="primary-btn" onclick="refreshNotifications(true)" type="button">Verificar agora</button>
 </div>
@@ -9201,6 +9201,7 @@ body,
       const profileStatus=document.getElementById('pushDeviceStatus');
       const centerStatus=document.getElementById('pushCenterStatus');
       const enableButton=document.getElementById('pushEnableButton');
+      const centerEnableButton=document.getElementById('pushCenterEnableButton');
 
       let text='Notificações indisponíveis neste dispositivo.';
       let active=false;
@@ -9243,6 +9244,11 @@ body,
         enableButton.textContent=active?'Ativas':'Ativar';
         enableButton.disabled=active;
         enableButton.classList.toggle('is-active',active);
+      }
+      if(centerEnableButton){
+        centerEnableButton.textContent=active?'Notificações ativas':'Ativar notificações';
+        centerEnableButton.disabled=active;
+        centerEnableButton.classList.toggle('is-active',active);
       }
     }
 
