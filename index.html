@@ -8724,8 +8724,6 @@ body,
       try{
         const subscription=await getPushSubscription();
         if(subscription&&currentAuthUser){
-          // Desativa somente o vínculo no servidor. Mantemos a assinatura do navegador
-          // para que outro login neste mesmo aparelho possa reutilizá-la e reativá-la.
           await supabaseClient.rpc('disable_push_subscription',{p_endpoint:subscription.endpoint});
         }
       }catch(err){
@@ -9145,7 +9143,14 @@ body,
       const {error}=await supabaseClient.rpc('register_push_subscription',{
         p_endpoint:subscription.endpoint,
         p_p256dh:keys.p256dh,
-        p_a    async function enablePushNotifications(){
+        p_auth_key:keys.auth,
+        p_timezone:timezone,
+        p_user_agent:navigator.userAgent
+      });
+      if(error)throw error;
+    }
+
+    async function enablePushNotifications(){
       try{
         if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
           alert('Este dispositivo ou navegador não oferece suporte a notificações push.');
@@ -9182,13 +9187,12 @@ body,
               }
             }
 
-            const freshRegistration=await navigator.serviceWorker.register('/sw.js',{
+            await navigator.serviceWorker.register('/sw.js',{
               scope:'/',
               updateViaCache:'none'
             });
-            await freshRegistration.update().catch(()=>{});
-            registration=await navigator.serviceWorker.ready;
 
+            registration=await navigator.serviceWorker.ready;
             subscription=await registration.pushManager.subscribe({
               userVisibleOnly:true,
               applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)
@@ -9204,11 +9208,6 @@ body,
         const technicalMessage=String(err?.message||err||'erro desconhecido');
         alert('Não foi possível ativar as notificações neste dispositivo. Detalhe: '+technicalMessage);
         await updatePushNotificationStatus().catch(()=>{});
-      }
-    }
-
-a ao ativar push:',err);
-        alert('Não foi possível ativar as notificações neste dispositivo. Tente novamente.');
       }
     }
 
