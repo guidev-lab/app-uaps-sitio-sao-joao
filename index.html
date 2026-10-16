@@ -7007,17 +7007,15 @@ body,
 
     async function saveResponsibleToSupabase(responsible){
       if(!currentAuthUser)throw new Error('Usuário não autenticado.');
-      const payload={
-        full_name:responsible.nome.trim(),
-        email:currentAuthUser.email||responsible.email.trim(),
-        cpf:String(responsible.cpf||'').replace(/\D/g,''),
-        phone:responsible.telefone.trim(),
-        address:responsible.endereco.trim(),
-        updated_at:new Date().toISOString()
-      };
-      const {data,error}=await supabaseClient.from('profiles').update(payload).eq('user_id',currentAuthUser.id).select().single();
+      const {data,error}=await supabaseClient.rpc('save_own_profile_safe',{
+        p_full_name:responsible.nome.trim(),
+        p_cpf:String(responsible.cpf||'').replace(/\D/g,''),
+        p_phone:responsible.telefone.trim(),
+        p_address:responsible.endereco.trim()
+      });
       if(error)throw error;
-      const cached=profileToResponsible(data,currentAuthUser);
+      if(!data?.ok)throw new Error(data?.message||'Atualização de perfil bloqueada pelo servidor.');
+      const cached=profileToResponsible(data.data,currentAuthUser);
       localStorage.setItem('responsavel',JSON.stringify(cached));
       return cached;
     }
@@ -7107,20 +7105,22 @@ body,
 
     async function createChildInSupabase(localChild){
       if(!currentAuthUser)throw new Error('Usuário não autenticado.');
-      const payload={
-        full_name:localChild.nome.trim(),
-        cpf:String(localChild.cpf||'').replace(/\D/g,''),
-        birth_date:localChild.dataNascimento,
-        address:localChild.endereco.trim(),
-        cns:localChild.cns||null,
-        sex:localChild.sexo||null,
-        unit_name:localChild.unidade||'UAPS Sítio São João',
-        created_by:currentAuthUser.id,
-        updated_at:new Date().toISOString()
-      };
-      const {data,error}=await supabaseClient.from('children').insert(payload).select().single();
+      const {data,error}=await supabaseClient.rpc('create_child_safe',{
+        p_full_name:localChild.nome.trim(),
+        p_cpf:String(localChild.cpf||'').replace(/\D/g,''),
+        p_birth_date:localChild.dataNascimento,
+        p_address:localChild.endereco.trim(),
+        p_cns:localChild.cns||null,
+        p_sex:localChild.sexo||null,
+        p_unit_name:localChild.unidade||'UAPS Sítio São João'
+      });
       if(error)throw error;
-      return childDbToLocal(data,localChild);
+      if(!data?.ok){
+        const err=new Error(data?.message||'Cadastro da criança bloqueado pelo servidor.');
+        err.code=data?.error_code||'';
+        throw err;
+      }
+      return childDbToLocal(data.data,localChild);
     }
 
     function localStatusToDb(record){
@@ -8759,14 +8759,16 @@ body,
       };
       localStorage.setItem('configuracoesResponsavel',JSON.stringify(settings));
       if(!currentAuthUser)return;
-      const {error}=await supabaseClient.from('profiles').update({
-        notify_day_before:settings.lembreteUmDiaAntes,
-        notify_today:settings.lembreteHoje,
-        notify_late_weekly:settings.lembreteAtrasadas,
-        notify_access:settings.lembreteAcessos,
-        updated_at:new Date().toISOString()
-      }).eq('user_id',currentAuthUser.id);
-      if(error){console.error('Falha ao salvar preferências:',error);alert('A preferência foi salva neste dispositivo, mas não foi possível sincronizar com o servidor.');}
+      const {data,error}=await supabaseClient.rpc('save_own_notification_settings_safe',{
+        p_notify_day_before:settings.lembreteUmDiaAntes,
+        p_notify_today:settings.lembreteHoje,
+        p_notify_late_weekly:settings.lembreteAtrasadas,
+        p_notify_access:settings.lembreteAcessos
+      });
+      if(error||!data?.ok){
+        console.error('Falha ao salvar preferências:',error||data);
+        alert('A preferência foi salva neste dispositivo, mas não foi possível sincronizar com o servidor.');
+      }
     }
 
     const legalTexts={
@@ -9382,24 +9384,30 @@ body,
     async function toggleVaccineActive(id,active){
       if(!(await ensureAdmin())){alert('Acesso administrativo necessário.');await loadSystemConfigurationFromSupabase();buildAdminVaccines();return}
       const input=document.querySelector(`#adminVaccineList input`);
-      const {error}=await supabaseClient.from('vaccine_catalog').update({active,updated_at:new Date().toISOString()}).eq('code',id);
-      if(error){console.error(error);alert('Não foi possível alterar a vacina no servidor.');await loadSystemConfigurationFromSupabase();buildAdminVaccines();return}
+      const {data,error}=await supabaseClient.rpc('admin_set_vaccine_active_safe',{p_code:id,p_active:active});
+      if(error||!data?.ok){console.error(error||data);alert('Não foi possível alterar a vacina no servidor.');await loadSystemConfigurationFromSupabase();buildAdminVaccines();return}
       await loadSystemConfigurationFromSupabase();buildAdminVaccines();buildHome();
     }
     document.getElementById('holidayForm').addEventListener('submit',async e=>{
       e.preventDefault();
       if(!(await ensureAdmin())){alert('Acesso administrativo necessário.');return}
       const date=document.getElementById('holidayDate').value,name=document.getElementById('holidayName').value.trim(),dateType=document.getElementById('holidayType').value,scope=document.getElementById('holidayScope').value,notes=document.getElementById('holidayNotes').value.trim();if(!date||!name)return;
-      const {error}=await supabaseClient.from('holidays').upsert({holiday_date:date,name,active:true,date_type:dateType,scope,notes:notes||null,created_by:currentAuthUser.id},{onConflict:'holiday_date'});
-      if(error){console.error(error);alert('Não foi possível salvar o feriado no servidor.');return}
+      const {data,error}=await supabaseClient.rpc('admin_upsert_holiday_safe',{
+        p_holiday_date:date,
+        p_name:name,
+        p_date_type:dateType,
+        p_scope:scope,
+        p_notes:notes||null
+      });
+      if(error||!data?.ok){console.error(error||data);alert('Não foi possível salvar o feriado no servidor.');return}
       e.target.reset();await loadSystemConfigurationFromSupabase();buildHolidayList();buildHome();await buildAuditList();
     });
     function buildHolidayList(){const box=document.getElementById('holidayList');const list=getSpecialDates();if(!list.length){box.innerHTML='<p style="color:#81939f;font-size:12px">Nenhuma data especial cadastrada.</p>';return}const typeLabel={holiday:'Feriado',closure:'Sem atendimento',working_exception:'Atendimento excepcional'},scopeLabel={unit:'UAPS',municipal:'Municipal',state:'Estadual',national:'Nacional'};box.innerHTML='';list.forEach(h=>{const row=document.createElement('div');row.className='holiday-item';const open=h.tipo==='working_exception';row.innerHTML=`<div><strong>${escapeHtml(h.nome)}</strong><span>${formatDateBR(parseDate(h.data))}</span><div class="special-date-meta"><span class="special-date-tag ${open?'open':'closed'}">${escapeHtml(typeLabel[h.tipo]||'Data especial')}</span><span class="special-date-tag">${escapeHtml(scopeLabel[h.escopo]||'UAPS')}</span></div>${h.observacao?`<span style="margin-top:4px">${escapeHtml(h.observacao)}</span>`:''}</div><button class="mini-danger" type="button">Remover</button>`;row.querySelector('button').onclick=()=>removeHoliday(h.data);box.appendChild(row)})}
     async function removeHoliday(date){
       if(!(await ensureAdmin())){alert('Acesso administrativo necessário.');return}
       const item=getSpecialDates().find(h=>h.data===date);
-      const {error}=await supabaseClient.from('holidays').delete().eq('holiday_date',date);
-      if(error){console.error(error);alert('Não foi possível remover o feriado no servidor.');return}
+      const {data,error}=await supabaseClient.rpc('admin_delete_holiday_safe',{p_holiday_date:date});
+      if(error||!data?.ok){console.error(error||data);alert('Não foi possível remover o feriado no servidor.');return}
       await loadSystemConfigurationFromSupabase();buildHolidayList();buildHome();await buildAuditList();
     }
     async function buildAuditList(){
