@@ -6526,6 +6526,15 @@ body,
 <label class="history-unknown-date"><input id="applicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label>
 <span class="field-error" id="applicationDateError">A data da aplicação deve ser igual ou posterior à data prevista da vacina e não pode ser futura. Se você não souber a data, marque “Não sei a data da aplicação”.</span>
 </div>
+<div class="field-group hidden" id="covidProductField">
+<label for="covidProductSelect">Qual vacina contra Covid-19 foi aplicada?</label>
+<select class="input" id="covidProductSelect">
+<option value="">Selecione o imunizante</option>
+<option value="comirnaty">Comirnaty (Pfizer)</option>
+<option value="spikevax">Spikevax (Moderna)</option>
+</select>
+<span class="field-error" id="covidProductError">Selecione o imunizante usado para que o aplicativo monte o esquema correto.</span>
+</div>
 <div class="completion-help">Este registro é informado pelo responsável e não funciona como comprovante oficial. Se você não souber a data, o app registrará apenas que a vacina foi aplicada, sem inventar uma data.</div>
 <label class="confirmation-box">
 <input id="completionConfirm" type="checkbox"/>
@@ -6551,6 +6560,15 @@ body,
 <div class="feature-card"><h3 id="editRecordVaccineName">-</h3><p id="editRecordDose">-</p></div>
 <form class="form" id="editRecordForm" novalidate="" style="max-width:none">
 <div class="field-group"><label for="editApplicationDate">Data real da aplicação</label><input class="input" id="editApplicationDate" type="date"/><label class="history-unknown-date"><input id="editApplicationDateUnknown" type="checkbox"/>Não sei a data da aplicação</label><span class="field-error" id="editApplicationDateError">A data da aplicação deve ser igual ou posterior à data prevista da vacina e não pode ser futura. Se você não souber a data, marque “Não sei a data da aplicação”.</span></div>
+<div class="field-group hidden" id="editCovidProductField">
+<label for="editCovidProductSelect">Imunizante contra Covid-19</label>
+<select class="input" id="editCovidProductSelect">
+<option value="">Selecione o imunizante</option>
+<option value="comirnaty">Comirnaty (Pfizer)</option>
+<option value="spikevax">Spikevax (Moderna)</option>
+</select>
+<span class="field-error" id="editCovidProductError">Selecione o imunizante usado.</span>
+</div>
 <div class="profile-note">Se a data for desconhecida, o histórico continuará mostrando a dose como concluída, mas sem atribuir uma data estimada.</div>
 <button class="primary-btn" id="saveEditRecordButton" type="submit">Salvar correção</button>
 </form>
