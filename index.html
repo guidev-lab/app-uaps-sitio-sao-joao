@@ -8116,9 +8116,20 @@ body,
         // e não tenta validar convites, vínculos ou dados remotos até a conexão voltar.
         if(!navigator.onLine&&restoreOfflineShellFromCache(session.user))return;
 
-        const responsible=await loadResponsibleFromSupabase(session.user);
-        await refreshCurrentUserRole();
-        await loadSystemConfigurationFromSupabase();
+        // Renderização antecipada apenas após o Supabase confirmar o usuário.
+        // Nunca reutilizar cache de outra conta nem antecipar fluxos de convite.
+        const inviteFromUrl=getInviteContextFromUrl();
+        const canPreviewCache=!inviteFromUrl.inviteCode&&!inviteFromUrl.invitedEmail;
+        if(canPreviewCache){
+          restoreOfflineShellFromCache(session.user);
+        }
+
+        // Consultas independentes seguem em paralelo sem alterar as regras de segurança.
+        const [responsible]=await Promise.all([
+          loadResponsibleFromSupabase(session.user),
+          refreshCurrentUserRole(),
+          loadSystemConfigurationFromSupabase()
+        ]);
 
         const inviteContextState=await resolveInviteContextState(session.user);
 
