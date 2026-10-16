@@ -6593,7 +6593,7 @@ body,
 <span aria-hidden="true" class="selector-arrow">›</span>
 </div>
 </button>
-<div class="status-summary" id="statusSummary"><div class="status-summary-copy"><strong id="statusSummaryTitle">Calendário vacinal em dia!</strong><span id="statusSummaryText">Continue acompanhando as próximas doses.</span></div><img id="homeStatusMascot" class="home-status-mascot" src="/assets/ze-gotinha-feliz.webp" alt="Zé Gotinha feliz, fazendo sinal de positivo" width="78" height="104" decoding="async"/></div>
+<div class="status-summary" id="statusSummary"><div class="status-summary-copy"><strong id="statusSummaryTitle">Calendário vacinal em dia!</strong><span id="statusSummaryText">Continue acompanhando as próximas doses.</span></div><img id="homeStatusMascot" class="home-status-mascot" src="/assets/ze-gotinha-feliz.webp?v=2" alt="Zé Gotinha feliz, fazendo sinal de positivo" width="78" height="104" decoding="async"/></div>
 <div class="section-label clean-section-label">Próxima vacina</div>
 <article aria-labelledby="nextVaccineName" class="next-vaccine-card clean-next-vaccine-card">
 <div class="next-card-top">
@@ -10432,7 +10432,7 @@ body,
       const mascot=document.getElementById('homeStatusMascot');
       if(mascot){
         const overdue=late.length>0;
-        const src=overdue?'/assets/ze-gotinha-triste.webp':'/assets/ze-gotinha-feliz.webp';
+        const src=overdue?'/assets/ze-gotinha-triste.webp?v=2':'/assets/ze-gotinha-feliz.webp?v=2';
         if(mascot.getAttribute('src')!==src)mascot.setAttribute('src',src);
         mascot.alt=overdue
           ? 'Zé Gotinha preocupado, fazendo sinal de negativo porque existem vacinas atrasadas'
