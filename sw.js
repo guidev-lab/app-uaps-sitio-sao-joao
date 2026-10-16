@@ -1,4 +1,4 @@
-const CACHE_NAME='vacina-app-shell-v15';
+const CACHE_NAME='vacina-app-shell-v16';
 const APP_SHELL=[
   '/',
   '/index.html',
@@ -52,17 +52,32 @@ self.addEventListener('fetch',event=>{
   // Nunca intercepta Supabase, Google OAuth ou outros domínios externos.
   if(url.origin!==self.location.origin)return;
 
-  // Navegações: rede primeiro, cache como fallback offline.
+  // Navegações: app shell imediatamente quando já existe cache,
+  // atualizando o HTML em segundo plano. Na primeira abertura, usa a rede.
   if(request.mode==='navigate'){
-    event.respondWith(
-      fetch(request)
-        .then(response=>{
-          const copy=response.clone();
-          caches.open(CACHE_NAME).then(cache=>cache.put('/index.html',copy));
+    event.respondWith((async()=>{
+      const cached=await caches.match('/index.html');
+
+      const networkPromise=fetch(request,{cache:'no-store'})
+        .then(async response=>{
+          if(response&&response.ok){
+            const cache=await caches.open(CACHE_NAME);
+            await cache.put('/index.html',response.clone());
+          }
           return response;
-        })
-        .catch(()=>caches.match('/index.html'))
-    );
+        });
+
+      if(cached){
+        event.waitUntil(networkPromise.catch(()=>{}));
+        return cached;
+      }
+
+      try{
+        return await networkPromise;
+      }catch{
+        return caches.match('/index.html');
+      }
+    })());
     return;
   }
 
