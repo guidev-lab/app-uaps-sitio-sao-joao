@@ -6372,6 +6372,37 @@ body,
 #homeScreen #homeProfilePhoto{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 #homeScreen #homeProfilePhoto.hidden,#homeScreen #homeProfileFallback.hidden{display:none!important}
 #homeScreen #homeProfileFallback{font-weight:750;color:#FFFFFF}
+
+/* Menu contextual para avatar — sem ações soltas. */
+#profileScreen .profile-photo-area{position:relative;isolation:isolate}
+#profileScreen .profile-photo-button{cursor:pointer}
+#profileScreen .profile-photo-camera{
+  position:absolute;right:0;bottom:0;
+  width:21px;height:21px;border-radius:50%;
+  background:#0B3B82;color:#FFFFFF;
+  border:2px solid #FFFFFF;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+#profileScreen .profile-photo-menu{
+  position:absolute;z-index:25;right:0;top:calc(100% + 10px);
+  min-width:176px;background:#FFFFFF;border:1px solid #C7D8EA;
+  border-radius:14px;padding:5px;
+  box-shadow:0 14px 32px rgba(11,31,58,.16);
+}
+#profileScreen .profile-photo-menu.hidden{display:none!important}
+#profileScreen .profile-photo-menu-action{
+  display:flex;align-items:center;gap:10px;
+  width:100%;min-height:44px;border:0;border-radius:9px;
+  padding:9px 12px;text-align:left;background:transparent;
+  color:#0B3B82;font:inherit;font-size:13px;font-weight:650;
+  cursor:pointer;
+}
+#profileScreen .profile-photo-menu-action:hover,
+#profileScreen .profile-photo-menu-action:focus-visible{
+  background:#EDF4FC;outline:2px solid transparent;
+}
+#profileScreen .profile-photo-menu-danger{color:#C51F1F}
+#profileScreen .profile-photo-menu-action span:first-child{width:16px;text-align:center;font-size:18px}
 </style>
 </head>
 <body>
@@ -6777,7 +6808,14 @@ body,
 <main class="profile-container">
 <header class="profile-header">
 <div class="profile-header-text"><small>Minha conta</small><h1>Perfil e configurações</h1></div>
-<div class="profile-photo-area"><label class="profile-avatar profile-photo-button" id="profilePhotoButton" for="profilePhotoInput" tabindex="0" role="button" aria-label="Adicionar ou alterar foto do perfil" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('profilePhotoInput').click()}"><span id="profilePageInitial">R</span><img id="profilePhotoPreview" alt="Foto do perfil" class="hidden" /></label><input id="profilePhotoInput" type="file" accept="image/*" class="profile-photo-file-input" onchange="setProfilePhoto(event)" /><label class="profile-photo-link" for="profilePhotoInput">Alterar foto</label><button id="profilePhotoRemove" class="profile-photo-remove hidden" type="button" onclick="removeProfilePhoto()">Remover</button></div>
+<div class="profile-photo-area">
+<button class="profile-avatar profile-photo-button" id="profilePhotoButton" type="button" onclick="toggleProfilePhotoMenu()" aria-label="Opções de foto do perfil" aria-haspopup="true" aria-expanded="false" aria-controls="profilePhotoMenu"><span id="profilePageInitial">R</span><img id="profilePhotoPreview" alt="Foto do perfil" class="hidden" /><span class="profile-photo-camera" aria-hidden="true">✎</span></button>
+<input id="profilePhotoInput" type="file" accept="image/*" class="profile-photo-file-input" onchange="setProfilePhoto(event)" />
+<div id="profilePhotoMenu" class="profile-photo-menu hidden" role="group" aria-label="Opções da foto">
+<label class="profile-photo-menu-action" for="profilePhotoInput" onclick="closeProfilePhotoMenu()"><span aria-hidden="true">▣</span><span>Alterar foto</span></label>
+<button id="profilePhotoRemove" class="profile-photo-menu-action profile-photo-menu-danger hidden" type="button" onclick="removeProfilePhoto();closeProfilePhotoMenu()"><span aria-hidden="true">×</span><span>Remover foto</span></button>
+</div>
+</div>
 </header>
 <div class="profile-card">
 <div class="profile-user-row">
@@ -9343,7 +9381,28 @@ body,
       const id=String(currentAuthUser?.id||localStorage.getItem(ACTIVE_STORAGE_USER_KEY)||'');
       return id?'uaps-profile-photo:'+id:null;
     }
-    function refreshProfilePhoto(){
+    function closeProfilePhotoMenu(){
+      const menu=document.getElementById('profilePhotoMenu');
+      const button=document.getElementById('profilePhotoButton');
+      if(menu)menu.classList.add('hidden');
+      if(button)button.setAttribute('aria-expanded','false');
+    }
+    function toggleProfilePhotoMenu(){
+      const menu=document.getElementById('profilePhotoMenu');
+      const button=document.getElementById('profilePhotoButton');
+      if(!menu||!button)return;
+      const opening=menu.classList.contains('hidden');
+      menu.classList.toggle('hidden',!opening);
+      button.setAttribute('aria-expanded',String(opening));
+    }
+    document.addEventListener('pointerdown',event=>{
+      const area=document.querySelector('#profileScreen .profile-photo-area');
+      if(area&&!area.contains(event.target))closeProfilePhotoMenu();
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape')closeProfilePhotoMenu();
+    });
+        function refreshProfilePhoto(){
       const key=profilePhotoKey();
       const photo=key?localStorage.getItem(key):null;
       const img=document.getElementById('profilePhotoPreview');
@@ -9413,6 +9472,7 @@ body,
           localStorage.setItem(key,encoded);
         }finally{URL.revokeObjectURL(objectUrl)}
         refreshProfilePhoto();
+        closeProfilePhotoMenu();
       }catch(error){
         console.error('Foto do perfil:',error);
         alert(error.message||'Não foi possível adicionar a foto. Tente novamente.');
