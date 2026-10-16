@@ -7159,6 +7159,55 @@ body,
       const v=vaccineSchedule.find(item=>item.id===row.vaccine_code)||{};const mapped=dbStatusToLocal(row);
       return {supabaseRecordId:row.id,vacinaId:row.vaccine_code,vacina:v.nome||row.vaccine_code,dose:v.dose||'',idadeIndicada:v.grupo||'',dataPrevista:row.expected_date||null,dataAplicacao:row.application_date||null,dataAplicacaoDesconhecida:row.application_date_unknown===true,resposta:mapped.resposta,status:mapped.status,relatadaComoRealizada:row.reported_as_completed===true,motivoRevisao:row.review_reason||null,observacoes:row.notes||'',dataRegistro:row.created_at||new Date().toISOString(),dataUltimaEdicao:row.updated_at||null};
     }
+
+    function influenzaAnnualDbToLocal(row){
+      return {
+        supabaseRecordId:row.id,
+        vacinaId:`influenza-annual-${row.season_year}`,
+        vacina:'Influenza',
+        dose:`Dose anual ${row.season_year}`,
+        idadeIndicada:`Temporada ${row.season_year}`,
+        dataPrevista:row.expected_date||null,
+        dataAplicacao:row.application_date||null,
+        dataAplicacaoDesconhecida:row.application_date_unknown===true,
+        resposta:'realizada',
+        status:'concluida',
+        relatadaComoRealizada:true,
+        motivoRevisao:null,
+        observacoes:row.notes||'',
+        dataRegistro:row.created_at||new Date().toISOString(),
+        dataUltimaEdicao:row.updated_at||null,
+        isInfluenzaAnnual:true,
+        seasonYear:Number(row.season_year)
+      };
+    }
+
+    async function saveInfluenzaAnnualRecordToSupabase(child,record,operation='upsert'){
+      const {data,error}=await supabaseClient.rpc('mutate_influenza_annual_record_safe',{
+        p_operation:operation,
+        p_child_id:child.supabaseId||child.id,
+        p_season_year:Number(record.seasonYear),
+        p_application_date:operation==='delete'?null:(record.dataAplicacao||null),
+        p_application_date_unknown:operation==='delete'?false:(record.dataAplicacaoDesconhecida===true),
+        p_notes:operation==='delete'?null:(record.observacoes||null),
+        p_record_id:record.supabaseRecordId||null
+      });
+      if(error)throw error;
+      if(!data?.ok)throw new Error(data?.message||'Operação da dose anual de influenza bloqueada pelo servidor.');
+      return data.data;
+    }
+
+    async function setChildCovidProduct(child,product){
+      const {data,error}=await supabaseClient.rpc('set_child_covid_product_safe',{
+        p_child_id:child.supabaseId||child.id,
+        p_product:product
+      });
+      if(error)throw error;
+      if(!data?.ok)throw new Error(data?.message||'Não foi possível salvar o imunizante contra Covid-19.');
+      child.covidProduct=data.data?.product||product;
+      saveCurrentChild(child);
+      return child.covidProduct;
+    }
     async function saveVaccinationRecordToSupabase(child,record){
       const {data,error}=await supabaseClient.rpc('mutate_vaccination_record_safe',{
         p_operation:'upsert',
@@ -7176,7 +7225,24 @@ body,
       return data.data;
     }
     async function loadVaccinationRecordsForChild(child){
-      const {data,error}=await supabaseClient.from('vaccination_records').select('*').eq('child_id',child.supabaseId||child.id).order('created_at',{ascending:true});if(error)throw error;return (data||[]).map(vaccinationDbToLocal);
+      const childId=child.supabaseId||child.id;
+      const [
+        {data:regular,error:regularError},
+        {data:annual,error:annualError},
+        {data:covidSchedule,error:covidError}
+      ]=await Promise.all([
+        supabaseClient.from('vaccination_records').select('*').eq('child_id',childId).order('created_at',{ascending:true}),
+        supabaseClient.from('influenza_annual_records').select('*').eq('child_id',childId).order('season_year',{ascending:true}),
+        supabaseClient.from('child_covid_schedule').select('child_id,product').eq('child_id',childId).maybeSingle()
+      ]);
+      if(regularError)throw regularError;
+      if(annualError)throw annualError;
+      if(covidError)throw covidError;
+      child.covidProduct=covidSchedule?.product||null;
+      return [
+        ...(regular||[]).map(vaccinationDbToLocal),
+        ...(annual||[]).map(influenzaAnnualDbToLocal)
+      ];
     }
     async function syncVaccinationHistory(child){
       // O servidor é a fonte canônica do histórico compartilhado.
