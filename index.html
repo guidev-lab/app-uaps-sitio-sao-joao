@@ -9038,17 +9038,21 @@ body,
 
     async function loadSystemConfigurationFromSupabase(){
       try{
-        const [{data:catalog,error:catalogError},{data:holidays,error:holidayError}]=await Promise.all([
+        const [{data:catalog,error:catalogError},{data:holidays,error:holidayError},{data:influenzaSeasons,error:influenzaSeasonsError}]=await Promise.all([
           supabaseClient.from('vaccine_catalog').select('code,active,dependency_code,relation_type,min_age_months,min_age_days,max_age_months,max_age_days,max_age_exclusive_months,min_interval_months,min_interval_days,optional_previous_codes,recurrence_rule,clinical_variant,clinical_notes'),
-          supabaseClient.from('holidays').select('holiday_date,name,active,date_type,scope,notes').eq('active',true).order('holiday_date',{ascending:true})
+          supabaseClient.from('holidays').select('holiday_date,name,active,date_type,scope,notes').eq('active',true).order('holiday_date',{ascending:true}),
+          supabaseClient.from('influenza_seasons').select('season_year,start_date,end_date,active,source').eq('active',true).order('season_year',{ascending:true})
         ]);
         if(catalogError)throw catalogError;
         if(holidayError)throw holidayError;
+        if(influenzaSeasonsError)throw influenzaSeasonsError;
         const config={};
         (catalog||[]).forEach(item=>{config[item.code]={ativo:item.active!==false}});
         localStorage.setItem('configCalendarioVacinal',JSON.stringify(config));
         setDependencyRulesFromCatalog(catalog||[]);
-        localStorage.setItem('datasEspeciaisUaps',JSON.stringify((holidays||[]).map(item=>({data:item.holiday_date,nome:item.name,ativo:item.active!==false,tipo:item.date_type||'holiday',escopo:item.scope||'unit',observacao:item.notes||''}))));localStorage.removeItem('feriadosUaps');
+        localStorage.setItem('datasEspeciaisUaps',JSON.stringify((holidays||[]).map(item=>({data:item.holiday_date,nome:item.name,ativo:item.active!==false,tipo:item.date_type||'holiday',escopo:item.scope||'unit',observacao:item.notes||''}))));
+        localStorage.setItem('temporadasInfluenza',JSON.stringify(influenzaSeasons||[]));
+        localStorage.removeItem('feriadosUaps');
       }catch(err){
         console.error('Falha ao carregar configuração do sistema:',err);
         ensureDependencyRulesCache();
