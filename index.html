@@ -8194,6 +8194,29 @@ body,
     let pastVaccines=[];
     function buildVaccineHistory(child){
       const today=startOfDay(new Date());
+      const birth=parseDate(child.dataNascimento);
+      const covidField=document.getElementById('historyCovidProductField');
+      const covidSelect=document.getElementById('historyCovidProductSelect');
+      const covidRelevant=today>=startOfDay(addMonths(birth,6));
+      covidField.classList.toggle('hidden',!covidRelevant);
+
+      if(covidRelevant){
+        const choice=child.covidProduct||child.covidProductHistoryChoice||'';
+        covidSelect.value=choice;
+        if(!choice){
+          pastVaccines=[];
+          document.getElementById('historyChildName').textContent=child.nome;
+          const waitingList=document.getElementById('historyVaccineList');
+          waitingList.innerHTML='<div class="empty-history"><strong>Informe primeiro o imunizante contra Covid-19</strong><p>Essa informação é necessária para o app mostrar corretamente o esquema de 2 ou 3 doses. Se não souber, escolha “Não sei informar”.</p></div>';
+          document.getElementById('historyProgress').textContent='Aguardando informação do imunizante.';
+          document.getElementById('historyContinue').disabled=true;
+          showScreen(vaccineHistoryScreen);
+          return;
+        }
+      }else{
+        covidSelect.value='';
+      }
+
       pastVaccines=getCalendar(child).filter(v=>v.dateObject<today);
       document.getElementById('historyChildName').textContent=child.nome;
       const list=document.getElementById('historyVaccineList');list.innerHTML='';
@@ -8210,6 +8233,17 @@ body,
       });
       checkHistory();showScreen(vaccineHistoryScreen)
     }
+    function onHistoryCovidProductChange(){
+      const child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
+      const select=document.getElementById('historyCovidProductSelect');
+      if(!child||!select)return;
+      const choice=select.value;
+      child.covidProductHistoryChoice=choice||null;
+      child.covidProduct=choice==='comirnaty'||choice==='spikevax'?choice:null;
+      saveCurrentChild(child);
+      buildVaccineHistory(child);
+    }
+
     function onHistoryAnswerChange(vaccineId){
       const selected=document.querySelector(`input[name="history_${vaccineId}"]:checked`);
       const details=document.getElementById(`historyDetails_${vaccineId}`);
