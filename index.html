@@ -9563,23 +9563,35 @@ body,
       let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
       const id=localStorage.getItem('vacinaSelecionada');
       if(!child||!id)return;
+
       const record=(child.historicoInicial||[]).find(i=>i.vacinaId===id);
+      const vaccine=getCalendar(child).find(v=>v.id===id);
       if(!record||record.status!=='concluida')return;
+
       try{
-        const childId=child.supabaseId||child.id;
-        const {data,error}=await supabaseClient.rpc('mutate_vaccination_record_safe',{
-          p_operation:'delete',
-          p_child_id:childId,
-          p_vaccine_code:id,
-          p_expected_date:null,
-          p_application_date:null,
-          p_status:null,
-          p_application_date_unknown:false,
-          p_notes:null,
-          p_record_id:record.supabaseRecordId||null
-        });
-        if(error)throw error;
-        if(!data?.ok)throw new Error(data?.message||'Rollback bloqueado pelo servidor.');
+        if(vaccine?.isInfluenzaAnnual||record.isInfluenzaAnnual){
+          await saveInfluenzaAnnualRecordToSupabase(
+            child,
+            {...record,seasonYear:vaccine?.seasonYear||record.seasonYear},
+            'delete'
+          );
+        }else{
+          const childId=child.supabaseId||child.id;
+          const {data,error}=await supabaseClient.rpc('mutate_vaccination_record_safe',{
+            p_operation:'delete',
+            p_child_id:childId,
+            p_vaccine_code:id,
+            p_expected_date:null,
+            p_application_date:null,
+            p_status:null,
+            p_application_date_unknown:false,
+            p_notes:null,
+            p_record_id:record.supabaseRecordId||null
+          });
+          if(error)throw error;
+          if(!data?.ok)throw new Error(data?.message||'Rollback bloqueado pelo servidor.');
+        }
+
         child.historicoInicial=(child.historicoInicial||[]).filter(item=>item.vacinaId!==id);
         saveCurrentChild(child);
         refreshNotifications(false);
