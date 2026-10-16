@@ -5958,6 +5958,37 @@ body,
 }
 </style>
 
+<style id="block5-login-palette-fix">
+  /* Bloco 5 — corrige o último resíduo do tema oliva no login */
+  #loginScreen{
+    background:#0B3B82!important;
+  }
+  #loginScreen .vacinsus-login{
+    background:
+      radial-gradient(circle at 82% 10%,rgba(143,208,240,.18),transparent 24%),
+      linear-gradient(180deg,#1351B4 0%,#0B3B82 100%)!important;
+  }
+  #loginScreen .vacinsus-zone-base{
+    background:
+      linear-gradient(
+        180deg,
+        rgba(11,59,130,0) 0%,
+        rgba(11,59,130,.90) 20%,
+        #0B3B82 42%,
+        #0B3B82 100%
+      )!important;
+  }
+  #loginScreen .vacinsus-zone-base::before{
+    background:#0B3B82!important;
+  }
+  #loginScreen .vacinsus-support-copy,
+  #loginScreen .vacinsus-terms{
+    color:#DCEBFA!important;
+  }
+  #loginScreen .vacinsus-terms button{
+    color:#FFFFFF!important;
+  }
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
