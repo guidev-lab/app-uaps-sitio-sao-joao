@@ -4,9 +4,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<meta content="#1351B4" name="theme-color"/>
+<meta content="#0B3B82" name="theme-color"/>
 
-<link rel="manifest" id="appManifest"/>
+<link rel="manifest" id="appManifest" href="/manifest.webmanifest"/>
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
@@ -6109,7 +6109,8 @@ body,
   /* Filtros nunca ficam cortados em telas estreitas. */
   #calendarScreen .filters,
   #calendarScreen .filter-row,
-  #calendarScreen .calendar-filters{
+  #calendarScreen .calendar-filters,
+  #calendarScreen .filter-scroll{
     overflow-x:auto!important;
     overscroll-behavior-x:contain;
     scroll-snap-type:x proximity;
@@ -6119,7 +6120,8 @@ body,
 
   #calendarScreen .filters::-webkit-scrollbar,
   #calendarScreen .filter-row::-webkit-scrollbar,
-  #calendarScreen .calendar-filters::-webkit-scrollbar{
+  #calendarScreen .calendar-filters::-webkit-scrollbar,
+  #calendarScreen .filter-scroll::-webkit-scrollbar{
     display:none;
   }
 
