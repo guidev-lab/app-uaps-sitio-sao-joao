@@ -8942,6 +8942,7 @@ body,
           minAgeDays:Number(item.min_age_days||0),
           maxAgeMonths:Number.isInteger(item.max_age_months)?item.max_age_months:null,
           maxAgeDays:Number(item.max_age_days||0),
+          maxAgeExclusiveMonths:Number.isInteger(item.max_age_exclusive_months)?item.max_age_exclusive_months:null,
           minIntervalMonths:Number(item.min_interval_months||0),
           minIntervalDays:Number(item.min_interval_days||0),
           optionalPreviousCodes:Array.isArray(item.optional_previous_codes)?item.optional_previous_codes:[],
@@ -8961,7 +8962,7 @@ body,
     }
     function getDependencyRule(vaccineId){
       ensureDependencyRulesCache();
-      return vaccineDependencyRules[vaccineId]||{dependencyCode:null,relationType:'independent',minAgeMonths:null,minAgeDays:0,maxAgeMonths:null,maxAgeDays:0,minIntervalMonths:0,minIntervalDays:0,optionalPreviousCodes:[],recurrenceRule:'none',clinicalVariant:null,clinicalNotes:''};
+      return vaccineDependencyRules[vaccineId]||{dependencyCode:null,relationType:'independent',minAgeMonths:null,minAgeDays:0,maxAgeMonths:null,maxAgeDays:0,maxAgeExclusiveMonths:null,minIntervalMonths:0,minIntervalDays:0,optionalPreviousCodes:[],recurrenceRule:'none',clinicalVariant:null,clinicalNotes:''};
     }
     function getDependencyChainIds(vaccineId){
       ensureDependencyRulesCache();
@@ -9020,7 +9021,7 @@ body,
     async function loadSystemConfigurationFromSupabase(){
       try{
         const [{data:catalog,error:catalogError},{data:holidays,error:holidayError}]=await Promise.all([
-          supabaseClient.from('vaccine_catalog').select('code,active,dependency_code,relation_type,min_age_months,min_age_days,max_age_months,max_age_days,min_interval_months,min_interval_days,optional_previous_codes,recurrence_rule,clinical_variant,clinical_notes'),
+          supabaseClient.from('vaccine_catalog').select('code,active,dependency_code,relation_type,min_age_months,min_age_days,max_age_months,max_age_days,max_age_exclusive_months,min_interval_months,min_interval_days,optional_previous_codes,recurrence_rule,clinical_variant,clinical_notes'),
           supabaseClient.from('holidays').select('holiday_date,name,active,date_type,scope,notes').eq('active',true).order('holiday_date',{ascending:true})
         ]);
         if(catalogError)throw catalogError;
@@ -9078,9 +9079,11 @@ body,
         }
 
         const info=businessDayInfo(clinicalNominal);
-        const maxValidDate=rule.maxAgeMonths===null
-          ? null
-          : addClinicalInterval(birth,rule.maxAgeMonths,rule.maxAgeDays);
+        const maxValidDate=rule.maxAgeExclusiveMonths!==null
+          ? (()=>{const limit=addMonths(birth,rule.maxAgeExclusiveMonths);limit.setDate(limit.getDate()-1);return limit})()
+          : rule.maxAgeMonths===null
+            ? null
+            : addClinicalInterval(birth,rule.maxAgeMonths,rule.maxAgeDays);
         const completed=!!getCompletedHistoryItem(child,v.id);
         const foraDaJanela=!completed&&maxValidDate&&today>startOfDay(maxValidDate);
 
