@@ -9392,6 +9392,22 @@ body,
 
       document.getElementById('applicationDateUnknown').checked=false;
       document.getElementById('completionConfirm').checked=false;
+
+      const covidField=document.getElementById('covidProductField');
+      const covidSelect=document.getElementById('covidProductSelect');
+      const spikeOption=[...covidSelect.options].find(option=>option.value==='spikevax');
+      const isCovid=['covid1','covid2','covid3'].includes(vaccine.id);
+      covidField.classList.toggle('hidden',!isCovid);
+      if(isCovid){
+        if(spikeOption)spikeOption.disabled=vaccine.id==='covid3';
+        covidSelect.value=vaccine.id==='covid3'
+          ? 'comirnaty'
+          : (child.covidProduct||'');
+      }else{
+        if(spikeOption)spikeOption.disabled=false;
+        covidSelect.value='';
+      }
+
       document.getElementById('completionSuccess').classList.add('hidden');
       checkCompletionForm();
       showScreen(completionScreen);
