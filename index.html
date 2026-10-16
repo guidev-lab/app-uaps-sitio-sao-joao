@@ -5989,6 +5989,163 @@ body,
     color:#FFFFFF!important;
   }
 </style>
+
+<style id="block5-performance-native-v1">
+  :root{
+    --app-safe-top:env(safe-area-inset-top,0px);
+    --app-safe-bottom:env(safe-area-inset-bottom,0px);
+    --app-nav-height:76px;
+    --app-blue:#1351B4;
+    --app-blue-dark:#0B3B82;
+    --app-bg:#F3F8FD;
+  }
+
+  html{
+    background:var(--app-blue-dark);
+    overscroll-behavior-y:contain;
+    -webkit-text-size-adjust:100%;
+  }
+
+  body{
+    min-height:100dvh;
+    background:var(--app-bg);
+    overscroll-behavior-y:contain;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  button,
+  [role="button"],
+  .nav-button,
+  .quick-card,
+  .child-selector,
+  .record-card,
+  .calendar-card,
+  .profile-item,
+  label{
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+
+  input,
+  textarea,
+  select,
+  [data-selectable="true"],
+  .selectable-text{
+    -webkit-user-select:text;
+    user-select:text;
+  }
+
+  button,
+  [role="button"],
+  .nav-button,
+  .quick-card,
+  .child-selector,
+  .record-card,
+  .calendar-card{
+    transition:transform 120ms ease,opacity 120ms ease,background-color 160ms ease,border-color 160ms ease;
+  }
+
+  button:active,
+  [role="button"]:active,
+  .nav-button:active,
+  .quick-card:active,
+  .child-selector:active,
+  .record-card:active,
+  .calendar-card:active{
+    transform:scale(.985);
+  }
+
+  /* Uma única identidade visual entre splash nativo e splash interno. */
+  #splashScreen{
+    background:
+      radial-gradient(circle at 50% 36%,rgba(75,151,226,.28),transparent 42%),
+      linear-gradient(180deg,#1351B4 0%,#0B3B82 100%)!important;
+    transition:opacity 140ms ease!important;
+  }
+
+  #splashScreen .splash-progress{
+    opacity:.46!important;
+  }
+
+  #splashScreen .splash-progress span{
+    animation-duration:420ms!important;
+  }
+
+  /* Evita conteúdo por baixo da status bar e da navegação inferior. */
+  #homeScreen,
+  #calendarScreen,
+  #recordsHistoryScreen,
+  #profileScreen,
+  #childrenScreen,
+  #linkedResponsiblesScreen{
+    padding-top:max(18px,calc(14px + var(--app-safe-top)))!important;
+    padding-bottom:calc(var(--app-nav-height) + 32px + var(--app-safe-bottom))!important;
+  }
+
+  #vaccineDetailScreen,
+  #completionScreen,
+  #whereToVaccinateScreen,
+  #consistencyScreen,
+  #editRecordScreen,
+  #notificationScreen,
+  #adminScreen,
+  #inviteResponsibleScreen{
+    padding-top:max(18px,calc(14px + var(--app-safe-top)))!important;
+    padding-bottom:calc(28px + var(--app-safe-bottom))!important;
+  }
+
+  .bottom-nav{
+    bottom:max(10px,var(--app-safe-bottom))!important;
+  }
+
+  .bottom-nav .nav-button{
+    min-width:48px!important;
+    min-height:48px!important;
+  }
+
+  /* Filtros nunca ficam cortados em telas estreitas. */
+  #calendarScreen .filters,
+  #calendarScreen .filter-row,
+  #calendarScreen .calendar-filters{
+    overflow-x:auto!important;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  #calendarScreen .filters::-webkit-scrollbar,
+  #calendarScreen .filter-row::-webkit-scrollbar,
+  #calendarScreen .calendar-filters::-webkit-scrollbar{
+    display:none;
+  }
+
+  #calendarScreen .filter-btn{
+    flex:0 0 auto!important;
+    min-height:44px!important;
+    scroll-snap-align:start;
+  }
+
+  /* Remove resíduos oliva também durante retorno do OAuth/login. */
+  #loginScreen,
+  #loginScreen .vacinsus-login,
+  #loginScreen .vacinsus-zone-base,
+  #loginScreen .vacinsus-zone-base::before{
+    background-color:#0B3B82!important;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      scroll-behavior:auto!important;
+      animation-duration:.01ms!important;
+      animation-iteration-count:1!important;
+      transition-duration:.01ms!important;
+    }
+  }
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -6707,8 +6864,8 @@ body,
           scope:'/',
           display:'standalone',
           orientation:'portrait-primary',
-          background_color:'#F3F8FD',
-          theme_color:'#1351B4',
+          background_color:'#0B3B82',
+          theme_color:'#0B3B82',
           categories:['health','medical'],
           icons:[
             {src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
@@ -6846,8 +7003,8 @@ body,
     let guardianRevalidationInFlight=false;
 
     const splashStartedAt=performance.now();
-    const SPLASH_MIN_VISIBLE_MS=1200;
-    const SPLASH_EXIT_MS=250;
+    const SPLASH_MIN_VISIBLE_MS=350;
+    const SPLASH_EXIT_MS=140;
     let pendingSplashTarget=null;
     let pendingSplashTimer=null;
 
@@ -10255,7 +10412,6 @@ body,
 
       if('serviceWorker' in navigator){
         const AUTO_UPDATE_INTERVAL_MS=5*60*1000;
-        const RELOAD_GUARD_KEY='vacinaSjSwReloadGuard';
         let refreshing=false;
         let swRegistration=null;
         let updateTimer=null;
@@ -10311,24 +10467,17 @@ body,
             console.error('Falha ao registrar o Service Worker:',error);
           });
 
-        const refreshAfterServiceWorkerChange=()=>{
+        const handleServiceWorkerChange=()=>{
           if(refreshing)return;
-
-          const lastReload=Number(sessionStorage.getItem(RELOAD_GUARD_KEY)||'0');
-          const now=Date.now();
-
-          // Evita ciclos de reload caso o navegador dispare controllerchange repetidamente.
-          if(now-lastReload<10000)return;
-
           refreshing=true;
-          sessionStorage.setItem(RELOAD_GUARD_KEY,String(now));
-
-          // localStorage não é alterado: sessão, criança selecionada,
-          // histórico local e preferências permanecem intactos.
-          window.location.reload();
+          // A nova versão assume o controle sem desmontar a interface atual.
+          // O código atualizado entra naturalmente na próxima abertura do PWA,
+          // evitando splash/reload no meio da navegação.
+          showPwaToast('Aplicativo atualizado. A nova versão será usada na próxima abertura.',2600);
+          setTimeout(()=>{refreshing=false},3000);
         };
 
-        navigator.serviceWorker.addEventListener('controllerchange',refreshAfterServiceWorkerChange);
+        navigator.serviceWorker.addEventListener('controllerchange',handleServiceWorkerChange);
 
         document.addEventListener('visibilitychange',()=>{
           if(document.visibilityState==='visible'){
