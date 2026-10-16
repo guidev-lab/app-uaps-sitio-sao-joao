@@ -6257,6 +6257,11 @@ body,
     column-gap:10px!important;
   }
 }
+
+/* Bloco 5.2: resposta tátil imediata, sem depender da rede. */
+.bottom-nav .nav-button,.detail-back,.child-change-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
+.bottom-nav .nav-button:active,.detail-back:active,.child-change-btn:active{transform:scale(.96)!important;opacity:.78}
+@media(prefers-reduced-motion:reduce){.bottom-nav .nav-button,.detail-back,.child-change-btn{transition:none!important}}
 </style>
 </head>
 <body>
@@ -6598,7 +6603,7 @@ body,
 <section class="screen children-screen hidden" id="childrenScreen">
 <main class="children-container">
 <div class="children-top">
-<button class="detail-back" onclick="goHome()" type="button">‹</button>
+<button class="detail-back" onclick="returnToPreviousScreen(homeScreen)" type="button">‹</button>
 <div class="children-top-text"><small>Perfis vinculados</small><strong>Minhas crianças</strong></div>
 </div>
 <p class="children-intro">Selecione a criança que deseja acompanhar ou cadastre uma nova criança.</p>
@@ -7120,13 +7125,47 @@ body,
     let pendingSplashTarget=null;
     let pendingSplashTimer=null;
 
+    const screenScrollPositions=new Map();
+    const navigationTrail=[];
+    let currentVisibleScreen=null;
+    let isHandlingBrowserBack=false;
+    const tabScreens=new Set(['homeScreen','calendarScreen','recordsHistoryScreen','profileScreen']);
     function applyScreen(screen){
-      [splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,whereToVaccinateScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));
-      if(screen){
-        screen.classList.remove('hidden');
-        window.scrollTo(0,0);
+      if(!screen)return;
+      if(currentVisibleScreen===screen)return;
+      const previous=currentVisibleScreen;
+      if(previous&&previous.id){
+        screenScrollPositions.set(previous.id,window.scrollY||0);
+        if(!isHandlingBrowserBack&&previous!==splashScreen&&previous!==loginScreen){
+          navigationTrail.push(previous.id);
+          if(navigationTrail.length>35)navigationTrail.shift();
+          // O estado da sessão continua em memória: não há navegação de página.
+          history.pushState({appScreen:screen.id},'',location.href);
+        }
       }
+      [splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,whereToVaccinateScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));
+      screen.classList.remove('hidden');
+      currentVisibleScreen=screen;
+      const saved=tabScreens.has(screen.id)?screenScrollPositions.get(screen.id):null;
+      requestAnimationFrame(()=>window.scrollTo({top:saved??0,behavior:'instant'}));
     }
+    function returnToPreviousScreen(fallback=homeScreen){
+      const lastId=navigationTrail.pop();
+      const previous=lastId&&document.getElementById(lastId);
+      const target=previous&&previous!==loginScreen&&previous!==splashScreen?previous:fallback;
+      isHandlingBrowserBack=true;
+      try{
+        if(target===homeScreen)buildHome();
+        else if(target===calendarScreen)buildCalendarPage();
+        else if(target===profileScreen)buildProfilePage();
+        applyScreen(target);
+      }finally{isHandlingBrowserBack=false}
+    }
+    window.addEventListener('popstate',()=>{
+      // O botão voltar nativo restaura a tela anterior sem reiniciar OAuth ou o app.
+      if(!currentVisibleScreen||currentVisibleScreen===loginScreen||currentVisibleScreen===splashScreen)return;
+      returnToPreviousScreen(homeScreen);
+    });
 
     function showScreen(screen){
       const splashVisible=splashScreen&&!splashScreen.classList.contains('hidden');
@@ -8631,14 +8670,11 @@ body,
       const first=document.querySelector('.filter-btn[data-filter="all"]');
       if(first)first.classList.add('active');
 
-      try{
-        await refreshSharedChildData();
-      }catch(err){
-        console.error('Falha ao atualizar dados compartilhados do calendário:',err);
-      }
-
       buildCalendarPage();
       showScreen(calendarScreen);
+      refreshSharedChildData().then(()=>{
+        if(currentVisibleScreen===calendarScreen)buildCalendarPage();
+      }).catch(err=>console.error('Falha ao atualizar dados compartilhados do calendário:',err));
     }
     async function openLateVaccines(){
       calendarFilter='late';
@@ -8646,14 +8682,11 @@ body,
       const btn=[...document.querySelectorAll('.filter-btn')].find(b=>b.textContent.trim()==='Atrasadas');
       if(btn)btn.classList.add('active');
 
-      try{
-        await refreshSharedChildData();
-      }catch(err){
-        console.error('Falha ao atualizar dados compartilhados do calendário:',err);
-      }
-
       buildCalendarPage();
       showScreen(calendarScreen);
+      refreshSharedChildData().then(()=>{
+        if(currentVisibleScreen===calendarScreen)buildCalendarPage();
+      }).catch(err=>console.error('Falha ao atualizar dados compartilhados do calendário:',err));
     }
 
     function openWhereToVaccinate(section='vaccination'){
@@ -10374,9 +10407,9 @@ body,
     function goHome(){refreshNotifications(false);buildHome();showScreen(homeScreen)}
     async function openProfile(){
       refreshNotifications(false);
-      await refreshCurrentUserRole();
       buildProfilePage();
       showScreen(profileScreen);
+      refreshCurrentUserRole().then(()=>{if(currentVisibleScreen===profileScreen)buildProfilePage()}).catch(error=>console.error('Falha ao atualizar permissão:',error));
     }
 
     // Segurança adicional no detalhe: mostra dependência pendente antes de concluir.
