@@ -9142,52 +9142,109 @@ body,
         .filter(Boolean)
         .sort((a,b)=>b-a)[0]||null;
     }
+    function getInfluenzaSeasons(){
+      try{return JSON.parse(localStorage.getItem('temporadasInfluenza')||'[]')||[]}catch{return []}
+    }
+    function hasPriorInfluenzaHistoryForSeason(child,season){
+      const start=parseDate(season.start_date);
+      return (child?.historicoInicial||[]).some(item=>{
+        if(item.status!=='concluida')return false;
+        if(item.isInfluenzaAnnual){
+          return Number(item.seasonYear)<Number(season.season_year);
+        }
+        if(!['influenza1','influenza2'].includes(item.vacinaId))return false;
+        if(item.dataAplicacao&&!item.dataAplicacaoDesconhecida){
+          return parseDate(item.dataAplicacao)<start;
+        }
+        const registered=item.dataRegistro?new Date(item.dataRegistro):null;
+        return registered&&!Number.isNaN(registered.getTime())&&startOfDay(registered)<start;
+      });
+    }
+    function getInfluenzaAnnualCalendarItems(child){
+      const birth=parseDate(child.dataNascimento);
+      const seasons=getInfluenzaSeasons();
+      return seasons
+        .filter(season=>season?.active!==false&&season?.start_date)
+        .filter(season=>{
+          const start=parseDate(season.start_date);
+          return start>=addMonths(birth,6)&&start<addYears(birth,6)&&hasPriorInfluenzaHistoryForSeason(child,season);
+        })
+        .map(season=>{
+          const start=parseDate(season.start_date);
+          const info=businessDayInfo(start);
+          return {
+            id:`influenza-annual-${season.season_year}`,
+            nome:'Influenza',
+            idadeMeses:null,
+            dose:`Dose anual ${season.season_year}`,
+            grupo:`Temporada ${season.season_year}`,
+            tipo:'Dose anual',
+            dataOriginal:formatDateInput(start),
+            dataClinicaBase:formatDateInput(start),
+            dataPrevista:formatDateInput(info.adjusted),
+            dateObject:info.adjusted,
+            ajustadaPorDiaUtil:info.shifted,
+            motivoAjuste:info.reason,
+            maxValidDate:null,
+            foraDaJanela:false,
+            clinicalNotes:'Dose anual de influenza para criança que já possui histórico vacinal em temporada anterior.',
+            isInfluenzaAnnual:true,
+            seasonYear:Number(season.season_year)
+          };
+        });
+    }
     function getCalendar(child){
       const birth=parseDate(child.dataNascimento);
       const today=startOfDay(new Date());
-      return vaccineSchedule.filter(v=>vaccineIsActive(v.id)).map(v=>{
-        const rule=getDependencyRule(v.id);
-        const originalNominal=addMonths(birth,v.idadeMeses);
-        let clinicalNominal=new Date(originalNominal);
+      const base=vaccineSchedule
+        .filter(v=>vaccineIsActive(v.id))
+        .filter(v=>v.id!=='covid3'||child?.covidProduct==='comirnaty')
+        .map(v=>{
+          const rule=getDependencyRule(v.id);
+          const originalNominal=addMonths(birth,v.idadeMeses);
+          let clinicalNominal=new Date(originalNominal);
 
-        if((rule.minIntervalMonths||rule.minIntervalDays)&&rule.dependencyCode){
-          const previousDate=getKnownCompletedDate(child,rule.dependencyCode);
-          if(previousDate){
-            const candidate=addClinicalInterval(previousDate,rule.minIntervalMonths,rule.minIntervalDays);
-            if(candidate>clinicalNominal)clinicalNominal=candidate;
+          if((rule.minIntervalMonths||rule.minIntervalDays)&&rule.dependencyCode){
+            const previousDate=getKnownCompletedDate(child,rule.dependencyCode);
+            if(previousDate){
+              const candidate=addClinicalInterval(previousDate,rule.minIntervalMonths,rule.minIntervalDays);
+              if(candidate>clinicalNominal)clinicalNominal=candidate;
+            }
           }
-        }
 
-        if((rule.minIntervalMonths||rule.minIntervalDays)&&rule.optionalPreviousCodes?.length){
-          const previousDate=getLatestKnownCompletedDate(child,rule.optionalPreviousCodes);
-          if(previousDate){
-            const candidate=addClinicalInterval(previousDate,rule.minIntervalMonths,rule.minIntervalDays);
-            if(candidate>clinicalNominal)clinicalNominal=candidate;
+          if((rule.minIntervalMonths||rule.minIntervalDays)&&rule.optionalPreviousCodes?.length){
+            const previousDate=getLatestKnownCompletedDate(child,rule.optionalPreviousCodes);
+            if(previousDate){
+              const candidate=addClinicalInterval(previousDate,rule.minIntervalMonths,rule.minIntervalDays);
+              if(candidate>clinicalNominal)clinicalNominal=candidate;
+            }
           }
-        }
 
-        const info=businessDayInfo(clinicalNominal);
-        const maxValidDate=rule.maxAgeExclusiveMonths!==null
-          ? (()=>{const limit=addMonths(birth,rule.maxAgeExclusiveMonths);limit.setDate(limit.getDate()-1);return limit})()
-          : rule.maxAgeMonths===null
-            ? null
-            : addClinicalInterval(birth,rule.maxAgeMonths,rule.maxAgeDays);
-        const completed=!!getCompletedHistoryItem(child,v.id);
-        const foraDaJanela=!completed&&maxValidDate&&today>startOfDay(maxValidDate);
+          const info=businessDayInfo(clinicalNominal);
+          const maxValidDate=rule.maxAgeExclusiveMonths!==null
+            ? (()=>{const limit=addMonths(birth,rule.maxAgeExclusiveMonths);limit.setDate(limit.getDate()-1);return limit})()
+            : rule.maxAgeMonths===null
+              ? null
+              : addClinicalInterval(birth,rule.maxAgeMonths,rule.maxAgeDays);
+          const completed=!!getCompletedHistoryItem(child,v.id);
+          const foraDaJanela=!completed&&maxValidDate&&today>startOfDay(maxValidDate);
 
-        return {
-          ...v,
-          dataOriginal:formatDateInput(originalNominal),
-          dataClinicaBase:formatDateInput(clinicalNominal),
-          dataPrevista:formatDateInput(info.adjusted),
-          dateObject:info.adjusted,
-          ajustadaPorDiaUtil:info.shifted,
-          motivoAjuste:info.reason,
-          maxValidDate,
-          foraDaJanela,
-          clinicalNotes:rule.clinicalNotes||''
-        };
-      })
+          return {
+            ...v,
+            dataOriginal:formatDateInput(originalNominal),
+            dataClinicaBase:formatDateInput(clinicalNominal),
+            dataPrevista:formatDateInput(info.adjusted),
+            dateObject:info.adjusted,
+            ajustadaPorDiaUtil:info.shifted,
+            motivoAjuste:info.reason,
+            maxValidDate,
+            foraDaJanela,
+            clinicalNotes:rule.clinicalNotes||''
+          };
+        });
+
+      return [...base,...getInfluenzaAnnualCalendarItems(child)]
+        .sort((a,b)=>a.dateObject-b.dateObject||String(a.id).localeCompare(String(b.id)));
     }
 
     function getCompletedIds(child){return new Set((child.historicoInicial||[]).filter(item=>item.status==='concluida').map(item=>item.vacinaId))}
