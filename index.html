@@ -7361,6 +7361,113 @@ body,
     }
 
     const PENDING_INVITE_CONTEXT_KEY='guardianInviteContext';
+    const PENDING_PUSH_CONTEXT_KEY='pushNavigationContext';
+
+    function getPushNavigationContextFromUrl(){
+      const params=new URLSearchParams(window.location.search);
+      const fromUrl={
+        notification:String(params.get('notification')||'').trim(),
+        open:String(params.get('open')||'').trim(),
+        childId:String(params.get('child')||'').trim(),
+        vaccineCode:String(params.get('vaccine')||'').trim()
+      };
+
+      if(fromUrl.notification||fromUrl.open||fromUrl.childId||fromUrl.vaccineCode){
+        sessionStorage.setItem(PENDING_PUSH_CONTEXT_KEY,JSON.stringify(fromUrl));
+        return fromUrl;
+      }
+
+      try{
+        const stored=JSON.parse(sessionStorage.getItem(PENDING_PUSH_CONTEXT_KEY)||'null');
+        if(stored&&(stored.notification||stored.open||stored.childId||stored.vaccineCode)){
+          return {
+            notification:String(stored.notification||'').trim(),
+            open:String(stored.open||'').trim(),
+            childId:String(stored.childId||'').trim(),
+            vaccineCode:String(stored.vaccineCode||'').trim()
+          };
+        }
+      }catch{}
+
+      return {notification:'',open:'',childId:'',vaccineCode:''};
+    }
+
+    function clearPushNavigationContext(){
+      sessionStorage.removeItem(PENDING_PUSH_CONTEXT_KEY);
+      const url=new URL(window.location.href);
+      url.searchParams.delete('notification');
+      url.searchParams.delete('open');
+      url.searchParams.delete('child');
+      url.searchParams.delete('vaccine');
+      history.replaceState({},document.title,url.pathname+url.search+url.hash);
+    }
+
+    function routePushNavigation(children=[]){
+      const ctx=getPushNavigationContextFromUrl();
+      if(!ctx.notification&&!ctx.open&&!ctx.childId&&!ctx.vaccineCode)return false;
+
+      const list=Array.isArray(children)&&children.length
+        ? children
+        : (JSON.parse(localStorage.getItem('criancas')||'[]')||[]);
+
+      const targetChild=ctx.childId
+        ? list.find(child=>String(child?.supabaseId||child?.id||'')===ctx.childId)
+        : null;
+
+      if(ctx.childId&&!targetChild){
+        console.warn('Contexto de push ignorado: criança não está acessível para esta conta.',ctx.childId);
+        clearPushNavigationContext();
+        if(list.length){
+          const fallback=list[0];
+          localStorage.setItem('criancaAtual',JSON.stringify(fallback));
+          buildHome();
+          showScreen(homeScreen);
+        }
+        return true;
+      }
+
+      if(targetChild){
+        localStorage.setItem('criancaAtual',JSON.stringify(targetChild));
+      }
+
+      if(ctx.open==='responsibles'){
+        clearPushNavigationContext();
+        openLinkedResponsibles();
+        return true;
+      }
+
+      if(ctx.vaccineCode){
+        const selected=targetChild||JSON.parse(localStorage.getItem('criancaAtual')||'null');
+        const vaccine=selected
+          ? (getCalendar(selected).find(item=>String(item.id)===ctx.vaccineCode)
+            ||vaccineSchedule.find(item=>String(item.id)===ctx.vaccineCode))
+          : null;
+
+        clearPushNavigationContext();
+
+        if(selected&&vaccine){
+          buildHome();
+          openVaccineDetail(vaccine.id);
+          return true;
+        }
+
+        console.warn('Contexto de push ignorado: vacina não encontrada ou indisponível.',ctx.vaccineCode);
+        if(selected){
+          buildHome();
+          showScreen(homeScreen);
+        }
+        return true;
+      }
+
+      clearPushNavigationContext();
+      if(targetChild){
+        buildHome();
+        showScreen(homeScreen);
+        return true;
+      }
+
+      return false;
+    }
 
     function getInviteContextFromUrl(){
       const params=new URLSearchParams(window.location.search);
@@ -7649,6 +7756,7 @@ body,
           refreshNotifications(false);
           buildHome();
           syncExistingPushSubscription();
+          if(routePushNavigation(children))return;
           showScreen(homeScreen);
           return;
         }
@@ -7662,6 +7770,7 @@ body,
               children=await loadChildrenFromSupabase();
               if(inviteResult.accepted>0&&children.length){
                 buildHome();
+                if(routePushNavigation(children))return;
                 showScreen(homeScreen);
                 return;
               }
@@ -7727,12 +7836,21 @@ body,
       if(location.protocol==='file:'){alert('Para testar o login Google, abra o app por http://localhost ou por uma URL publicada, como a Vercel.');return}
 
       const ctx=getInviteContextFromUrl();
+      const pushCtx=getPushNavigationContextFromUrl();
       const redirectUrl=new URL('https://app-uaps-sitio-sao-joao.vercel.app');
 
       if(ctx.inviteCode&&ctx.invitedEmail){
         redirectUrl.searchParams.set('invite',ctx.inviteCode);
         redirectUrl.searchParams.set('email',ctx.invitedEmail);
         sessionStorage.setItem(PENDING_INVITE_CONTEXT_KEY,JSON.stringify(ctx));
+      }
+
+      if(pushCtx.notification)redirectUrl.searchParams.set('notification',pushCtx.notification);
+      if(pushCtx.open)redirectUrl.searchParams.set('open',pushCtx.open);
+      if(pushCtx.childId)redirectUrl.searchParams.set('child',pushCtx.childId);
+      if(pushCtx.vaccineCode)redirectUrl.searchParams.set('vaccine',pushCtx.vaccineCode);
+      if(pushCtx.notification||pushCtx.open||pushCtx.childId||pushCtx.vaccineCode){
+        sessionStorage.setItem(PENDING_PUSH_CONTEXT_KEY,JSON.stringify(pushCtx));
       }
 
       const queryParams={
