@@ -6147,6 +6147,65 @@ body,
       transition-duration:.01ms!important;
     }
   }
+
+/* Ajuste de contraste: aviso de doses atrasadas na Home.
+   Preserva a identidade azul e usa o vermelho somente no aviso existente. */
+#homeScreen .late-box:not(.hidden){
+  background:#FFF5F3!important;
+  background-image:none!important;
+  border:1px solid #F0C1BC!important;
+  border-left:4px solid #FF2C2C!important;
+  border-radius:16px!important;
+  padding:16px!important;
+  color:#0B1F3A!important;
+  box-shadow:0 6px 18px rgba(11,59,130,.06)!important;
+}
+#homeScreen .late-box .late-action-copy strong{
+  color:#0B1F3A!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+}
+#homeScreen .late-box .late-action-copy span{
+  color:#44536A!important;
+  opacity:1!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+#homeScreen .late-box .late-action-buttons{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+#homeScreen .late-box .late-action-buttons button{
+  min-width:0!important;
+  min-height:46px!important;
+  padding:10px 12px!important;
+  border-radius:12px!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  line-height:1.25!important;
+  box-shadow:none!important;
+  opacity:1!important;
+}
+#homeScreen .late-box .late-action-buttons button:first-child{
+  background:#0B3B82!important;
+  color:#FFFFFF!important;
+  border:1px solid #0B3B82!important;
+}
+#homeScreen .late-box .late-action-buttons button:last-child{
+  background:#FFFFFF!important;
+  color:#0B3B82!important;
+  border:1px solid #0B3B82!important;
+}
+#homeScreen .late-box .late-action-buttons button:focus-visible{
+  outline:3px solid #FF2C2C!important;
+  outline-offset:2px!important;
+}
+@media(max-width:380px){
+  #homeScreen .late-box .late-action-buttons{grid-template-columns:1fr!important}
+}
+
 </style>
 </head>
 <body>
