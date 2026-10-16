@@ -6262,6 +6262,60 @@ body,
 .bottom-nav .nav-button,.detail-back,.child-change-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
 .bottom-nav .nav-button:active,.detail-back:active,.child-change-btn:active{transform:scale(.96)!important;opacity:.78}
 @media(prefers-reduced-motion:reduce){.bottom-nav .nav-button,.detail-back,.child-change-btn{transition:none!important}}
+
+/* BLOCO 5.3 — tokens finais e consistência visual (sem alterar estados existentes). */
+:root{
+  --uaps-primary:#0B3B82;
+  --uaps-primary-bright:#1351B4;
+  --uaps-text:#0B1F3A;
+  --uaps-muted:#44536A;
+  --uaps-border:#C7D8EA;
+  --uaps-surface:#FFFFFF;
+  --uaps-danger:#FF2C2C;
+  --uaps-radius-card:18px;
+  --uaps-radius-control:12px;
+  --uaps-focus-ring:3px solid #1351B4;
+}
+#homeScreen .quick-card,
+#profileScreen .profile-card,
+#calendarScreen .calendar-card,
+#recordsHistoryScreen .record-card{
+  border-radius:var(--uaps-radius-card)!important;
+}
+#calendarScreen .calendar-header h1,
+#profileScreen .profile-header-text h1,
+#recordsHistoryScreen .records-history-header h1{
+  color:var(--uaps-text)!important;
+  line-height:1.2!important;
+  letter-spacing:-.02em;
+}
+#calendarScreen .calendar-header p,
+#recordsHistoryScreen .records-history-header p{
+  color:var(--uaps-muted)!important;
+  line-height:1.5!important;
+}
+#homeScreen :is(button,a):focus-visible,
+#calendarScreen :is(button,a):focus-visible,
+#recordsHistoryScreen :is(button,a):focus-visible,
+#profileScreen :is(button,a):focus-visible,
+#childrenScreen :is(button,a):focus-visible{
+  outline:var(--uaps-focus-ring)!important;
+  outline-offset:3px!important;
+}
+#calendarScreen .filter-btn,
+#homeScreen .quick-card,
+#profileScreen .profile-card button{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+@media(prefers-reduced-motion:reduce){
+  #homeScreen .quick-card,
+  #calendarScreen .filter-btn,
+  #profileScreen .profile-card button{
+    transition:none!important;
+    animation:none!important;
+  }
+}
 </style>
 </head>
 <body>
