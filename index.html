@@ -6174,6 +6174,7 @@ body,
 <option value="comirnaty">Comirnaty (Pfizer)</option>
 <option value="spikevax">Spikevax (Moderna)</option>
 <option value="unknown">Não sei informar</option>
+<option value="none">Ainda não recebeu vacina contra Covid-19</option>
 </select>
 <span class="completion-help">Essa informação define se o esquema de rotina possui 2 ou 3 doses. Se não souber, o app mantém o registro para revisão sem inventar o produto.</span>
 </div>
@@ -9270,9 +9271,12 @@ body,
     function getCalendar(child){
       const birth=parseDate(child.dataNascimento);
       const today=startOfDay(new Date());
+      const annualItems=getInfluenzaAnnualCalendarItems(child);
+      const annualReplacesPrimarySecond=annualItems.some(item=>startOfDay(item.dateObject)<=today);
       const base=vaccineSchedule
         .filter(v=>vaccineIsActive(v.id))
         .filter(v=>v.id!=='covid3'||child?.covidProduct==='comirnaty')
+        .filter(v=>!(v.id==='influenza2'&&annualReplacesPrimarySecond&&!getCompletedHistoryItem(child,'influenza2')))
         .map(v=>{
           const rule=getDependencyRule(v.id);
           const originalNominal=addMonths(birth,v.idadeMeses);
@@ -9317,7 +9321,7 @@ body,
           };
         });
 
-      return [...base,...getInfluenzaAnnualCalendarItems(child)]
+      return [...base,...annualItems]
         .sort((a,b)=>a.dateObject-b.dateObject||String(a.id).localeCompare(String(b.id)));
     }
 
