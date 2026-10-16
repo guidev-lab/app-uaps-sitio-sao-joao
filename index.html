@@ -6431,6 +6431,19 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
  #profileScreen .profile-photo-area{flex:0 0 64px}
  #profileScreen .profile-photo-button{width:64px!important;height:64px!important;min-height:64px!important}
 }
+
+/* Admin: restaura legibilidade no tema claro e agrupa o calendário. */
+#adminScreen .admin-list{display:flex;flex-direction:column;gap:20px}
+#adminScreen .admin-age-group{min-width:0;display:flex;flex-direction:column;gap:8px}
+#adminScreen .admin-age-heading{margin:4px 2px 3px;color:#0B3B82!important;font-size:14px;font-weight:800;letter-spacing:.015em}
+#adminScreen .admin-vaccine{background:#FFF!important;border:1px solid #D7E2ED!important;padding:12px 13px!important;border-radius:13px!important;box-shadow:none!important;min-width:0}
+#adminScreen .admin-vaccine-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#adminScreen .admin-vaccine-info{flex:1 1 0;min-width:0}
+#adminScreen .admin-vaccine-top strong{display:block!important;color:#173C59!important;font-size:13px!important;font-weight:700!important;line-height:1.45!important;overflow-wrap:break-word}
+#adminScreen .admin-vaccine-top .switch{flex:0 0 auto}
+#adminScreen .admin-vaccine-top span:not(.slider){color:#49657D!important}
+#adminScreen .feature-card{background:#FFF}
+@media(max-width:390px){#adminScreen .admin-vaccine{padding:11px!important}#adminScreen .admin-vaccine-top strong{font-size:12.5px!important}}
 </style>
 </head>
 <body>
@@ -10581,8 +10594,36 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       showScreen(adminScreen);
     }
     async function buildAdminPage(){buildAdminVaccines();buildHolidayList();await buildAuditList()}
-    function buildAdminVaccines(){const list=document.getElementById('adminVaccineList');const config=getScheduleConfig();list.innerHTML='';vaccineSchedule.forEach(v=>{const item=document.createElement('div');item.className='admin-vaccine';const active=config[v.id]?.ativo!==false;item.innerHTML=`<div class="admin-vaccine-top"><div><strong>${escapeHtml(v.nome)} — ${escapeHtml(v.dose)}</strong><span>${escapeHtml(v.grupo)}</span></div><label class="switch"><input type="checkbox" ${active?'checked':''}><span class="slider"></span></label></div>`;item.querySelector('input').onchange=e=>toggleVaccineActive(v.id,e.target.checked);list.appendChild(item)})}
-    async function toggleVaccineActive(id,active){
+    function buildAdminVaccines(){
+      const list=document.getElementById('adminVaccineList');
+      const config=getScheduleConfig();
+      if(!list)return;
+      list.replaceChildren();
+      const groups=new Map();
+      vaccineSchedule.forEach(v=>{
+        const age=String(v.grupo||'Outras idades');
+        if(!groups.has(age))groups.set(age,[]);
+        groups.get(age).push(v);
+      });
+      groups.forEach((vaccines,age)=>{
+        const section=document.createElement('section');
+        section.className='admin-age-group';
+        const heading=document.createElement('h3');
+        heading.className='admin-age-heading';
+        heading.textContent=age;
+        section.appendChild(heading);
+        vaccines.forEach(v=>{
+          const item=document.createElement('div');
+          item.className='admin-vaccine';
+          const active=config[v.id]?.ativo!==false;
+          item.innerHTML=`<div class="admin-vaccine-top"><div class="admin-vaccine-info"><strong>${escapeHtml(v.nome)} — ${escapeHtml(v.dose)}</strong></div><label class="switch" aria-label="Ativar ou desativar ${escapeHtml(v.nome)}"><input type="checkbox" ${active?'checked':''}><span class="slider"></span></label></div>`;
+          item.querySelector('input').onchange=e=>toggleVaccineActive(v.id,e.target.checked);
+          section.appendChild(item);
+        });
+        list.appendChild(section);
+      });
+    }
+        async function toggleVaccineActive(id,active){
       if(!(await ensureAdmin())){alert('Acesso administrativo necessário.');await loadSystemConfigurationFromSupabase();buildAdminVaccines();return}
       const input=document.querySelector(`#adminVaccineList input`);
       const {data,error}=await supabaseClient.rpc('admin_set_vaccine_active_safe',{p_code:id,p_active:active});
