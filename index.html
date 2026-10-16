@@ -8087,8 +8087,8 @@ body,
       'Rotavírus':{diseases:'Gastroenterites causadas por rotavírus.',notes:'O esquema é realizado nos primeiros meses de vida.'},
       'Meningocócica C':{diseases:'Doenças meningocócicas causadas pelo sorogrupo C.',notes:'Doses aos 3 e 5 meses no Calendário Nacional de Vacinação 2026.'},
       'Meningocócica ACWY':{diseases:'Doenças meningocócicas causadas pelos sorogrupos A, C, W e Y.',notes:'1 dose aos 12 meses no Calendário Nacional de Vacinação 2026.'},
-      'Influenza':{diseases:'Influenza (gripe) e suas complicações.',notes:'A partir de 6 meses, a vacinação é anual. Na primeira vacinação, são 2 doses com 30 dias de intervalo.'},
-      'Covid-19 infantil':{diseases:'Covid-19 e suas possíveis complicações.',notes:'O esquema é organizado conforme as doses previstas para a faixa etária.'},
+      'Influenza':{diseases:'Influenza (gripe) e suas complicações.',notes:'A partir de 6 meses, a vacinação é anual. Na primeira vacinação, são 2 doses com 30 dias de intervalo. As doses anuais após o esquema inicial ainda exigem conferência da campanha vigente na UAPS.'},
+      'Covid-19 infantil':{diseases:'Covid-19 e suas possíveis complicações.',notes:'O calendário exibido usa o esquema Comirnaty de 3 doses. Quando a unidade utilizar Spikevax, o esquema de rotina é de 2 doses; confirme o imunizante disponível na UAPS.'},
       'Febre Amarela':{diseases:'Febre amarela.',notes:'O calendário inclui dose inicial e reforço.'},
       'Tríplice Viral (SCR)':{diseases:'Sarampo, caxumba e rubéola.',notes:'Faz parte do calendário infantil.'},
       'DTP':{diseases:'Difteria, tétano e coqueluche.',notes:'Utilizada nos reforços previstos do calendário.'},
@@ -8160,7 +8160,7 @@ body,
     }
 
     function getAutomaticStatus(date){const today=startOfDay(new Date()),target=startOfDay(date),difference=Math.round((target-today)/86400000);if(difference<0)return {key:'late',label:'Atrasada'};if(difference===0)return {key:'today',label:'Hoje'};if(difference<=7)return {key:'upcoming',label:'Próxima'};return {key:'future',label:'Futura'}}
-    function getVaccineStatus(vaccine,child){const h=(child.historicoInicial||[]).find(i=>i.vacinaId===vaccine.id);if(h?.status==='concluida')return {key:'completed',label:h.dataAplicacaoDesconhecida===true?'Realizada · sem data':'Realizada · informada'};if(h?.status==='pendente_revisao')return {key:'review',label:'Revisar'};if(h?.status==='atrasada')return {key:'late',label:'Atrasada'};return getAutomaticStatus(vaccine.dateObject)}
+    function getVaccineStatus(vaccine,child){const h=(child.historicoInicial||[]).find(i=>i.vacinaId===vaccine.id);if(h?.status==='concluida')return {key:'completed',label:h.dataAplicacaoDesconhecida===true?'Realizada · sem data':'Realizada · informada'};if(h?.status==='pendente_revisao')return {key:'review',label:'Revisar'};if(vaccine?.foraDaJanela)return {key:'review',label:'Fora da janela'};if(h?.status==='atrasada')return {key:'late',label:'Atrasada'};return getAutomaticStatus(vaccine.dateObject)}
 
 
     async function refreshSharedChildData(){
@@ -8937,7 +8937,17 @@ body,
       (catalog||[]).forEach(item=>{
         rules[item.code]={
           dependencyCode:item.dependency_code||null,
-          relationType:item.relation_type||'independent'
+          relationType:item.relation_type||'independent',
+          minAgeMonths:Number.isInteger(item.min_age_months)?item.min_age_months:null,
+          minAgeDays:Number(item.min_age_days||0),
+          maxAgeMonths:Number.isInteger(item.max_age_months)?item.max_age_months:null,
+          maxAgeDays:Number(item.max_age_days||0),
+          minIntervalMonths:Number(item.min_interval_months||0),
+          minIntervalDays:Number(item.min_interval_days||0),
+          optionalPreviousCodes:Array.isArray(item.optional_previous_codes)?item.optional_previous_codes:[],
+          recurrenceRule:item.recurrence_rule||'none',
+          clinicalVariant:item.clinical_variant||null,
+          clinicalNotes:item.clinical_notes||''
         };
       });
       vaccineDependencyRules=rules;
@@ -8951,7 +8961,7 @@ body,
     }
     function getDependencyRule(vaccineId){
       ensureDependencyRulesCache();
-      return vaccineDependencyRules[vaccineId]||{dependencyCode:null,relationType:'independent'};
+      return vaccineDependencyRules[vaccineId]||{dependencyCode:null,relationType:'independent',minAgeMonths:null,minAgeDays:0,maxAgeMonths:null,maxAgeDays:0,minIntervalMonths:0,minIntervalDays:0,optionalPreviousCodes:[],recurrenceRule:'none',clinicalVariant:null,clinicalNotes:''};
     }
     function getDependencyChainIds(vaccineId){
       ensureDependencyRulesCache();
@@ -9010,7 +9020,7 @@ body,
     async function loadSystemConfigurationFromSupabase(){
       try{
         const [{data:catalog,error:catalogError},{data:holidays,error:holidayError}]=await Promise.all([
-          supabaseClient.from('vaccine_catalog').select('code,active,dependency_code,relation_type'),
+          supabaseClient.from('vaccine_catalog').select('code,active,dependency_code,relation_type,min_age_months,min_age_days,max_age_months,max_age_days,min_interval_months,min_interval_days,optional_previous_codes,recurrence_rule,clinical_variant,clinical_notes'),
           supabaseClient.from('holidays').select('holiday_date,name,active,date_type,scope,notes').eq('active',true).order('holiday_date',{ascending:true})
         ]);
         if(catalogError)throw catalogError;
@@ -9025,7 +9035,69 @@ body,
         ensureDependencyRulesCache();
       }
     }
-    function getCalendar(child){const birth=parseDate(child.dataNascimento);return vaccineSchedule.filter(v=>vaccineIsActive(v.id)).map(v=>{const nominal=addMonths(birth,v.idadeMeses);const info=businessDayInfo(nominal);return {...v,dataOriginal:formatDateInput(nominal),dataPrevista:formatDateInput(info.adjusted),dateObject:info.adjusted,ajustadaPorDiaUtil:info.shifted,motivoAjuste:info.reason}})}
+    function addClinicalInterval(date,months=0,days=0){
+      const result=addMonths(date,Number(months||0));
+      result.setDate(result.getDate()+Number(days||0));
+      return result;
+    }
+    function getCompletedHistoryItem(child,vaccineId){
+      return (child?.historicoInicial||[]).find(item=>item.vacinaId===vaccineId&&item.status==='concluida')||null;
+    }
+    function getKnownCompletedDate(child,vaccineId){
+      const item=getCompletedHistoryItem(child,vaccineId);
+      return item?.dataAplicacao&&!item?.dataAplicacaoDesconhecida?parseDate(item.dataAplicacao):null;
+    }
+    function getLatestKnownCompletedDate(child,codes=[]){
+      return (codes||[])
+        .map(code=>getKnownCompletedDate(child,code))
+        .filter(Boolean)
+        .sort((a,b)=>b-a)[0]||null;
+    }
+    function getCalendar(child){
+      const birth=parseDate(child.dataNascimento);
+      const today=startOfDay(new Date());
+      return vaccineSchedule.filter(v=>vaccineIsActive(v.id)).map(v=>{
+        const rule=getDependencyRule(v.id);
+        const originalNominal=addMonths(birth,v.idadeMeses);
+        let clinicalNominal=new Date(originalNominal);
+
+        if((rule.minIntervalMonths||rule.minIntervalDays)&&rule.dependencyCode){
+          const previousDate=getKnownCompletedDate(child,rule.dependencyCode);
+          if(previousDate){
+            const candidate=addClinicalInterval(previousDate,rule.minIntervalMonths,rule.minIntervalDays);
+            if(candidate>clinicalNominal)clinicalNominal=candidate;
+          }
+        }
+
+        if((rule.minIntervalMonths||rule.minIntervalDays)&&rule.optionalPreviousCodes?.length){
+          const previousDate=getLatestKnownCompletedDate(child,rule.optionalPreviousCodes);
+          if(previousDate){
+            const candidate=addClinicalInterval(previousDate,rule.minIntervalMonths,rule.minIntervalDays);
+            if(candidate>clinicalNominal)clinicalNominal=candidate;
+          }
+        }
+
+        const info=businessDayInfo(clinicalNominal);
+        const maxValidDate=rule.maxAgeMonths===null
+          ? null
+          : addClinicalInterval(birth,rule.maxAgeMonths,rule.maxAgeDays);
+        const completed=!!getCompletedHistoryItem(child,v.id);
+        const foraDaJanela=!completed&&maxValidDate&&today>startOfDay(maxValidDate);
+
+        return {
+          ...v,
+          dataOriginal:formatDateInput(originalNominal),
+          dataClinicaBase:formatDateInput(clinicalNominal),
+          dataPrevista:formatDateInput(info.adjusted),
+          dateObject:info.adjusted,
+          ajustadaPorDiaUtil:info.shifted,
+          motivoAjuste:info.reason,
+          maxValidDate,
+          foraDaJanela,
+          clinicalNotes:rule.clinicalNotes||''
+        };
+      })
+    }
 
     function getCompletedIds(child){return new Set((child.historicoInicial||[]).filter(item=>item.status==='concluida').map(item=>item.vacinaId))}
     function getMissingDependencies(vaccineId,child){
@@ -9678,9 +9750,13 @@ body,
         alertBox.innerHTML=`<strong>Esta vacina está atrasada há ${days} dia${days===1?'':'s'}.</strong><br>Procure uma unidade de saúde próxima para regularizar a vacinação.<button class="inline-location-btn" type="button" onclick="openWhereToVaccinate()">Encontrar posto de vacinação</button>`;
       }else if(status.key==='review'){
         alertBox.className='detail-alert review';
-        alertBox.textContent=historyItem?.relatadaComoRealizada===true
-          ?'O responsável informou esta dose como realizada, mas existe uma etapa anterior sem confirmação. Confira o registro.'
-          :'No cadastro inicial foi informado que não há certeza sobre esta dose. Confira a informação quando possível.';
+        if(vaccine.foraDaJanela){
+          alertBox.textContent='A faixa etária permitida para esta dose já terminou. Não registre uma aplicação nova pelo app; procure a equipe da UAPS para avaliar a caderneta e a conduta adequada.';
+        }else{
+          alertBox.textContent=historyItem?.relatadaComoRealizada===true
+            ?'O responsável informou esta dose como realizada, mas existe uma regra clínica ou etapa anterior que precisa ser conferida. Confira o registro.'
+            :'No cadastro inicial foi informado que não há certeza sobre esta dose. Confira a informação quando possível.';
+        }
       }else if(status.key==='completed'){
         alertBox.className='detail-alert completed';
         alertBox.textContent=historyItem?.dataAplicacaoDesconhecida===true
@@ -9701,7 +9777,12 @@ body,
         edit.classList.add('hidden');
 
         const due=isVaccineDue(vaccine);
-        if(!due){
+        if(vaccine.foraDaJanela){
+          complete.disabled=true;
+          complete.textContent='Fora da faixa etária';
+          if(help)help.textContent='Esta dose ultrapassou a janela etária oficial. Procure a UAPS para avaliação.';
+          complete.onclick=null;
+        }else if(!due){
           complete.disabled=true;
           complete.textContent=`Disponível em ${formatDateBR(vaccine.dateObject)}`;
           if(help)help.textContent='Esta vacina ainda não está no período previsto. O registro como realizada será liberado na data indicada.';
