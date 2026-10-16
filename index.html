@@ -8808,8 +8808,29 @@ body,
         document.getElementById('applicationDateError').classList.add('show');
         return;
       }
-      const record={vacinaId:vaccine.id,vacina:vaccine.nome,dose:vaccine.dose,idadeIndicada:vaccine.grupo,dataPrevista:vaccine.dataPrevista,dataAplicacao:applicationDateUnknown?null:applicationDateValue,dataAplicacaoDesconhecida:applicationDateUnknown,resposta:'realizada',status:'concluida',dataRegistro:new Date().toISOString(),responsavel:responsible.nome||'Responsável'};button.disabled=true;
-      try{const saved=vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record));child.historicoInicial=child.historicoInicial||[];const i=child.historicoInicial.findIndex(x=>x.vacinaId===vaccine.id);if(i>=0)child.historicoInicial[i]=saved;else child.historicoInicial.push(saved);saveCurrentChild(child);document.getElementById('completionSuccess').classList.remove('hidden');setTimeout(()=>{buildVaccineDetail(vaccine.id);showScreen(vaccineDetailScreen)},650)}catch(err){console.error(err);button.disabled=false;const message=String(err?.message||'');alert(message.includes('before its expected date')||message.includes('earlier than the expected date')?'Esta vacina só pode ser registrada como realizada a partir da data prevista.':'Não foi possível registrar a vacina no servidor.')}
+      const isCovid=['covid1','covid2','covid3'].includes(vaccine.id);
+      const covidProduct=isCovid?document.getElementById('covidProductSelect').value:'';
+      if(isCovid&&!covidProduct){document.getElementById('covidProductError').classList.add('show');return}
+      if(vaccine.id==='covid3'&&covidProduct!=='comirnaty'){alert('A 3ª dose deste esquema corresponde à Comirnaty (Pfizer). Para Spikevax (Moderna), o esquema de rotina possui 2 doses.');return}
+      const record={vacinaId:vaccine.id,vacina:vaccine.nome,dose:vaccine.dose,idadeIndicada:vaccine.grupo,dataPrevista:vaccine.dataPrevista,dataAplicacao:applicationDateUnknown?null:applicationDateValue,dataAplicacaoDesconhecida:applicationDateUnknown,resposta:'realizada',status:'concluida',dataRegistro:new Date().toISOString(),responsavel:responsible.nome||'Responsável',isInfluenzaAnnual:vaccine.isInfluenzaAnnual===true,seasonYear:vaccine.seasonYear||null};button.disabled=true;
+      try{
+        if(isCovid){await setChildCovidProduct(child,covidProduct);child.covidProduct=covidProduct}
+        const saved=vaccine.isInfluenzaAnnual
+          ?influenzaAnnualDbToLocal(await saveInfluenzaAnnualRecordToSupabase(child,record,'upsert'))
+          :vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record));
+        child.historicoInicial=child.historicoInicial||[];
+        const i=child.historicoInicial.findIndex(x=>x.vacinaId===vaccine.id);
+        if(i>=0)child.historicoInicial[i]=saved;else child.historicoInicial.push(saved);
+        saveCurrentChild(child);
+        document.getElementById('completionSuccess').classList.remove('hidden');
+        setTimeout(()=>{buildVaccineDetail(vaccine.id);showScreen(vaccineDetailScreen)},650)
+      }catch(err){
+        console.error(err);button.disabled=false;
+        const message=String(err?.message||'');
+        if(message.includes('before its expected date')||message.includes('earlier than the expected date'))alert('Esta vacina só pode ser registrada como realizada a partir da data prevista.');
+        else if(message.includes('No prior influenza dose'))alert('A dose anual só é usada após existir vacinação contra influenza em temporada anterior. Confira primeiro o esquema inicial.');
+        else alert('Não foi possível registrar a vacina no servidor.')
+      }
     });
 
 
