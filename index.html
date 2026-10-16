@@ -9199,6 +9199,9 @@ body,
         .map(season=>{
           const start=parseDate(season.start_date);
           const info=businessDayInfo(start);
+          const ageLimit=addYears(birth,6);
+          const maxValidDate=new Date(ageLimit);maxValidDate.setDate(maxValidDate.getDate()-1);
+          const completed=!!getCompletedHistoryItem(child,`influenza-annual-${season.season_year}`);
           return {
             id:`influenza-annual-${season.season_year}`,
             nome:'Influenza',
@@ -9212,8 +9215,8 @@ body,
             dateObject:info.adjusted,
             ajustadaPorDiaUtil:info.shifted,
             motivoAjuste:info.reason,
-            maxValidDate:null,
-            foraDaJanela:false,
+            maxValidDate,
+            foraDaJanela:!completed&&startOfDay(new Date())>startOfDay(maxValidDate),
             clinicalNotes:'Dose anual de influenza para criança que já possui histórico vacinal em temporada anterior.',
             isInfluenzaAnnual:true,
             seasonYear:Number(season.season_year)
