@@ -7025,7 +7025,9 @@ body,
       const {data,error}=await supabaseClient.from('profiles').select('user_id,full_name,email,cpf,phone,address,role,notify_day_before,notify_today,notify_late_weekly,notify_access').eq('user_id',user.id).maybeSingle();
       if(error)throw error;
       if(!data)return null;
-      currentUserRole=data.role||'responsavel';
+      // O papel administrativo nunca é confiado ao campo role do perfil.
+      // A autorização real é resolvida pelo backend diretamente pela allowlist.
+      currentUserRole='responsavel';
       let responsible=profileToResponsible(data,user);
       const local=JSON.parse(localStorage.getItem('responsavel')||'null');
       if(!responsibleIsComplete(responsible)&&local&&local.userId===user.id&&responsibleIsComplete(local)){
@@ -7613,6 +7615,7 @@ body,
         if(!navigator.onLine&&restoreOfflineShellFromCache(session.user))return;
 
         const responsible=await loadResponsibleFromSupabase(session.user);
+        await refreshCurrentUserRole();
         await loadSystemConfigurationFromSupabase();
 
         const inviteContextState=await resolveInviteContextState(session.user);
@@ -8655,15 +8658,11 @@ body,
       }
 
       try{
-        const {data,error}=await supabaseClient
-          .from('profiles')
-          .select('role')
-          .eq('user_id',currentAuthUser.id)
-          .maybeSingle();
+        const {data,error}=await supabaseClient.rpc('get_my_access_role');
 
         if(error)throw error;
 
-        currentUserRole=data?.role==='admin'?'admin':'responsavel';
+        currentUserRole=data==='admin'?'admin':'responsavel';
         syncAdminAccessUI();
 
         if(refreshProfile && !profileScreen.classList.contains('hidden')){
