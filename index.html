@@ -9456,6 +9456,19 @@ body,
       input.max=formatDateInput(new Date());
       input.disabled=unknown.checked;
 
+      const covidField=document.getElementById('editCovidProductField');
+      const covidSelect=document.getElementById('editCovidProductSelect');
+      const spikeOption=[...covidSelect.options].find(option=>option.value==='spikevax');
+      const isCovid=['covid1','covid2','covid3'].includes(vaccine.id);
+      covidField.classList.toggle('hidden',!isCovid);
+      if(isCovid){
+        if(spikeOption)spikeOption.disabled=vaccine.id==='covid3';
+        covidSelect.value=vaccine.id==='covid3'?'comirnaty':(child.covidProduct||'');
+      }else{
+        if(spikeOption)spikeOption.disabled=false;
+        covidSelect.value='';
+      }
+
       validateEditRecord();
       showScreen(editRecordScreen);
     }
