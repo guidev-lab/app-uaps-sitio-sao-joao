@@ -6346,6 +6346,15 @@ body,
   #homeScreen #statusSummary{gap:8px!important}
   #homeScreen #statusSummary .home-status-mascot{width:56px}
 }
+
+/* Foto de perfil: controle acessível e responsivo */
+#profileScreen .profile-photo-area{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}
+#profileScreen .profile-photo-button{width:68px!important;height:68px!important;min-height:68px!important;border:2px solid #C7D8EA!important;border-radius:50%!important;padding:0!important;overflow:hidden;position:relative;cursor:pointer}
+#profileScreen .profile-photo-button img{width:100%;height:100%;object-fit:cover;display:block}
+#profileScreen .profile-photo-button img.hidden{display:none!important}
+#profileScreen .profile-photo-link,#profileScreen .profile-photo-remove{padding:2px 0;background:transparent;border:none;color:#0B3B82;font-size:11px;font-weight:700;cursor:pointer}
+#profileScreen .profile-photo-remove{color:#FF2C2C}
+#profileScreen .profile-photo-button:focus-visible,#profileScreen .profile-photo-link:focus-visible{outline:3px solid #1351B4;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -6751,7 +6760,7 @@ body,
 <main class="profile-container">
 <header class="profile-header">
 <div class="profile-header-text"><small>Minha conta</small><h1>Perfil e configurações</h1></div>
-<div class="profile-avatar" id="profilePageInitial">R</div>
+<div class="profile-photo-area"><button class="profile-avatar profile-photo-button" id="profilePhotoButton" type="button" onclick="document.getElementById('profilePhotoInput').click()" aria-label="Adicionar ou alterar foto do perfil"><span id="profilePageInitial">R</span><img id="profilePhotoPreview" alt="Foto do perfil" class="hidden" /></button><input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="hidden" onchange="setProfilePhoto(event)" /><button class="profile-photo-link" type="button" onclick="document.getElementById('profilePhotoInput').click()">Alterar foto</button><button id="profilePhotoRemove" class="profile-photo-remove hidden" type="button" onclick="removeProfilePhoto()">Remover</button></div>
 </header>
 <div class="profile-card">
 <div class="profile-user-row">
@@ -9311,12 +9320,70 @@ body,
        PERFIL E CONFIGURAÇÕES
     ================================================== */
 
+    // Foto salva apenas no dispositivo, vinculada ao ID da conta autenticada.
+    // Não altera dados de saúde nem expõe um bucket público.
+    function profilePhotoKey(){
+      const id=String(currentAuthUser?.id||localStorage.getItem(ACTIVE_STORAGE_USER_KEY)||'');
+      return id?'uaps-profile-photo:'+id:null;
+    }
+    function refreshProfilePhoto(){
+      const key=profilePhotoKey();
+      const photo=key?localStorage.getItem(key):null;
+      const img=document.getElementById('profilePhotoPreview');
+      const initial=document.getElementById('profilePageInitial');
+      const remove=document.getElementById('profilePhotoRemove');
+      if(!img||!initial)return;
+      if(photo&&photo.startsWith('data:image/')){
+        img.src=photo;
+        img.classList.remove('hidden');
+        initial.classList.add('hidden');
+        remove?.classList.remove('hidden');
+      }else{
+        img.removeAttribute('src');
+        img.classList.add('hidden');
+        initial.classList.remove('hidden');
+        remove?.classList.add('hidden');
+      }
+    }
+    async function setProfilePhoto(event){
+      const input=event.target;
+      const file=input.files?.[0];
+      if(!file)return;
+      try{
+        if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type))throw new Error('Escolha uma imagem JPG, PNG, WebP ou AVIF.');
+        if(file.size>10*1024*1024)throw new Error('Escolha uma imagem de até 10 MB.');
+        const bitmap=await createImageBitmap(file);
+        const size=256;
+        const canvas=document.createElement('canvas');
+        canvas.width=size;canvas.height=size;
+        const ctx=canvas.getContext('2d');
+        if(!ctx)throw new Error('Não foi possível processar a imagem.');
+        const side=Math.min(bitmap.width,bitmap.height);
+        ctx.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,size,size);
+        bitmap.close?.();
+        const encoded=canvas.toDataURL('image/jpeg',.78);
+        const key=profilePhotoKey();
+        if(!key)throw new Error('Entre na sua conta antes de adicionar a foto.');
+        localStorage.setItem(key,encoded);
+        refreshProfilePhoto();
+      }catch(error){
+        console.error('Foto do perfil:',error);
+        alert(error.message||'Não foi possível adicionar a foto.');
+      }finally{input.value=''}
+    }
+    function removeProfilePhoto(){
+      const key=profilePhotoKey();
+      if(key)localStorage.removeItem(key);
+      refreshProfilePhoto();
+    }
+
     function buildProfilePage(){
       const responsible=JSON.parse(localStorage.getItem('responsavel')||'null');
       if(!responsible){showScreen(loginScreen);return}
       document.getElementById('profilePageName').textContent=responsible.nome||'Responsável';
       document.getElementById('profilePageEmail').textContent=responsible.email||'-';
       document.getElementById('profilePageInitial').textContent=(responsible.nome||'R').charAt(0).toUpperCase();
+      refreshProfilePhoto();
       document.getElementById('profileCpf').textContent=responsible.cpf||'-';
       document.getElementById('profilePhone').textContent=responsible.telefone||'-';
       document.getElementById('profileAddress').textContent=responsible.endereco||'-';
