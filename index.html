@@ -10010,7 +10010,13 @@ body,
 
       document.getElementById('detailType').textContent=vaccine.tipo||'Dose';
       document.getElementById('detailDiseases').textContent=information.diseases;
-      document.getElementById('detailNotes').textContent=vaccine.nota||information.notes;
+      const covidProductLabel=child.covidProduct==='comirnaty'?'Comirnaty (Pfizer)':child.covidProduct==='spikevax'?'Spikevax (Moderna)':'';
+      const detailNotes=[
+        vaccine.nota||information.notes,
+        vaccine.clinicalNotes||'',
+        ['covid1','covid2','covid3'].includes(vaccine.id)&&covidProductLabel?`Imunizante registrado para esta criança: ${covidProductLabel}.`:''
+      ].filter(Boolean);
+      document.getElementById('detailNotes').textContent=[...new Set(detailNotes)].join(' ');
 
       const app=document.getElementById('detailApplicationDate');
       if(historyItem?.dataAplicacao)app.textContent=formatDateBR(parseDate(historyItem.dataAplicacao));
