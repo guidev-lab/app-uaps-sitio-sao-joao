@@ -6366,6 +6366,12 @@ body,
 #profileScreen .profile-photo-link{cursor:pointer;display:inline-block}
 #profileScreen .profile-photo-button{display:flex!important;align-items:center;justify-content:center}
 #profileScreen .profile-photo-link:focus-visible{outline:3px solid #1351B4;outline-offset:3px}
+
+/* Foto do responsável compartilhada entre Perfil e Home. */
+#homeScreen #profileInitial{overflow:hidden;position:relative;display:flex!important;align-items:center;justify-content:center;padding:0!important;border-radius:50%!important}
+#homeScreen #homeProfilePhoto{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+#homeScreen #homeProfilePhoto.hidden,#homeScreen #homeProfileFallback.hidden{display:none!important}
+#homeScreen #homeProfileFallback{font-weight:750;color:#FFFFFF}
 </style>
 </head>
 <body>
@@ -6595,7 +6601,7 @@ body,
 <section class="screen home-screen hidden" id="homeScreen">
 <header class="home-header premium-home-header">
 <div class="home-greeting"><small>Olá,</small><h1 id="homeResponsibleName">Responsável</h1></div>
-<button class="profile-circle premium-avatar app-mascot-header" id="profileInitial" onclick="openProfile()" type="button" aria-label="Abrir perfil"><span data-mascot-size="34" data-mascot-context="header"></span></button>
+<button class="profile-circle premium-avatar app-mascot-header" id="profileInitial" onclick="openProfile()" type="button" aria-label="Abrir perfil"><span id="homeProfileFallback" class="home-profile-fallback">R</span><img id="homeProfilePhoto" class="home-profile-photo hidden" alt="Foto do responsável" /></button>
 </header>
 <main class="home-content">
 <button aria-label="Abrir perfil da criança selecionada" class="child-selector clean-child-selector" onclick="openChildren()" type="button">
@@ -9343,6 +9349,22 @@ body,
       const img=document.getElementById('profilePhotoPreview');
       const initial=document.getElementById('profilePageInitial');
       const remove=document.getElementById('profilePhotoRemove');
+      const home=document.getElementById('profileInitial');
+      const homePhoto=document.getElementById('homeProfilePhoto');
+      const homeFallback=document.getElementById('homeProfileFallback');
+      const responsible=JSON.parse(localStorage.getItem('responsavel')||'null');
+      if(homeFallback)homeFallback.textContent=(responsible?.nome||'R').charAt(0).toUpperCase();
+      if(home&&homePhoto&&homeFallback){
+        if(photo&&photo.startsWith('data:image/')){
+          homePhoto.src=photo;
+          homePhoto.classList.remove('hidden');
+          homeFallback.classList.add('hidden');
+        }else{
+          homePhoto.removeAttribute('src');
+          homePhoto.classList.add('hidden');
+          homeFallback.classList.remove('hidden');
+        }
+      }
       if(!img||!initial)return;
       if(photo&&photo.startsWith('data:image/')){
         img.src=photo;
@@ -10500,7 +10522,7 @@ body,
       const responsible=JSON.parse(localStorage.getItem('responsavel')),child=JSON.parse(localStorage.getItem('criancaAtual'));
       if(!responsible||!child)return;
       document.getElementById('homeResponsibleName').textContent=getFirstName(responsible.nome);
-      document.getElementById('profileInitial').textContent=responsible.nome.charAt(0).toUpperCase();
+      refreshProfilePhoto();
       document.getElementById('homeChildName').textContent=child.nome;
 
       const ageText=calculateAgeText(child.dataNascimento);
