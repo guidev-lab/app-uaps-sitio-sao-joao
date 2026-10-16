@@ -8781,12 +8781,18 @@ body,
       const due=isVaccineDue(vaccine);
       const validDate=due&&(unknown||validateApplicationDate(input.value,vaccine?.dateObject));
       fieldState(input,error,validDate);
-      document.getElementById('saveCompletionButton').disabled=!(validDate&&document.getElementById('completionConfirm').checked);
+      const covidSelect=document.getElementById('covidProductSelect');
+      const isCovid=!!vaccine&&['covid1','covid2','covid3'].includes(vaccine.id);
+      const covidValid=!isCovid||!!covidSelect.value;
+      document.getElementById('covidProductField').classList.toggle('hidden',!isCovid);
+      document.getElementById('covidProductError').classList.toggle('show',isCovid&&!covidValid);
+      document.getElementById('saveCompletionButton').disabled=!(validDate&&covidValid&&document.getElementById('completionConfirm').checked);
     }
 
     document.getElementById('applicationDate').addEventListener('input',checkCompletionForm);
     document.getElementById('applicationDateUnknown').addEventListener('change',toggleCompletionUnknownDate);
     document.getElementById('completionConfirm').addEventListener('change',checkCompletionForm);
+    document.getElementById('covidProductSelect').addEventListener('change',checkCompletionForm);
 
     document.getElementById('completionForm').addEventListener('submit',async event=>{
       event.preventDefault();const button=document.getElementById('saveCompletionButton');if(button.disabled)return;const child=JSON.parse(localStorage.getItem('criancaAtual'));const responsible=JSON.parse(localStorage.getItem('responsavel'))||{};const vaccineId=localStorage.getItem('vacinaSelecionada');const vaccine=getCalendar(child).find(v=>v.id===vaccineId);if(!child||!vaccine)return;
