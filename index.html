@@ -9504,7 +9504,60 @@ body,
     document.getElementById('editApplicationDate').addEventListener('input',validateEditRecord);
     document.getElementById('editApplicationDateUnknown').addEventListener('change',toggleEditUnknownDate);
     document.getElementById('editCovidProductSelect').addEventListener('change',validateEditRecord);
-    document.getElementById('editRecordForm').addEventListener('submit',async e=>{e.preventDefault();if(!validateEditRecord())return;let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');const id=localStorage.getItem('vacinaSelecionada');const record=(child.historicoInicial||[]).find(i=>i.vacinaId===id);const vaccine=getCalendar(child).find(v=>v.id===id);if(!record||!vaccine)return;if(!isVaccineDue(vaccine)){alert(`Esta vacina só pode ser registrada como realizada a partir de ${formatDateBR(vaccine.dateObject)}.`);return}const old=record.dataAplicacao;const oldUnknown=record.dataAplicacaoDesconhecida===true;const unknown=document.getElementById('editApplicationDateUnknown').checked;const value=document.getElementById('editApplicationDate').value;if(!unknown&&!validateApplicationDate(value,vaccine.dateObject)){document.getElementById('editApplicationDateError').classList.add('show');return}record.dataAplicacao=unknown?null:value;record.dataAplicacaoDesconhecida=unknown;try{Object.assign(record,vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record)));saveCurrentChild(child);addAudit('Registro de vacina editado',`${record.vacina}: ${oldUnknown?'data desconhecida':(old||'sem data')} → ${unknown?'data desconhecida':record.dataAplicacao}`);buildVaccineDetail(id);showScreen(vaccineDetailScreen)}catch(err){console.error(err);alert(err?.message?.includes('before')?'A data da aplicação não pode ser anterior à data prevista da vacina.':'Não foi possível atualizar o registro no servidor.')}});
+    document.getElementById('editRecordForm').addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!validateEditRecord())return;
+      let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
+      const id=localStorage.getItem('vacinaSelecionada');
+      const record=(child.historicoInicial||[]).find(i=>i.vacinaId===id);
+      const vaccine=getCalendar(child).find(v=>v.id===id);
+      if(!record||!vaccine)return;
+      if(!isVaccineDue(vaccine)){
+        alert(`Esta vacina só pode ser registrada como realizada a partir de ${formatDateBR(vaccine.dateObject)}.`);
+        return;
+      }
+
+      const oldDate=record.dataAplicacao;
+      const oldUnknown=record.dataAplicacaoDesconhecida===true;
+      const unknown=document.getElementById('editApplicationDateUnknown').checked;
+      const value=document.getElementById('editApplicationDate').value;
+      if(!unknown&&!validateApplicationDate(value,vaccine.dateObject)){
+        document.getElementById('editApplicationDateError').classList.add('show');
+        return;
+      }
+
+      const isCovid=['covid1','covid2','covid3'].includes(vaccine.id);
+      const covidProduct=isCovid?document.getElementById('editCovidProductSelect').value:'';
+      if(vaccine.id==='covid3'&&covidProduct!=='comirnaty'){
+        alert('A 3ª dose deste esquema corresponde à Comirnaty (Pfizer).');
+        return;
+      }
+
+      record.dataAplicacao=unknown?null:value;
+      record.dataAplicacaoDesconhecida=unknown;
+      try{
+        if(isCovid){
+          await setChildCovidProduct(child,covidProduct);
+          child.covidProduct=covidProduct;
+        }
+
+        const saved=vaccine.isInfluenzaAnnual
+          ?influenzaAnnualDbToLocal(await saveInfluenzaAnnualRecordToSupabase(child,{...record,isInfluenzaAnnual:true,seasonYear:vaccine.seasonYear},'upsert'))
+          :vaccinationDbToLocal(await saveVaccinationRecordToSupabase(child,record));
+
+        Object.assign(record,saved);
+        saveCurrentChild(child);
+        addAudit('Registro de vacina editado',`${record.vacina}: ${oldUnknown?'data desconhecida':(oldDate||'sem data')} → ${unknown?'data desconhecida':record.dataAplicacao}`);
+        buildVaccineDetail(id);
+        showScreen(vaccineDetailScreen);
+      }catch(err){
+        console.error(err);
+        alert(String(err?.message||'').includes('before')
+          ?'A data da aplicação não pode ser anterior à data prevista da vacina.'
+          :'Não foi possível atualizar o registro no servidor.');
+      }
+    });
+
     async function undoVaccineCompletion(){
       if(!confirm('Deseja desfazer a marcação desta vacina como realizada?'))return;
       let child=JSON.parse(localStorage.getItem('criancaAtual')||'null');
