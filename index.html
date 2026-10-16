@@ -6403,6 +6403,34 @@ body,
 }
 #profileScreen .profile-photo-menu-danger{color:#C51F1F}
 #profileScreen .profile-photo-menu-action span:first-child{width:16px;text-align:center;font-size:18px}
+
+/* Issue #5 photo menu portal: overlay above cards regardless of screen stacking. */
+body #profilePhotoMenu{
+ position:fixed!important;z-index:2147483000!important;
+ width:202px!important;min-width:202px!important;
+ background:#fff!important;border:1px solid #C7D8EA!important;
+ border-radius:14px!important;padding:6px!important;
+ box-shadow:0 12px 34px rgba(11,31,58,.22)!important;
+ display:block;
+}
+body #profilePhotoMenu.hidden{display:none!important}
+body #profilePhotoMenu .profile-photo-menu-action{
+ display:flex;align-items:center;gap:10px;
+ width:100%;min-height:44px;padding:9px 12px;
+ border:none;border-radius:9px;background:transparent;
+ color:#0B3B82;font:inherit;font-size:13px;font-weight:650;
+ cursor:pointer;text-align:left;
+}
+body #profilePhotoMenu .profile-photo-menu-danger{color:#C51F1F}
+body #profilePhotoMenu .profile-photo-menu-action span:first-child{width:16px;text-align:center;font-size:18px}
+body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px solid #1351B4}
+@media(max-width:410px){
+ #profileScreen .profile-header{align-items:flex-start;gap:10px}
+ #profileScreen .profile-header-text{flex:1;min-width:0}
+ #profileScreen .profile-header-text h1{font-size:clamp(21px,6vw,26px);line-height:1.15;overflow-wrap:break-word}
+ #profileScreen .profile-photo-area{flex:0 0 64px}
+ #profileScreen .profile-photo-button{width:64px!important;height:64px!important;min-height:64px!important}
+}
 </style>
 </head>
 <body>
@@ -9381,6 +9409,7 @@ body,
       const id=String(currentAuthUser?.id||localStorage.getItem(ACTIVE_STORAGE_USER_KEY)||'');
       return id?'uaps-profile-photo:'+id:null;
     }
+    // Portaled popover avoids clipping by screen transitions, cards and headers.
     function closeProfilePhotoMenu(){
       const menu=document.getElementById('profilePhotoMenu');
       const button=document.getElementById('profilePhotoButton');
@@ -9392,17 +9421,31 @@ body,
       const button=document.getElementById('profilePhotoButton');
       if(!menu||!button)return;
       const opening=menu.classList.contains('hidden');
+      if(opening){
+        if(menu.parentElement!==document.body)document.body.appendChild(menu);
+        const box=button.getBoundingClientRect();
+        const width=202;
+        const left=Math.max(12,Math.min(window.innerWidth-width-12,box.right-width));
+        const placeAbove=window.innerHeight-box.bottom<155;
+        menu.style.left=left+'px';
+        menu.style.right='auto';
+        menu.style.top=(placeAbove?Math.max(12,box.top-111):box.bottom+10)+'px';
+        menu.style.bottom='auto';
+      }
       menu.classList.toggle('hidden',!opening);
       button.setAttribute('aria-expanded',String(opening));
     }
     document.addEventListener('pointerdown',event=>{
-      const area=document.querySelector('#profileScreen .profile-photo-area');
-      if(area&&!area.contains(event.target))closeProfilePhotoMenu();
+      const menu=document.getElementById('profilePhotoMenu');
+      const button=document.getElementById('profilePhotoButton');
+      if(menu&&!menu.contains(event.target)&&button&&!button.contains(event.target))closeProfilePhotoMenu();
     });
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape')closeProfilePhotoMenu();
     });
-        function refreshProfilePhoto(){
+    window.addEventListener('resize',closeProfilePhotoMenu);
+    window.addEventListener('scroll',closeProfilePhotoMenu,true);
+    function refreshProfilePhoto(){
       const key=profilePhotoKey();
       const photo=key?localStorage.getItem(key):null;
       const img=document.getElementById('profilePhotoPreview');
