@@ -9379,6 +9379,10 @@ body,
       checkHistory();if(document.getElementById('historyContinue').disabled)return;
       const initialHistory=pastVaccines.map(v=>{const selected=document.querySelector(`input[name="history_${v.id}"]:checked`);if(!selected)return null;let status='pendente_revisao';if(selected.value==='realizada')status='concluida';if(selected.value==='nao_realizada')status='atrasada';const realized=selected.value==='realizada'?getHistoryRealizedData(v.id):{date:null,unknown:false};return {vacinaId:v.id,vacina:v.nome,dose:v.dose,idadeIndicada:v.grupo,dataPrevista:v.dataPrevista,resposta:selected.value,status,dataAplicacao:realized.date,dataAplicacaoDesconhecida:realized.unknown,dataRegistro:now,responsavel:responsible.nome||'Responsável'}}).filter(Boolean);
       try{
+        const hasCovidHistory=initialHistory.some(record=>['covid1','covid2','covid3'].includes(record.vacinaId));
+        if(hasCovidHistory&&['comirnaty','spikevax'].includes(child.covidProduct)){
+          await setChildCovidProduct(child,child.covidProduct);
+        }
         if(initialHistory.length>0){
           await saveVaccineHistoryAtomic(child,initialHistory);
           child.historicoInicial=await loadVaccinationRecordsForChild(child);
