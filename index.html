@@ -6167,6 +6167,16 @@ body,
 <div class="history-container">
 <div class="history-child-card"><span>Criança</span><strong id="historyChildName">-</strong></div>
 <div class="history-warning">Não marque uma vacina como realizada se você não tiver certeza. Também é possível selecionar “Não sei informar”.</div>
+<div class="field-group hidden" id="historyCovidProductField">
+<label for="historyCovidProductSelect">Qual imunizante contra Covid-19 consta na caderneta?</label>
+<select class="input" id="historyCovidProductSelect" onchange="onHistoryCovidProductChange()">
+<option value="">Selecione uma opção</option>
+<option value="comirnaty">Comirnaty (Pfizer)</option>
+<option value="spikevax">Spikevax (Moderna)</option>
+<option value="unknown">Não sei informar</option>
+</select>
+<span class="completion-help">Essa informação define se o esquema de rotina possui 2 ou 3 doses. Se não souber, o app mantém o registro para revisão sem inventar o produto.</span>
+</div>
 <div id="historyVaccineList"></div>
 <div class="history-progress" id="historyProgress"></div>
 <button class="primary-btn" disabled="" id="historyContinue" onclick="saveVaccineHistory()" type="button">Continuar</button>
