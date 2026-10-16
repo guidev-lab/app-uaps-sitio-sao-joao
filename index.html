@@ -6316,6 +6316,36 @@ body,
     animation:none!important;
   }
 }
+
+/* Issue #5 — reforço visual de Zé Gotinha no estado vacinal da Home */
+#homeScreen #statusSummary{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-width:0!important;
+}
+#homeScreen #statusSummary .status-summary-copy{
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  flex-direction:column;
+  gap:5px;
+}
+#homeScreen #statusSummary .home-status-mascot{
+  display:block;
+  flex:0 0 auto;
+  width:clamp(56px,18vw,80px);
+  height:auto;
+  max-height:110px;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+}
+#homeScreen #statusSummary .home-status-mascot[hidden]{display:none!important}
+@media(max-width:360px){
+  #homeScreen #statusSummary{gap:8px!important}
+  #homeScreen #statusSummary .home-status-mascot{width:56px}
+}
 </style>
 </head>
 <body>
@@ -6563,7 +6593,7 @@ body,
 <span aria-hidden="true" class="selector-arrow">›</span>
 </div>
 </button>
-<div class="status-summary" id="statusSummary"><strong id="statusSummaryTitle">Calendário vacinal em dia!</strong><span id="statusSummaryText">Continue acompanhando as próximas doses.</span></div>
+<div class="status-summary" id="statusSummary"><div class="status-summary-copy"><strong id="statusSummaryTitle">Calendário vacinal em dia!</strong><span id="statusSummaryText">Continue acompanhando as próximas doses.</span></div><img id="homeStatusMascot" class="home-status-mascot" src="/assets/ze-gotinha-feliz.webp" alt="Zé Gotinha feliz, fazendo sinal de positivo" width="78" height="104" decoding="async"/></div>
 <div class="section-label clean-section-label">Próxima vacina</div>
 <article aria-labelledby="nextVaccineName" class="next-vaccine-card clean-next-vaccine-card">
 <div class="next-card-top">
@@ -10399,6 +10429,16 @@ body,
             lateBox=document.getElementById('lateBox'),
             vaccineBadge=document.getElementById('homeChildVaccineBadge');
 
+      const mascot=document.getElementById('homeStatusMascot');
+      if(mascot){
+        const overdue=late.length>0;
+        const src=overdue?'/assets/ze-gotinha-triste.webp':'/assets/ze-gotinha-feliz.webp';
+        if(mascot.getAttribute('src')!==src)mascot.setAttribute('src',src);
+        mascot.alt=overdue
+          ? 'Zé Gotinha preocupado, fazendo sinal de negativo porque existem vacinas atrasadas'
+          : 'Zé Gotinha feliz, fazendo sinal de positivo';
+        mascot.hidden=issues.length>0&&!overdue;
+      }
       if(issues.length){
         summary.classList.add('warning');
         title.textContent=`${issues.length} registro${issues.length>1?'s':''} para conferir`;
