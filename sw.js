@@ -1,4 +1,4 @@
-const CACHE_NAME='vacina-app-shell-v18';
+const CACHE_NAME='vacina-app-shell-v19';
 const APP_SHELL=[
   '/',
   '/index.html',
@@ -7,6 +7,8 @@ const APP_SHELL=[
   '/icon-512.png',
   '/icon-maskable-512.png',
   '/apple-touch-icon.png',
+  '/assets/ze-gotinha-notification-icon.webp',
+  '/assets/ze-gotinha-notification-badge.png',
   '/app-config.json'
 ];
 
@@ -116,8 +118,8 @@ self.addEventListener('push',event=>{
     const title=payload.title||config.appName||'Aplicativo';
     const options={
     body:payload.body||'',
-    icon:'/icon-192.png',
-    badge:'/icon-192.png',
+    icon:'/assets/ze-gotinha-notification-icon.webp',
+    badge:'/assets/ze-gotinha-notification-badge.png',
     tag:payload.tag||undefined,
     renotify:true,
     data:{
