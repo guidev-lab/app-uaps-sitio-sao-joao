@@ -6448,6 +6448,42 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 #adminScreen .admin-release-indicator{color:#45657D!important;font-size:11px!important;font-weight:700!important;margin:10px 0!important}
 #adminScreen .admin-age-group .admin-vaccine-top strong{color:#173C59!important;-webkit-text-fill-color:#173C59!important;opacity:1!important;visibility:visible!important}
 #adminScreen .admin-age-heading{color:#0B3B82!important;-webkit-text-fill-color:#0B3B82!important}
+
+/* Admin 19/10: painéis progressivos, busca e cards legíveis no Android */
+#adminScreen .feature-container{max-width:760px;padding-bottom:126px}
+#adminScreen .admin-intro{border-radius:18px;background:#EAF2FC;border:1px solid #CCDEEF;padding:16px;margin:13px 0}
+#adminScreen .admin-intro strong{font-size:15px;color:#0B3B82!important}
+#adminScreen .admin-intro p{font-size:12px;line-height:1.55;color:#38566F!important;margin:6px 0 0}
+#adminScreen .admin-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+#adminScreen .admin-stat{min-width:0;border:1px solid #D3E0EB;background:#fff;border-radius:16px;padding:15px}
+#adminScreen .admin-stat strong{display:block;font-size:26px;color:#0B3B82!important}
+#adminScreen .admin-stat span{display:block;font-size:11px;color:#516C7E!important;margin-top:4px}
+#adminScreen .admin-panel{display:block;border:1px solid #D2DFEA;background:#fff;border-radius:18px;margin:0 0 13px;overflow:hidden;box-shadow:0 3px 10px rgba(17,51,80,.04)}
+#adminScreen .admin-panel-heading{display:flex;align-items:center;gap:12px;min-height:77px;padding:15px;cursor:pointer;list-style:none;background:#fff}
+#adminScreen .admin-panel-heading::-webkit-details-marker,#adminScreen .admin-age-heading::-webkit-details-marker{display:none}
+#adminScreen .admin-panel-heading>span:nth-child(2){flex:1;min-width:0}
+#adminScreen .admin-panel-heading strong{display:block;color:#153C5E!important;font-size:14px!important;font-weight:750}
+#adminScreen .admin-panel-heading small{display:block;color:#61798B!important;font-size:11px!important;margin-top:4px}
+#adminScreen .admin-panel-icon{display:flex;width:37px;height:37px;align-items:center;justify-content:center;border-radius:11px;background:#EAF2FC;color:#0B3B82;font-weight:800;font-size:20px}
+#adminScreen .admin-panel-chevron{color:#53718C;font-size:25px;transition:transform .2s}
+#adminScreen .admin-panel[open] .admin-panel-chevron{transform:rotate(180deg)}
+#adminScreen .admin-panel-body{padding:0 13px 15px;border-top:1px solid #EBF0F4}
+#adminScreen .admin-search-label{display:block;font-size:12px;font-weight:700;color:#31516C;margin:16px 0 7px}
+#adminScreen .admin-vaccine-search{width:100%;max-width:100%;box-sizing:border-box}
+#adminScreen .admin-list{display:block!important}
+#adminScreen .admin-age-group{display:block!important;margin-top:10px;border:1px solid #DCE6EE;border-radius:13px;overflow:hidden;background:#fff}
+#adminScreen .admin-age-group[hidden],#adminScreen .admin-vaccine[hidden]{display:none!important}
+#adminScreen .admin-age-heading{display:flex!important;align-items:center;justify-content:space-between;gap:8px;padding:14px!important;margin:0!important;background:#F3F7FB;cursor:pointer;list-style:none;color:#0B3B82!important;font-weight:750;font-size:13px!important}
+#adminScreen .admin-age-heading small{color:#546E82!important;font-size:11px;font-weight:600;white-space:nowrap}
+#adminScreen .admin-age-items{padding:6px 10px 10px;display:flex;flex-direction:column;gap:0}
+#adminScreen .admin-vaccine{border:0!important;border-bottom:1px solid #ECF0F4!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;padding:13px 5px!important}
+#adminScreen .admin-vaccine:last-child{border-bottom:0!important}
+#adminScreen .admin-vaccine-top strong{color:#183D5B!important;-webkit-text-fill-color:#183D5B!important;font-size:13px!important;line-height:1.4}
+#adminScreen .admin-vaccine-info>span{color:#667F91!important;font-size:11px!important;margin-top:4px}
+#adminScreen .admin-vaccine-info{flex:1;min-width:0}
+#adminScreen .admin-no-results{padding:14px 4px;color:#667F91;font-size:12px}
+#adminScreen .admin-panel-body .holiday-form{margin-top:14px}
+@media(max-width:370px){#adminScreen .admin-panel-heading{padding:12px}#adminScreen .admin-panel-body{padding:0 10px 12px}}
 </style>
 </head>
 <body>
@@ -7106,12 +7142,24 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 <section class="screen feature-screen hidden" id="adminScreen">
 <main class="feature-container">
 <div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Configuração</small><strong>Área administrativa</strong></div></div>
-<div class="integration-box">Acesso restrito a administradores. As alterações de calendário, feriados e auditoria abaixo são sincronizadas com o Supabase e protegidas pelas regras de acesso do banco.</div>
-<p class="admin-release-indicator" aria-label="Versão da interface administrativa">Interface administrativa · versão 18/10</p>
-<div class="section-label">Calendário ativo</div>
-<div class="feature-card"><div class="admin-list" id="adminVaccineList"></div></div>
-<div class="section-label">Feriados e dias sem atendimento</div>
-<div class="feature-card">
+<div class="admin-intro"><strong>Gerenciamento da unidade</strong><p>Configure o calendário e os dias de atendimento. As alterações ficam protegidas pelas permissões do administrador.</p></div>
+<p class="admin-release-indicator">Interface administrativa · versão 19/10 · painel renovado</p>
+<div class="admin-overview" aria-label="Resumo do calendário">
+  <div class="admin-stat"><strong id="adminTotalVaccines">—</strong><span>Doses cadastradas</span></div>
+  <div class="admin-stat"><strong id="adminActiveVaccines">—</strong><span>Doses ativas</span></div>
+</div>
+<details class="admin-panel" id="adminCalendarPanel" open>
+<summary class="admin-panel-heading"><span class="admin-panel-icon" aria-hidden="true">☷</span><span><strong>Calendário vacinal</strong><small>Consultar e ativar doses</small></span><span class="admin-panel-chevron" aria-hidden="true">⌄</span></summary>
+<div class="admin-panel-body">
+<label class="admin-search-label" for="adminVaccineSearch">Buscar vacina ou faixa etária</label>
+<input class="input admin-vaccine-search" id="adminVaccineSearch" type="search" placeholder="Ex.: Pentavalente, 2 meses" oninput="filterAdminVaccines()" autocomplete="off"/>
+<div class="admin-list" id="adminVaccineList"></div>
+<p class="admin-no-results hidden" id="adminVaccineNoResults">Nenhuma vacina encontrada para essa busca.</p>
+</div>
+</details>
+<details class="admin-panel" id="adminHolidayPanel">
+<summary class="admin-panel-heading"><span class="admin-panel-icon" aria-hidden="true">▦</span><span><strong>Feriados e atendimento</strong><small>Datas especiais da unidade</small></span><span class="admin-panel-chevron" aria-hidden="true">⌄</span></summary>
+<div class="admin-panel-body">
 <form class="holiday-form" id="holidayForm">
 <input class="input" id="holidayDate" required="" type="date"/>
 <input class="input" id="holidayName" placeholder="Nome da data" required="" type="text"/>
@@ -7131,8 +7179,11 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 </form>
 <div id="holidayList" style="margin-top:12px"></div>
 </div>
-<div class="section-label">Auditoria</div>
-<div class="feature-card"><div id="auditList"></div></div>
+</details>
+<details class="admin-panel" id="adminAuditPanel">
+<summary class="admin-panel-heading"><span class="admin-panel-icon" aria-hidden="true">≡</span><span><strong>Histórico de atividades</strong><small>Registros administrativos</small></span><span class="admin-panel-chevron" aria-hidden="true">⌄</span></summary>
+<div class="admin-panel-body"><div id="auditList"></div></div>
+</details>
 </main>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -10610,36 +10661,69 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       showScreen(adminScreen);
     }
     async function buildAdminPage(){buildAdminVaccines();buildHolidayList();await buildAuditList()}
+    function filterAdminVaccines(){
+      const input=document.getElementById('adminVaccineSearch');
+      const query=(input?.value||'').trim().toLocaleLowerCase('pt-BR');
+      let matches=0;
+      document.querySelectorAll('#adminVaccineList .admin-age-group').forEach(group=>{
+        let groupMatches=0;
+        const age=group.dataset.age||'';
+        group.querySelectorAll('.admin-vaccine').forEach(item=>{
+          const visible=!query||(item.dataset.search||'').includes(query)||age.includes(query);
+          item.hidden=!visible;
+          if(visible){groupMatches++;matches++}
+        });
+        group.hidden=groupMatches===0;
+        if(query&&groupMatches)group.open=true;
+      });
+      document.getElementById('adminVaccineNoResults')?.classList.toggle('hidden',matches!==0);
+    }
     function buildAdminVaccines(){
       const list=document.getElementById('adminVaccineList');
-      const config=getScheduleConfig();
       if(!list)return;
+      const config=getScheduleConfig();
       list.replaceChildren();
       const groups=new Map();
+      let activeCount=0;
       vaccineSchedule.forEach(v=>{
         const age=String(v.grupo||'Outras idades');
         if(!groups.has(age))groups.set(age,[]);
         groups.get(age).push(v);
+        if(config[v.id]?.ativo!==false)activeCount++;
       });
+      const total=document.getElementById('adminTotalVaccines');
+      const active=document.getElementById('adminActiveVaccines');
+      if(total)total.textContent=String(vaccineSchedule.length);
+      if(active)active.textContent=String(activeCount);
       groups.forEach((vaccines,age)=>{
-        const section=document.createElement('section');
+        const section=document.createElement('details');
         section.className='admin-age-group';
-        const heading=document.createElement('h3');
+        section.dataset.age=age.toLocaleLowerCase('pt-BR');
+        const heading=document.createElement('summary');
         heading.className='admin-age-heading';
-        heading.textContent=age;
+        const label=document.createElement('span');
+        label.textContent=age;
+        const count=document.createElement('small');
+        count.textContent=vaccines.length+' dose'+(vaccines.length===1?'':'s');
+        heading.append(label,count);
         section.appendChild(heading);
+        const items=document.createElement('div');
+        items.className='admin-age-items';
         vaccines.forEach(v=>{
           const item=document.createElement('div');
           item.className='admin-vaccine';
-          const active=config[v.id]?.ativo!==false;
-          item.innerHTML=`<div class="admin-vaccine-top"><div class="admin-vaccine-info"><strong>${escapeHtml(v.nome)} — ${escapeHtml(v.dose)}</strong></div><label class="switch" aria-label="Ativar ou desativar ${escapeHtml(v.nome)}"><input type="checkbox" ${active?'checked':''}><span class="slider"></span></label></div>`;
+          item.dataset.search=(v.nome+' '+v.dose+' '+age).toLocaleLowerCase('pt-BR');
+          const enabled=config[v.id]?.ativo!==false;
+          item.innerHTML=`<div class="admin-vaccine-top"><div class="admin-vaccine-info"><strong>${escapeHtml(v.nome)}</strong><span>${escapeHtml(v.dose)}</span></div><label class="switch" aria-label="Ativar ou desativar ${escapeHtml(v.nome)}"><input type="checkbox" ${enabled?'checked':''}><span class="slider"></span></label></div>`;
           item.querySelector('input').onchange=e=>toggleVaccineActive(v.id,e.target.checked);
-          section.appendChild(item);
+          items.appendChild(item);
         });
+        section.appendChild(items);
         list.appendChild(section);
       });
+      filterAdminVaccines();
     }
-        async function toggleVaccineActive(id,active){
+    async function toggleVaccineActive(id,active){
       if(!(await ensureAdmin())){alert('Acesso administrativo necessário.');await loadSystemConfigurationFromSupabase();buildAdminVaccines();return}
       const input=document.querySelector(`#adminVaccineList input`);
       const {data,error}=await supabaseClient.rpc('admin_set_vaccine_active_safe',{p_code:id,p_active:active});
