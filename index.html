@@ -6489,11 +6489,19 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 #adminScreen .admin-panel-body{padding:0 14px 16px!important;border-top:1px solid #EDF1F5}
 #adminScreen .admin-age-group{border:0!important;border-radius:12px!important;box-shadow:none!important;margin-top:10px!important;background:#F3F7FB!important;overflow:hidden}
 #adminScreen .admin-age-heading{background:#F3F7FB!important;border:0!important}
-#adminScreen .admin-age-group[open]>.admin-age-items{background:#FFFFFF!important;border:1px solid #E3EAF0!important;border-top:0!important;border-radius:0 0 12px 12px!important;padding:4px 12px 8px!important}
+#adminScreen .admin-age-group[open]>.admin-age-items{background:#FFFFFF!important;border:0!important;border-radius:0!important;padding:4px 12px 8px!important}
 #adminScreen .admin-age-group[open]>.admin-age-heading{border-radius:12px 12px 0 0!important}
 #adminScreen .admin-age-group:not([open]){background:#F3F7FB!important}
 #adminScreen .admin-age-group:not([open])>.admin-age-heading{border-radius:12px!important}
 #adminScreen .admin-vaccine{background:transparent!important}
+
+/* Correção final: somente o painel principal tem contorno; grupos internos sem molduras. */
+#adminScreen .admin-panel{border:1px solid #D2DFEA!important}
+#adminScreen .admin-panel-body .admin-age-group{border:0!important;box-shadow:none!important;outline:none!important}
+#adminScreen .admin-panel-body .admin-age-items{border:0!important;box-shadow:none!important;outline:none!important;border-radius:0!important}
+#adminScreen .admin-panel-body .admin-age-heading{border:0!important;box-shadow:none!important}
+#adminScreen .admin-panel-body .admin-vaccine{border:0!important;border-bottom:1px solid #EDF1F5!important}
+#adminScreen .admin-panel-body .admin-vaccine:last-child{border-bottom:0!important}
 </style>
 </head>
 <body>
