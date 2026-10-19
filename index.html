@@ -8396,6 +8396,17 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
           buildHome();
           syncExistingPushSubscription();
           if(routePushNavigation(children))return;
+          // A inicialização pode terminar depois que a Home em cache já permitiu
+          // ao usuário navegar. Não sobrescrever a aba escolhida com a Home.
+          // Restrições de conta/convites continuam sendo verificadas acima.
+          const userIsAlreadyBrowsing=currentVisibleScreen
+            && currentVisibleScreen!==splashScreen
+            && currentVisibleScreen!==loginScreen
+            && currentVisibleScreen!==homeScreen;
+          if(canPreviewCache&&userIsAlreadyBrowsing){
+            if(currentVisibleScreen===profileScreen)buildProfilePage();
+            return;
+          }
           showScreen(homeScreen);
           return;
         }
