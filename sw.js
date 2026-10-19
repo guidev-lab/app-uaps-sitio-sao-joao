@@ -1,8 +1,10 @@
-const CACHE_NAME='vacina-app-shell-v20';
+const CACHE_NAME='vacina-app-shell-v21';
 const APP_SHELL=[
   '/',
   '/index.html',
   '/manifest.webmanifest',
+  '/assets/ze-gotinha-app-icon.svg?v=21',
+  '/assets/ze-gotinha-notification-icon.webp?v=21',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',
