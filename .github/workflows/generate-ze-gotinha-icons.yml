@@ -1,0 +1,44 @@
+name: Generate Zé Gotinha PWA icons
+on:
+  push:
+    paths:
+      - .github/workflows/generate-ze-gotinha-icons.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate-icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Create Android-compatible PNG assets
+        run: |
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          root = Path('.')
+          mascot = Image.open(root / 'assets/ze-gotinha-notification-icon.webp').convert('RGBA')
+          for filename, size, scale in [
+              ('icon-192.png', 192, .88),
+              ('icon-512.png', 512, .88),
+              ('icon-maskable-512.png', 512, .70),
+              ('apple-touch-icon.png', 180, .84),
+          ]:
+              canvas=Image.new('RGBA',(size,size),'#0B3B82')
+              side=int(size*scale)
+              fg=mascot.resize((side,side),Image.Resampling.LANCZOS)
+              canvas.alpha_composite(fg,((size-side)//2,(size-side)//2))
+              canvas.convert('RGB').save(root / filename, 'PNG', optimize=True)
+          PY
+      - name: Commit generated icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png
+          if ! git diff --cached --quiet; then
+            git commit -m "assets(pwa): generate Android-ready heart mascot PNG icons"
+            git push origin HEAD:main
+          fi
