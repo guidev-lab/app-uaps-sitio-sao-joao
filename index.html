@@ -10560,7 +10560,7 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       });
       return generated;
     }
-    function refreshNotifications(showBrowser){let stored=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');const known=new Set(stored.map(n=>n.key));generateNotifications().forEach(n=>{if(known.has(n.key))return;const item={...n,id:Date.now()+Math.random(),createdAt:new Date().toISOString(),read:false};stored.unshift(item);known.add(n.key);if(showBrowser&&'Notification' in window&&Notification.permission==='granted'){new Notification(item.title,{body:item.message,icon:'/assets/ze-gotinha-notification-icon.webp',badge:'/assets/ze-gotinha-notification-badge.png'})}});localStorage.setItem('notificacoesApp',JSON.stringify(stored.slice(0,100)));if(!notificationScreen.classList.contains('hidden'))buildNotificationCenter()}
+    function refreshNotifications(showBrowser){let stored=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');const known=new Set(stored.map(n=>n.key));generateNotifications().forEach(n=>{if(known.has(n.key))return;const item={...n,id:Date.now()+Math.random(),createdAt:new Date().toISOString(),read:false};stored.unshift(item);known.add(n.key);if(showBrowser&&'Notification' in window&&Notification.permission==='granted'){new Notification(item.title,{body:item.message,icon:'/assets/ze-gotinha-notification-icon.webp?v=20',badge:'/assets/ze-gotinha-notification-badge.png?v=20'})}});localStorage.setItem('notificacoesApp',JSON.stringify(stored.slice(0,100)));if(!notificationScreen.classList.contains('hidden'))buildNotificationCenter()}
     function openNotificationCenter(){refreshNotifications(false);buildNotificationCenter();showScreen(notificationScreen)}
     function buildNotificationCenter(){const list=document.getElementById('notificationList');const items=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');if(!items.length){list.innerHTML='<div class="notification-empty">Nenhum lembrete gerado até o momento.</div>';return}list.innerHTML='';items.forEach(item=>{const card=document.createElement('button');card.type='button';card.className=`notification-card ${item.read?'':'unread'}`;card.style.width='100%';card.style.textAlign='left';card.innerHTML=`<small>${escapeHtml(formatDateTimeBR(item.createdAt))}</small><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.message)}</p>`;card.onclick=()=>{markNotificationRead(item.id);const children=JSON.parse(localStorage.getItem('criancas')||'[]');const child=children.find(c=>String(c.id)===String(item.childId));if(child){localStorage.setItem('criancaAtual',JSON.stringify(child));openVaccineDetail(item.vaccineId)}};list.appendChild(card)})}
     function markNotificationRead(id){let items=JSON.parse(localStorage.getItem('notificacoesApp')||'[]');items=items.map(n=>String(n.id)===String(id)?{...n,read:true}:n);localStorage.setItem('notificacoesApp',JSON.stringify(items))}
@@ -10729,8 +10729,8 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
         const registration=await navigator.serviceWorker.ready;
         await registration.showNotification(`${APP_NAME} — teste`,{
           body:'As notificações estão funcionando neste dispositivo.',
-          icon:'/assets/ze-gotinha-notification-icon.webp',
-          badge:'/assets/ze-gotinha-notification-badge.png',
+          icon:'/assets/ze-gotinha-notification-icon.webp?v=20',
+          badge:'/assets/ze-gotinha-notification-badge.png?v=20',
           tag:'vacinsus-test',
           data:{url:'/'}
         });
