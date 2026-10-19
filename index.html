@@ -6543,6 +6543,40 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
   box-shadow:none!important;
   padding:5px 10px 10px!important;
 }
+
+/* Admin: aplicar aos demais painéis a mesma hierarquia sem moldura dupla. */
+#adminScreen #adminHolidayPanel,
+#adminScreen #adminAuditPanel{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#adminScreen #adminHolidayPanel>.admin-panel-heading,
+#adminScreen #adminAuditPanel>.admin-panel-heading{
+  background:#FFFFFF!important;
+  border:1px solid #D2DFEA!important;
+  border-radius:16px!important;
+  margin-bottom:12px!important;
+}
+#adminScreen #adminHolidayPanel>.admin-panel-body,
+#adminScreen #adminAuditPanel>.admin-panel-body{
+  border:0!important;
+  background:transparent!important;
+  padding:0!important;
+}
+#adminScreen #adminHolidayPanel .holiday-form{
+  margin-top:0!important;
+}
+#adminScreen #adminHolidayPanel #holidayList,
+#adminScreen #adminAuditPanel #auditList{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
 </style>
 </head>
 <body>
