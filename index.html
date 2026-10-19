@@ -7,9 +7,9 @@
 <meta content="#0B3B82" name="theme-color"/>
 
 <link rel="manifest" id="appManifest" href="/manifest.webmanifest"/>
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
-<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="icon" type="image/svg+xml" href="/assets/ze-gotinha-app-icon.svg?v=21"/>
+
+<link rel="apple-touch-icon" href="/assets/ze-gotinha-notification-icon.webp?v=21"/>
 <meta name="application-name" content=""/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -7323,9 +7323,8 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
           theme_color:'#0B3B82',
           categories:['health','medical'],
           icons:[
-            {src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
-            {src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},
-            {src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}
+            {src:'/assets/ze-gotinha-app-icon.svg?v=21',sizes:'any',type:'image/svg+xml',purpose:'any maskable'},
+            {src:'/assets/ze-gotinha-notification-icon.webp?v=21',sizes:'80x80',type:'image/webp',purpose:'any'}
           ]
         };
         if(window.__appManifestUrl)URL.revokeObjectURL(window.__appManifestUrl);
