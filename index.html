@@ -6691,6 +6691,11 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
   #adminScreen #adminCalendarPanel .admin-age-items{padding:9px!important}
 }
 </style>
+<style>
+    /* Issue #5: feedback tátil imediato no modo offline */
+    .bottom-nav .nav-button{min-height:48px;min-width:44px;touch-action:manipulation}
+    .bottom-nav .nav-button.is-pressing,.bottom-nav .nav-button:active{background:rgba(37,99,235,.10);border-radius:12px}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -7581,6 +7586,14 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     let currentVisibleScreen=null;
     let isHandlingBrowserBack=false;
     const tabScreens=new Set(['homeScreen','calendarScreen','recordsHistoryScreen','profileScreen']);
+    const tabNames=['homeScreen','calendarScreen','recordsHistoryScreen','profileScreen'];
+    document.addEventListener('pointerdown',event=>{
+      const button=event.target.closest('.bottom-nav .nav-button');
+      if(button)button.classList.add('is-pressing');
+    },{passive:true});
+    ['pointerup','pointercancel'].forEach(type=>document.addEventListener(type,()=>{
+      document.querySelectorAll('.bottom-nav .is-pressing').forEach(el=>el.classList.remove('is-pressing'));
+    },{passive:true}));
     function applyScreen(screen){
       if(!screen)return;
       if(currentVisibleScreen===screen)return;
@@ -7597,6 +7610,12 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       [splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,whereToVaccinateScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));
       screen.classList.remove('hidden');
       currentVisibleScreen=screen;
+      document.querySelectorAll('.bottom-nav').forEach(nav=>nav.querySelectorAll('.nav-button').forEach((button,index)=>{
+        const active=tabNames[index]===screen.id;
+        button.classList.toggle('active',active);
+        if(active)button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+      }));
       const saved=tabScreens.has(screen.id)?screenScrollPositions.get(screen.id):null;
       requestAnimationFrame(()=>window.scrollTo({top:saved??0,behavior:'instant'}));
     }
@@ -9174,9 +9193,9 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       const first=document.querySelector('.filter-btn[data-filter="all"]');
       if(first)first.classList.add('active');
 
-      buildCalendarPage();
       showScreen(calendarScreen);
-      refreshSharedChildData().then(()=>{
+      requestAnimationFrame(()=>{if(currentVisibleScreen===calendarScreen)buildCalendarPage()});
+      if(navigator.onLine)refreshSharedChildData().then(()=>{
         if(currentVisibleScreen===calendarScreen)buildCalendarPage();
       }).catch(err=>console.error('Falha ao atualizar dados compartilhados do calendário:',err));
     }
@@ -9186,9 +9205,9 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       const btn=[...document.querySelectorAll('.filter-btn')].find(b=>b.textContent.trim()==='Atrasadas');
       if(btn)btn.classList.add('active');
 
-      buildCalendarPage();
       showScreen(calendarScreen);
-      refreshSharedChildData().then(()=>{
+      requestAnimationFrame(()=>{if(currentVisibleScreen===calendarScreen)buildCalendarPage()});
+      if(navigator.onLine)refreshSharedChildData().then(()=>{
         if(currentVisibleScreen===calendarScreen)buildCalendarPage();
       }).catch(err=>console.error('Falha ao atualizar dados compartilhados do calendário:',err));
     }
@@ -9238,15 +9257,12 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
         section.appendChild(card)
       });container.appendChild(section)})}
 
-    async function openHistory(){
-      try{
-        await refreshSharedChildData();
-      }catch(err){
-        console.error('Falha ao atualizar histórico compartilhado:',err);
-      }
-
-      buildHistoryPage();
+    function openHistory(){
       showScreen(recordsHistoryScreen);
+      requestAnimationFrame(()=>{if(currentVisibleScreen===recordsHistoryScreen)buildHistoryPage()});
+      if(navigator.onLine)refreshSharedChildData().then(()=>{
+        if(currentVisibleScreen===recordsHistoryScreen)buildHistoryPage();
+      }).catch(err=>console.error('Falha ao atualizar histórico compartilhado:',err));
     }
     function buildHistoryPage(){
       const child=JSON.parse(localStorage.getItem('criancaAtual'));
@@ -11123,12 +11139,11 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       }
     }
 
-    function goHome(){refreshNotifications(false);buildHome();showScreen(homeScreen)}
+    function goHome(){showScreen(homeScreen);requestAnimationFrame(()=>{if(currentVisibleScreen===homeScreen){refreshNotifications(false);buildHome()}})}
     async function openProfile(){
-      refreshNotifications(false);
-      buildProfilePage();
       showScreen(profileScreen);
-      refreshCurrentUserRole().then(()=>{if(currentVisibleScreen===profileScreen)buildProfilePage()}).catch(error=>console.error('Falha ao atualizar permissão:',error));
+      requestAnimationFrame(()=>{if(currentVisibleScreen===profileScreen){refreshNotifications(false);buildProfilePage()}});
+      if(navigator.onLine)refreshCurrentUserRole().then(()=>{if(currentVisibleScreen===profileScreen)buildProfilePage()}).catch(error=>console.error('Falha ao atualizar permissão:',error));
     }
 
     // Segurança adicional no detalhe: mostra dependência pendente antes de concluir.
