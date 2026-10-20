@@ -6615,6 +6615,81 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
   margin-bottom:0!important;
   border:1px solid #E1EAF2!important;
 }
+
+/* Bloco 5 | refinamento final: uma única moldura por componente. */
+#adminScreen{--admin-line:#D4E1EB;--admin-ink:#173D5F;--admin-muted:#587187;--admin-surface:#fff;--admin-soft:#F5F9FC}
+#adminScreen .admin-panel,
+#adminScreen #adminCalendarPanel,
+#adminScreen #adminHolidayPanel,
+#adminScreen #adminAuditPanel{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  outline:none!important;border-radius:0!important;overflow:visible!important;
+}
+#adminScreen .admin-panel>.admin-panel-heading{
+  background:#fff!important;border:1px solid var(--admin-line)!important;border-radius:17px!important;
+  padding:14px 16px!important;min-height:74px;box-shadow:none!important;
+}
+#adminScreen .admin-panel>.admin-panel-body,
+#adminScreen #adminCalendarPanel>.admin-panel-body,
+#adminScreen #adminHolidayPanel>.admin-panel-body,
+#adminScreen #adminAuditPanel>.admin-panel-body{
+  padding:14px 0 0!important;margin:0!important;border:0!important;
+  outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#adminScreen #adminCalendarPanel .admin-list,
+#adminScreen #adminCalendarPanel #adminVaccineList{
+  display:flex!important;flex-direction:column!important;gap:11px!important;
+  background:transparent!important;border:0!important;outline:0!important;
+  box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;
+}
+#adminScreen #adminCalendarPanel .admin-age-group{
+  display:block!important;margin:0!important;background:#fff!important;
+  border:1px solid var(--admin-line)!important;border-radius:16px!important;
+  box-shadow:none!important;overflow:hidden!important;
+}
+#adminScreen #adminCalendarPanel .admin-age-group[hidden],
+#adminScreen #adminCalendarPanel .admin-vaccine[hidden]{display:none!important}
+#adminScreen #adminCalendarPanel .admin-age-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  background:var(--admin-soft)!important;border:0!important;border-radius:15px!important;
+  box-shadow:none!important;margin:0!important;padding:17px 18px!important;
+  color:var(--admin-ink)!important;min-height:66px;
+}
+#adminScreen #adminCalendarPanel .admin-age-group[open]>.admin-age-heading{
+  border-radius:15px 15px 0 0!important;border-bottom:1px solid #E5ECF2!important;
+}
+#adminScreen #adminCalendarPanel .admin-age-items{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;padding:11px 12px 12px!important;gap:9px!important;
+}
+#adminScreen #adminCalendarPanel .admin-vaccine,
+#adminScreen #adminCalendarPanel .admin-vaccine:last-child{
+  margin:0!important;padding:12px 14px!important;
+  border:1px solid #DEE8F0!important;border-radius:12px!important;
+  background:#fff!important;box-shadow:none!important;
+}
+#adminScreen #adminHolidayPanel .holiday-form,
+#adminScreen #adminHolidayPanel #holidayList,
+#adminScreen #adminAuditPanel #auditList{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  outline:0!important;border-radius:0!important;
+}
+#adminScreen #adminHolidayPanel .holiday-form .input{
+  min-width:0;max-width:100%;box-sizing:border-box;border-radius:12px!important;
+}
+#adminScreen #adminHolidayPanel #holidayList>*,
+#adminScreen #adminAuditPanel #auditList>*{
+  max-width:100%;box-sizing:border-box;
+}
+#adminScreen .admin-search-label{margin-bottom:9px!important;display:block;color:var(--admin-ink)!important}
+#adminScreen .admin-vaccine-search{margin-bottom:13px!important;box-sizing:border-box;max-width:100%;border-radius:15px!important}
+#adminScreen .admin-panel-heading:focus-visible,
+#adminScreen .admin-age-heading:focus-visible{outline:3px solid #79B5E8!important;outline-offset:2px!important}
+@media(max-width:390px){
+  #adminScreen .admin-panel>.admin-panel-heading{padding:12px 13px!important}
+  #adminScreen #adminCalendarPanel .admin-age-heading{padding:14px 15px!important}
+  #adminScreen #adminCalendarPanel .admin-age-items{padding:9px!important}
+}
 </style>
 </head>
 <body>
@@ -7274,7 +7349,7 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 <main class="feature-container">
 <div class="feature-top"><button class="detail-back" onclick="openProfile()" type="button">‹</button><div class="feature-heading"><small>Configuração</small><strong>Área administrativa</strong></div></div>
 <div class="admin-intro"><strong>Gerenciamento da unidade</strong><p>Configure o calendário e os dias de atendimento. As alterações ficam protegidas pelas permissões do administrador.</p></div>
-<p class="admin-release-indicator">Interface administrativa · versão 19/10 · painel renovado</p>
+<p class="admin-release-indicator">Gerencie as configurações da unidade</p>
 <div class="admin-overview" aria-label="Resumo do calendário">
   <div class="admin-stat"><strong id="adminTotalVaccines">—</strong><span>Doses cadastradas</span></div>
   <div class="admin-stat"><strong id="adminActiveVaccines">—</strong><span>Doses ativas</span></div>
