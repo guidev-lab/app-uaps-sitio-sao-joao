@@ -6819,6 +6819,16 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
   #homeScreen .clean-next-vaccine-card .next-vaccine-name{font-size:19px!important}
 }
 </style>
+<style id="profile-simplification-issue5">
+#profileScreen .profile-data-details{padding:15px 17px}
+#profileScreen .profile-details-heading{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;margin:0;min-height:30px}
+#profileScreen .profile-details-heading::-webkit-details-marker{display:none}
+#profileScreen .profile-data-details[open] .profile-details-heading{margin-bottom:13px}
+#profileScreen .profile-data-details[open] .profile-details-heading span{transform:rotate(180deg)}
+#profileScreen .profile-details-heading span{transition:transform .15s ease}
+#profileScreen .profile-action{min-height:48px}
+@media(prefers-reduced-motion:reduce){#profileScreen .profile-details-heading span{transition:none}}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -7222,7 +7232,7 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 <section class="screen profile-screen hidden" id="profileScreen">
 <main class="profile-container">
 <header class="profile-header">
-<div class="profile-header-text"><small>Minha conta</small><h1>Perfil e configurações</h1></div>
+<div class="profile-header-text"><h1>Meu perfil</h1></div>
 <div class="profile-photo-area">
 <button class="profile-avatar profile-photo-button" id="profilePhotoButton" type="button" onclick="toggleProfilePhotoMenu()" aria-label="Opções de foto do perfil" aria-haspopup="true" aria-expanded="false" aria-controls="profilePhotoMenu"><span id="profilePageInitial">R</span><img id="profilePhotoPreview" alt="Foto do perfil" class="hidden" /><span class="profile-photo-camera" aria-hidden="true">✎</span></button>
 <input id="profilePhotoInput" type="file" accept="image/*" class="profile-photo-file-input" onchange="setProfilePhoto(event)" />
@@ -7238,12 +7248,12 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 <button class="secondary-btn" onclick="openProfileEdit()" style="width:auto;min-height:40px;margin:0;padding:0 14px" type="button">Editar</button>
 </div>
 </div>
-<div class="profile-card" id="profileDataCard">
-<div class="profile-card-title">Dados pessoais</div>
+<details class="profile-card profile-data-details" id="profileDataCard">
+<summary class="profile-card-title profile-details-heading">Dados pessoais <span aria-hidden="true">⌄</span></summary>
 <div class="profile-field"><span class="profile-field-label">CPF</span><span class="profile-field-value" id="profileCpf">-</span></div>
 <div class="profile-field"><span class="profile-field-label">Telefone</span><span class="profile-field-value" id="profilePhone">-</span></div>
 <div class="profile-field"><span class="profile-field-label">Endereço</span><span class="profile-field-value" id="profileAddress">-</span></div>
-</div>
+</details>
 <div class="profile-card hidden" id="profileEditCard">
 <div class="profile-card-title">Editar dados</div>
 <form class="form" id="profileEditForm" novalidate="" style="max-width:none">
@@ -7256,13 +7266,6 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 </form>
 <div class="profile-note">E-mail e CPF são mantidos somente para visualização. O e-mail é vinculado à identidade autenticada e alterações de identidade exigem validação segura.</div>
 </div>
-<div class="profile-card profile-selected-child">
-<div class="profile-card-title">Criança selecionada</div>
-<div class="profile-selected-child-row">
-  <div><strong id="profileSelectedChildName">-</strong><span id="profileSelectedChildAge">-</span></div>
-  <button class="secondary-btn" type="button" onclick="openChildren()">Trocar</button>
-</div>
-</div>
 <div class="profile-card">
 <div class="profile-card-title">Notificações</div>
 <div class="push-device-row">
@@ -7273,7 +7276,7 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
   <button class="push-enable-btn" id="pushEnableButton" type="button" onclick="enablePushNotifications()">Ativar</button>
 </div>
 <div class="profile-switch-row"><div class="profile-switch-copy"><strong>Um dia antes</strong><span>Avisar quando uma vacina estiver prevista para o dia seguinte.</span></div><label class="switch"><input id="notificationTomorrow" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
-<div class="profile-switch-row"><div class="profile-switch-copy"><strong>No dia da vacina</strong><span>Avisar pela manhã quando uma dose estiver prevista para hoje.</span></div><label class="switch"><input id="notificationToday" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
+<div class="profile-switch-row"><div class="profile-switch-copy"><strong>No dia da vacina</strong><span>Avisar às 8h e às 14h quando houver vacinação prevista para hoje.</span></div><label class="switch"><input id="notificationToday" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
 <div class="profile-switch-row"><div class="profile-switch-copy"><strong>Vacinas atrasadas</strong><span>Lembrar no primeiro dia de atraso e depois semanalmente.</span></div><label class="switch"><input id="notificationLate" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
 <div class="profile-switch-row"><div class="profile-switch-copy"><strong>Convites e acessos</strong><span>Avisar sobre convites e novos responsáveis vinculados.</span></div><label class="switch"><input id="notificationAccess" onchange="saveProfileSettings()" type="checkbox"/><span class="slider"></span></label></div>
 </div>
@@ -7284,7 +7287,7 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 <button class="profile-action hidden" id="installPwaButton" onclick="installPwa()" type="button"><span data-app-name-template="Instalar {APP_NAME}"></span><span>↓</span></button>
 </div>
 <div class="profile-card">
-<div class="profile-card-title">Vacinação e ajuda</div>
+<div class="profile-card-title">Vacinação e suporte</div>
 <button class="profile-action" onclick="openNotificationCenter()" type="button"><span>Central de notificações</span><span>›</span></button>
 <button class="profile-action" onclick="openConsistencyReview()" type="button"><span>Conferir registros de vacinação</span><span>›</span></button>
 <button class="profile-action" onclick="openWhereToVaccinate('vaccination')" type="button"><span>Onde se vacinar</span><span>›</span></button>
