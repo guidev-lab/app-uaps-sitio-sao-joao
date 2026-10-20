@@ -6713,6 +6713,15 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 @keyframes homeSkeletonPulse{to{background-position-x:-200%}}
 @media(prefers-reduced-motion:reduce){#homeScreen .home-skeleton-line,#homeScreen .home-skeleton-card{animation:none}}
 </style>
+<style>
+/* Fase 2: resposta aos toques, transições e acessibilidade */
+.screen.screen-entering:not(.hidden){animation:appScreenEnter .15s ease-out both}
+@keyframes appScreenEnter{from{opacity:.86;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+button,[role="button"],summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(37,99,235,.12)}
+button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
+#adminScreen button,#adminScreen summary,.bottom-nav .nav-button{min-height:44px}
+@media(prefers-reduced-motion:reduce){.screen.screen-entering:not(.hidden){animation:none!important}}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -7633,8 +7642,15 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
         if(active)button.setAttribute('aria-current','page');
         else button.removeAttribute('aria-current');
       }));
-      const saved=tabScreens.has(screen.id)?screenScrollPositions.get(screen.id):null;
-      requestAnimationFrame(()=>window.scrollTo({top:saved??0,behavior:'instant'}));
+      const saved=screenScrollPositions.get(screen.id);
+      requestAnimationFrame(()=>{
+        window.scrollTo({top:saved??0,behavior:'instant'});
+        if(screen!==splashScreen&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          screen.classList.remove('screen-entering');
+          void screen.offsetWidth;
+          screen.classList.add('screen-entering');
+        }
+      });
     }
     function returnToPreviousScreen(fallback=homeScreen){
       const lastId=navigationTrail.pop();
@@ -7648,10 +7664,18 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
         applyScreen(target);
       }finally{isHandlingBrowserBack=false}
     }
-    window.addEventListener('popstate',()=>{
-      // O botão voltar nativo restaura a tela anterior sem reiniciar OAuth ou o app.
+    window.addEventListener('popstate',event=>{
       if(!currentVisibleScreen||currentVisibleScreen===loginScreen||currentVisibleScreen===splashScreen)return;
-      returnToPreviousScreen(homeScreen);
+      // Reconciliar a pilha interna com o estado real do histórico Android/browser.
+      const targetId=event.state?.appScreen;
+      const target=targetId&&document.getElementById(targetId);
+      if(target&&target!==loginScreen&&target!==splashScreen){
+        if(navigationTrail[navigationTrail.length-1]===targetId)navigationTrail.pop();
+        isHandlingBrowserBack=true;
+        try{applyScreen(target)}finally{isHandlingBrowserBack=false}
+      }else{
+        returnToPreviousScreen(homeScreen);
+      }
     });
 
     function showScreen(screen){
@@ -10946,9 +10970,12 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 
     async function openAdmin(){
       if(!(await ensureAdmin())){alert('Esta área é restrita a administradores.');openProfile();return}
-      buildAdminVaccines();
-      buildHolidayList();
       showScreen(adminScreen);
+      requestAnimationFrame(()=>{
+        if(currentVisibleScreen!==adminScreen)return;
+        buildAdminVaccines();
+        buildHolidayList();
+      });
       if(document.getElementById('adminAuditPanel')?.open)buildAuditList();
       loadSystemConfigurationFromSupabase().then(()=>{
         if(currentVisibleScreen!==adminScreen)return;
