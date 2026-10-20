@@ -6696,6 +6696,10 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     .bottom-nav .nav-button{min-height:48px;min-width:44px;touch-action:manipulation}
     .bottom-nav .nav-button.is-pressing,.bottom-nav .nav-button:active{background:rgba(37,99,235,.10);border-radius:12px}
 </style>
+<style>
+#auditList .audit-item-meta{font-size:12px;line-height:1.45;color:#587187;margin-top:6px;overflow-wrap:anywhere}
+#auditList .audit-empty-state{font-size:13px;line-height:1.5;color:#587187;padding:12px 4px}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -11032,13 +11036,69 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     document.getElementById('adminAuditPanel')?.addEventListener('toggle',event=>{
       if(event.target.open&&currentVisibleScreen===adminScreen)buildAuditList();
     });
+    const auditActionLabels={
+      guardian_linked:'Responsável vinculado',guardian_unlinked:'Acesso de responsável revogado',
+      guardian_access_revoked:'Acesso revogado',vaccination_record_created:'Vacina marcada como realizada',
+      vaccination_record_updated:'Registro de vacinação atualizado',vaccination_record_deleted:'Registro de vacinação removido',
+      vaccine_catalog_update:'Configuração de vacina atualizada',vaccine_catalog_insert:'Vacina cadastrada',
+      vaccine_activated:'Vacina ativada',vaccine_deactivated:'Vacina desativada',
+      holiday_insert:'Data especial cadastrada',holiday_delete:'Data especial removida',
+      invite_created:'Convite enviado',invite_accepted:'Convite aceito',
+      invite_cancelled:'Convite cancelado',invite_rejected:'Convite recusado',
+      admin_allowlist_insert:'Administrador autorizado',
+      insert:'Registro cadastrado',update:'Registro atualizado',delete:'Registro removido'
+    };
+    let auditRequestSequence=0;
     async function buildAuditList(){
       const box=document.getElementById('auditList');
-      if(currentUserRole!=='admin'){box.innerHTML='<p style="color:#81939f;font-size:12px">Acesso restrito.</p>';return}
-      const {data,error}=await supabaseClient.from('audit_log').select('action,details,created_at,user_id,child_id,entity_type,entity_id').order('created_at',{ascending:false}).limit(30);
-      if(error){console.error(error);box.innerHTML='<p style="color:#81939f;font-size:12px">Não foi possível carregar a auditoria.</p>';return}
-      const items=data||[];if(!items.length){box.innerHTML='<p style="color:#81939f;font-size:12px">Nenhuma alteração auditada ainda.</p>';return}
-      box.innerHTML='';items.forEach(item=>{const row=document.createElement('div');row.className='audit-item';const code=String(item.action||'').toLowerCase();const titles={guardian_linked:'Responsável vinculado',guardian_unlinked:'Responsável desvinculado',vaccine_activated:'Vacina ativada',vaccine_deactivated:'Vacina desativada',invite_accepted:'Convite aceito',invite_cancelled:'Convite cancelado',invite_rejected:'Convite recusado'};const title=titles[code]||code.replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase())||'Atividade registrada';row.innerHTML=`<strong>${escapeHtml(title)}</strong><span>${escapeHtml(formatDateTimeBR(item.created_at))}</span>`;box.appendChild(row)})
+      if(!box)return;
+      const sequence=++auditRequestSequence;
+      if(currentUserRole!=='admin'){
+        box.innerHTML='<p class="audit-empty-state">Acesso restrito.</p>';
+        return;
+      }
+      box.innerHTML='<p class="audit-empty-state">Carregando atividades...</p>';
+      const {data,error}=await supabaseClient.from('audit_log')
+        .select('action,created_at,user_id,child_id,entity_type')
+        .order('created_at',{ascending:false}).limit(30);
+      if(sequence!==auditRequestSequence||currentUserRole!=='admin')return;
+      if(error){
+        console.error('Erro ao carregar histórico de atividades:',error);
+        box.innerHTML='<p class="audit-empty-state">Não foi possível carregar as atividades. Feche e abra este painel para tentar novamente.</p>';
+        return;
+      }
+      const items=data||[];
+      if(!items.length){
+        box.innerHTML='<p class="audit-empty-state">Nenhuma atividade registrada ainda.</p>';
+        return;
+      }
+      const actorIds=[...new Set(items.map(item=>item.user_id).filter(Boolean))];
+      const childIds=[...new Set(items.map(item=>item.child_id).filter(Boolean))];
+      const [actorResult,childResult]=await Promise.all([
+        actorIds.length?supabaseClient.from('profiles').select('user_id,full_name').in('user_id',actorIds):Promise.resolve({data:[]}),
+        childIds.length?supabaseClient.from('children').select('id,full_name').in('id',childIds):Promise.resolve({data:[]})
+      ]);
+      if(sequence!==auditRequestSequence||currentUserRole!=='admin')return;
+      const actors=new Map((actorResult.data||[]).map(a=>[String(a.user_id),a.full_name]));
+      const childrenById=new Map((childResult.data||[]).map(c=>[String(c.id),c.full_name]));
+      box.replaceChildren();
+      items.forEach(item=>{
+        const action=String(item.action||'').toLowerCase();
+        const label=auditActionLabels[action]||'Atividade registrada';
+        const row=document.createElement('div');
+        row.className='audit-item';
+        const heading=document.createElement('strong');
+        heading.textContent=label;
+        const date=document.createElement('span');
+        date.textContent=formatDateTimeBR(item.created_at);
+        const meta=document.createElement('div');
+        meta.className='audit-item-meta';
+        const actorName=actors.get(String(item.user_id))||'Usuário não identificado';
+        const childName=childrenById.get(String(item.child_id));
+        meta.textContent='Por: '+actorName+(childName?' · Criança: '+childName:'');
+        row.append(heading,date,meta);
+        box.appendChild(row);
+      });
     }
 
 
