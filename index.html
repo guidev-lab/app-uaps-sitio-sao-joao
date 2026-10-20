@@ -7596,6 +7596,21 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
 </details>
 </main>
 </section>
+<script>
+/* Proteção independente da inicialização: nunca deixar o PWA preso no splash. */
+(function(){
+  var BOOT_TIMEOUT_MS=12000;
+  window.setTimeout(function(){
+    var splash=document.getElementById('splashScreen');
+    var login=document.getElementById('loginScreen');
+    if(!splash||!login||splash.classList.contains('hidden'))return;
+    splash.classList.add('hidden');
+    splash.classList.remove('is-leaving');
+    login.classList.remove('hidden');
+    console.error('[UAPS] A inicialização excedeu 12 segundos. Exibindo login seguro para recuperação.');
+  },BOOT_TIMEOUT_MS);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
     let APP_NAME='Aplicativo';
