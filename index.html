@@ -10865,11 +10865,17 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 
     async function openAdmin(){
       if(!(await ensureAdmin())){alert('Esta área é restrita a administradores.');openProfile();return}
-      await loadSystemConfigurationFromSupabase();
-      await buildAdminPage();
+      buildAdminVaccines();
+      buildHolidayList();
       showScreen(adminScreen);
+      if(document.getElementById('adminAuditPanel')?.open)buildAuditList();
+      loadSystemConfigurationFromSupabase().then(()=>{
+        if(currentVisibleScreen!==adminScreen)return;
+        buildAdminVaccines();
+        buildHolidayList();
+      }).catch(error=>console.error('Falha na atualização administrativa:',error));
     }
-    async function buildAdminPage(){buildAdminVaccines();buildHolidayList();await buildAuditList()}
+    async function buildAdminPage(){buildAdminVaccines();buildHolidayList();if(document.getElementById('adminAuditPanel')?.open)await buildAuditList()}
     function filterAdminVaccines(){
       const input=document.getElementById('adminVaccineSearch');
       const query=(input?.value||'').trim().toLocaleLowerCase('pt-BR');
@@ -10890,6 +10896,8 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     function buildAdminVaccines(){
       const list=document.getElementById('adminVaccineList');
       if(!list)return;
+      const expandedAges=new Set([...list.querySelectorAll('.admin-age-group[open]')].map(group=>group.dataset.age));
+      const hadGroups=list.querySelector('.admin-age-group')!==null;
       const config=getScheduleConfig();
       list.replaceChildren();
       const groups=new Map();
@@ -10908,6 +10916,7 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
         const section=document.createElement('details');
         section.className='admin-age-group';
         section.dataset.age=age.toLocaleLowerCase('pt-BR');
+        section.open=hadGroups&&expandedAges.has(section.dataset.age);
         const heading=document.createElement('summary');
         heading.className='admin-age-heading';
         const label=document.createElement('span');
@@ -10961,13 +10970,16 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       if(error||!data?.ok){console.error(error||data);alert('Não foi possível remover o feriado no servidor.');return}
       await loadSystemConfigurationFromSupabase();buildHolidayList();buildHome();await buildAuditList();
     }
+    document.getElementById('adminAuditPanel')?.addEventListener('toggle',event=>{
+      if(event.target.open&&currentVisibleScreen===adminScreen)buildAuditList();
+    });
     async function buildAuditList(){
       const box=document.getElementById('auditList');
       if(currentUserRole!=='admin'){box.innerHTML='<p style="color:#81939f;font-size:12px">Acesso restrito.</p>';return}
       const {data,error}=await supabaseClient.from('audit_log').select('action,details,created_at,user_id,child_id,entity_type,entity_id').order('created_at',{ascending:false}).limit(30);
       if(error){console.error(error);box.innerHTML='<p style="color:#81939f;font-size:12px">Não foi possível carregar a auditoria.</p>';return}
       const items=data||[];if(!items.length){box.innerHTML='<p style="color:#81939f;font-size:12px">Nenhuma alteração auditada ainda.</p>';return}
-      box.innerHTML='';items.forEach(item=>{const row=document.createElement('div');row.className='audit-item';const details=typeof item.details==='object'?JSON.stringify(item.details):String(item.details||'');row.innerHTML=`<strong>${escapeHtml(item.action||'Alteração')}</strong><span>${escapeHtml(details)}<br>${escapeHtml(formatDateTimeBR(item.created_at))}</span>`;box.appendChild(row)})
+      box.innerHTML='';items.forEach(item=>{const row=document.createElement('div');row.className='audit-item';const code=String(item.action||'').toLowerCase();const titles={guardian_linked:'Responsável vinculado',guardian_unlinked:'Responsável desvinculado',vaccine_activated:'Vacina ativada',vaccine_deactivated:'Vacina desativada',invite_accepted:'Convite aceito',invite_cancelled:'Convite cancelado',invite_rejected:'Convite recusado'};const title=titles[code]||code.replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase())||'Atividade registrada';row.innerHTML=`<strong>${escapeHtml(title)}</strong><span>${escapeHtml(formatDateTimeBR(item.created_at))}</span>`;box.appendChild(row)})
     }
 
 
