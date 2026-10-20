@@ -6722,6 +6722,60 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 #adminScreen button,#adminScreen summary,.bottom-nav .nav-button{min-height:44px}
 @media(prefers-reduced-motion:reduce){.screen.screen-entering:not(.hidden){animation:none!important}}
 </style>
+<style id="uaps-design-tokens">
+/* Fase 3 / Issue #5: fonte canônica dos tokens visuais aprovados.
+   Aliases legados mantidos para compatibilidade das telas existentes. */
+:root{
+  --ds-color-primary:#0B3B82;
+  --ds-color-primary-highlight:#1351B4;
+  --ds-color-background:#F3F8FD;
+  --ds-color-surface:#FFFFFF;
+  --ds-color-surface-soft:#F8FBFF;
+  --ds-color-text:#0B1F3A;
+  --ds-color-muted:#44536A;
+  --ds-color-border:#C7D8EA;
+  --ds-color-danger:#FF2C2C;
+  --ds-color-success:#2F8F5B;
+  --ds-color-warning:#B45309;
+  --ds-font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ds-font-size-caption:12px;
+  --ds-font-size-body:14px;
+  --ds-font-size-control:15px;
+  --ds-font-size-heading:28px;
+  --ds-line-height-body:1.5;
+  --ds-space-1:4px;
+  --ds-space-2:8px;
+  --ds-space-3:12px;
+  --ds-space-4:16px;
+  --ds-space-5:20px;
+  --ds-space-6:24px;
+  --ds-radius-sm:8px;
+  --ds-radius-control:12px;
+  --ds-radius-card:18px;
+  --ds-radius-panel:20px;
+  --ds-shadow-card:0 2px 8px rgba(11,59,130,.055);
+  --ds-shadow-overlay:0 12px 30px rgba(11,59,130,.13);
+  --uaps-primary:var(--ds-color-primary);
+  --uaps-primary-bright:var(--ds-color-primary-highlight);
+  --uaps-text:var(--ds-color-text);
+  --uaps-muted:var(--ds-color-muted);
+  --uaps-border:var(--ds-color-border);
+  --uaps-surface:var(--ds-color-surface);
+  --uaps-danger:var(--ds-color-danger);
+  --uaps-radius-card:var(--ds-radius-card);
+  --uaps-radius-control:var(--ds-radius-control);
+  --vs-bg:var(--ds-color-background);
+  --vs-surface:var(--ds-color-surface);
+  --vs-surface-soft:var(--ds-color-surface-soft);
+  --vs-primary:var(--ds-color-primary-highlight);
+  --vs-primary-dark:var(--ds-color-primary);
+  --vs-border:var(--ds-color-border);
+  --vs-text:var(--ds-color-text);
+  --vs-muted:var(--ds-color-muted);
+  --vs-danger:var(--ds-color-danger);
+  --vs-success:var(--ds-color-success);
+}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
