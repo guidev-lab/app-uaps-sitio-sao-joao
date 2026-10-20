@@ -6700,6 +6700,19 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
 #auditList .audit-item-meta{font-size:12px;line-height:1.45;color:#587187;margin-top:6px;overflow-wrap:anywhere}
 #auditList .audit-empty-state{font-size:13px;line-height:1.5;color:#587187;padding:12px 4px}
 </style>
+<style>
+#homeScreen.is-loading-home>.home-header,#homeScreen.is-loading-home>.home-content{visibility:hidden}
+#homeScreen .home-loading-skeleton{position:absolute;inset:0;z-index:4;background:#F8FAFC;padding:calc(30px + env(safe-area-inset-top)) 22px calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;pointer-events:none}
+#homeScreen .home-loading-skeleton.hidden{display:none}
+#homeScreen .home-skeleton-line,#homeScreen .home-skeleton-card{background:linear-gradient(100deg,#E4EBF3 20%,#F1F5F9 40%,#E4EBF3 60%);background-size:200% 100%;animation:homeSkeletonPulse 1.5s linear infinite}
+#homeScreen .home-skeleton-line{height:22px;width:75%;border-radius:8px}
+#homeScreen .home-skeleton-line.short{width:34%;height:16px}
+#homeScreen .home-skeleton-line.medium{width:58%}
+#homeScreen .home-skeleton-card{height:96px;border-radius:18px}
+#homeScreen .home-skeleton-card.tall{height:174px}
+@keyframes homeSkeletonPulse{to{background-position-x:-200%}}
+@media(prefers-reduced-motion:reduce){#homeScreen .home-skeleton-line,#homeScreen .home-skeleton-card{animation:none}}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -7717,6 +7730,7 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     }
 
     function clearAuthenticatedSessionCache(){
+      setHomeLoading(false);
       stopGuardianAccessWatcher();
       clearUserScopedStorage();
       resetResponsibleFormUI();
@@ -8676,7 +8690,11 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
         const inviteFromUrl=getInviteContextFromUrl();
         const canPreviewCache=!inviteFromUrl.inviteCode&&!inviteFromUrl.invitedEmail;
         if(canPreviewCache){
-          restoreOfflineShellFromCache(session.user);
+          const cachedHomeShown=restoreOfflineShellFromCache(session.user);
+          if(!cachedHomeShown){
+            setHomeLoading(true);
+            showScreen(homeScreen);
+          }
         }
 
         // Consultas independentes seguem em paralelo sem alterar as regras de segurança.
@@ -11102,9 +11120,27 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     }
 
 
+    function setHomeLoading(loading){
+      const home=document.getElementById('homeScreen');
+      if(!home)return;
+      let shell=document.getElementById('homeLoadingSkeleton');
+      if(!shell){
+        shell=document.createElement('div');
+        shell.id='homeLoadingSkeleton';
+        shell.className='home-loading-skeleton hidden';
+        shell.setAttribute('role','status');
+        shell.setAttribute('aria-label','Carregando informações da criança');
+        shell.innerHTML='<div class="home-skeleton-line short"></div><div class="home-skeleton-line medium"></div><div class="home-skeleton-card"></div><div class="home-skeleton-card tall"></div><div class="home-skeleton-line medium"></div>';
+        home.appendChild(shell);
+      }
+      shell.classList.toggle('hidden',!loading);
+      home.classList.toggle('is-loading-home',loading);
+      home.setAttribute('aria-busy',String(loading));
+    }
     function buildHome(){
       const responsible=JSON.parse(localStorage.getItem('responsavel')),child=JSON.parse(localStorage.getItem('criancaAtual'));
       if(!responsible||!child)return;
+      setHomeLoading(false);
       document.getElementById('homeResponsibleName').textContent=getFirstName(responsible.nome);
       refreshProfilePhoto();
       document.getElementById('homeChildName').textContent=child.nome;
