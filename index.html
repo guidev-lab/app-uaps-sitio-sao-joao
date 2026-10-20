@@ -8186,15 +8186,15 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
         dialog.innerHTML='<h2 style="margin:0 0 12px;font-size:21px">Convite para acompanhar vacinação</h2><p style="font-size:14px;line-height:1.6;margin:0 0 12px">Esta conta recebeu um convite para acompanhar o calendário e o histórico vacinal de uma criança.</p><p style="font-size:13px;margin:0 0 12px"><strong>Conta Google:</strong> <span id="guardianDecisionEmail"></span></p><p style="font-size:12px;color:#52697b;margin:0 0 19px">Aceite somente se reconhecer o convite. Decidir depois não cancela o convite.</p><div style="display:grid;gap:9px"><button type="button" data-choice="accept" class="primary-btn">Aceitar convite</button><button type="button" data-choice="later" class="secondary-btn">Decidir depois</button><button type="button" data-choice="reject" class="secondary-btn">Recusar convite</button></div>';
         dialog.querySelector('#guardianDecisionEmail').textContent=email;
         overlay.appendChild(dialog);document.body.appendChild(overlay);
-        const finish=choice=>{overlay.remove();resolve(choice)};
+        const finish=choice=>{document.removeEventListener('keydown',key);overlay.remove();resolve(choice)};
         dialog.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
           const choice=btn.dataset.choice;
           if(choice==='reject'&&!window.confirm('Tem certeza de que deseja recusar este convite?'))return;
           finish(choice);
         }));
         overlay.addEventListener('click',e=>{if(e.target===overlay)finish('later')});
-        const key=e=>{if(e.key==='Escape'){document.removeEventListener('keydown',key);finish('later')}};
-        document.addEventListener('keydown',key,{once:true});
+        const key=e=>{if(e.key==='Escape')finish('later')};
+        document.addEventListener('keydown',key);
         dialog.querySelector('[data-choice="accept"]').focus();
       });
     }
@@ -9404,6 +9404,7 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       document.getElementById('pendingInviteList').innerHTML='<div class="linked-empty">Carregando convites...</div>';
       try{
         const data=await loadLinkedResponsiblesData(child);
+        if(currentVisibleScreen!==linkedResponsiblesScreen)return;
         buildLinkedResponsiblesPage(child,data);
       }catch(err){
         console.error('Falha ao carregar responsáveis vinculados:',err);
@@ -9448,7 +9449,7 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
           const card=document.createElement('div');
           card.className='invite-card';
           const canCancel=invite.invited_by===currentAuthUser?.id;
-          card.innerHTML=`<div class="invite-card-top"><div><div class="invite-email">${escapeHtml(invite.invited_email)}</div><div class="invite-date">Criado em ${formatDateTimeBR(invite.created_at)}</div></div><span class="pending-badge">Pendente</span></div>${canCancel?`<div class="invite-actions"><button class="mini-btn" type="button" onclick="cancelInvite('${invite.id}')">Cancelar convite</button></div>`:''}`;
+          card.innerHTML=`<div class="invite-card-top"><div><div class="invite-email">${escapeHtml(invite.invited_email)}</div><div class="invite-date">Criado em ${formatDateTimeBR(invite.created_at)}${invite.expires_at?' · Expira em '+formatDateTimeBR(invite.expires_at):''}</div></div><span class="pending-badge">Pendente</span></div>${canCancel?`<div class="invite-actions"><button class="mini-btn" type="button" onclick="cancelInvite('${invite.id}')">Cancelar convite</button></div>`:''}`;
           pendingList.appendChild(card);
         });
       }
