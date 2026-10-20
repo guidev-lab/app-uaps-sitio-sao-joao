@@ -7615,34 +7615,10 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
         el.textContent=template.replaceAll('{APP_NAME}',APP_NAME);
       });
 
+      // Usar o manifesto HTTPS estático para instalação confiável da PWA.
+      // A identidade exibida na interface continua sendo lida de app-config.json.
       const manifestLink=document.getElementById('appManifest');
-      if(manifestLink){
-        const manifestData={
-          id:'/',
-          name:APP_NAME,
-          short_name:APP_NAME,
-          description:`Acompanhamento do calendário vacinal infantil da ${UNIT_NAME}.`,
-          lang:'pt-BR',
-          dir:'ltr',
-          start_url:'/',
-          scope:'/',
-          display:'standalone',
-          orientation:'portrait-primary',
-          background_color:'#0B3B82',
-          theme_color:'#0B3B82',
-          categories:['health','medical'],
-          icons:[
-            {src:'/icon-192.png?v=22',sizes:'192x192',type:'image/png',purpose:'any'},
-            {src:'/icon-512.png?v=22',sizes:'512x512',type:'image/png',purpose:'any'},
-            {src:'/icon-maskable-512.png?v=22',sizes:'512x512',type:'image/png',purpose:'maskable'}
-          ]
-        };
-        if(window.__appManifestUrl)URL.revokeObjectURL(window.__appManifestUrl);
-        window.__appManifestUrl=URL.createObjectURL(
-          new Blob([JSON.stringify(manifestData)],{type:'application/manifest+json'})
-        );
-        manifestLink.setAttribute('href',window.__appManifestUrl);
-      }
+      if(manifestLink)manifestLink.setAttribute('href','/manifest.webmanifest');
     }
 
     async function loadAppConfig(){
