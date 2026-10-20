@@ -6776,6 +6776,49 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
   --vs-success:var(--ds-color-success);
 }
 </style>
+<style id="uaps-next-vaccine-refinement">
+/* Issue #5: refinamento sem alteração do calendário ou da lógica clínica */
+#homeScreen .clean-next-vaccine-card{
+  border:1px solid var(--ds-color-border,#C7D8EA)!important;
+  border-radius:var(--ds-radius-card,18px)!important;
+  box-shadow:var(--ds-shadow-card,0 2px 8px rgba(11,59,130,.055))!important;
+  overflow:hidden;
+}
+#homeScreen .clean-next-vaccine-card .next-card-top{align-items:flex-start;gap:var(--ds-space-3,12px)}
+#homeScreen .clean-next-vaccine-card .next-card-top>div:first-child{min-width:0;flex:1}
+#homeScreen .clean-next-vaccine-card .next-label{
+  font-size:var(--ds-font-size-caption,12px)!important;
+  font-weight:700;letter-spacing:.035em;
+}
+#homeScreen .clean-next-vaccine-card .next-vaccine-name{
+  font-size:clamp(19px,5vw,23px)!important;line-height:1.24!important;
+  letter-spacing:-.025em;overflow-wrap:anywhere;
+}
+#homeScreen .clean-next-vaccine-card .next-dose{line-height:1.5;overflow-wrap:anywhere}
+#homeScreen .clean-next-vaccine-card .next-info-grid{gap:var(--ds-space-3,12px)}
+#homeScreen .clean-next-vaccine-card .next-info-box{
+  border-radius:var(--ds-radius-control,12px)!important;
+  min-width:0;
+}
+#homeScreen .clean-next-vaccine-card .next-info-box small{
+  font-size:var(--ds-font-size-caption,12px);line-height:1.35
+}
+#homeScreen .clean-next-vaccine-card .next-info-box strong{overflow-wrap:anywhere;line-height:1.4}
+#homeScreen .clean-next-vaccine-card .next-vaccine-action{
+  min-height:48px;touch-action:manipulation;border-radius:var(--ds-radius-control,12px)!important
+}
+#homeScreen .clean-next-vaccine-card.is-due-today{
+  border-color:var(--ds-color-primary-highlight,#1351B4)!important
+}
+#homeScreen .clean-next-vaccine-card.is-overdue{
+  border-color:var(--ds-color-danger,#FF2C2C)!important
+}
+#homeScreen .clean-next-vaccine-card.is-complete{box-shadow:none!important}
+@media(max-width:360px){
+  #homeScreen .clean-next-vaccine-card .next-info-grid{gap:8px}
+  #homeScreen .clean-next-vaccine-card .next-vaccine-name{font-size:19px!important}
+}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -11303,6 +11346,12 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       const next=calendar.find(v=>v.dateObject>=today&&v.status.key!=='completed');
       const detailBtn=document.getElementById('nextVaccineDetailButton');
 
+      const nextCard=document.querySelector('#homeScreen .clean-next-vaccine-card');
+      if(nextCard){
+        nextCard.classList.toggle('is-complete',!next);
+        nextCard.classList.toggle('is-due-today',!!next&&next.status.key==='today');
+        nextCard.classList.toggle('is-overdue',!!next&&next.status.key==='late');
+      }
       if(next){
         document.getElementById('nextVaccineName').textContent=next.nome;
         document.getElementById('nextVaccineDose').textContent=next.dose;
