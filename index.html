@@ -9153,13 +9153,16 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     }
 
     async function openChildren(){
+      // Navega imediatamente, sem permitir que uma resposta de rede antiga
+      // abra Minhas crianças depois que o usuário já mudou de tela.
+      buildChildrenPage();
+      showScreen(childrenScreen);
       try{
         await loadChildrenFromSupabase();
+        if(currentVisibleScreen===childrenScreen)buildChildrenPage();
       }catch(err){
         console.error('Falha ao atualizar a lista de crianças:',err);
       }
-      buildChildrenPage();
-      showScreen(childrenScreen);
     }
     function buildChildrenPage(){
       const current=JSON.parse(localStorage.getItem('criancaAtual')||'null');
