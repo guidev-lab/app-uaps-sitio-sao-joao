@@ -6849,6 +6849,31 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 @keyframes stateLoadingSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.state-feedback[data-state="loading"]::before{animation:none}}
 </style>
+<style id="uaps-final-ux-polish">
+/* Bloco 5 — safe areas e componentes consistentes, sem alterar hierarquia das telas */
+:root{--uaps-safe-top:env(safe-area-inset-top,0px);--uaps-safe-bottom:env(safe-area-inset-bottom,0px);--uaps-bottom-content-space:calc(104px + var(--uaps-safe-bottom))}
+:is(#homeScreen,#calendarScreen,#recordsHistoryScreen,#profileScreen){
+  scroll-padding-bottom:var(--uaps-bottom-content-space);
+}
+:is(#homeScreen,#calendarScreen,#recordsHistoryScreen,#profileScreen) > main{
+  padding-bottom:max(16px,var(--uaps-bottom-content-space));
+}
+:is(#homeScreen,#calendarScreen,#recordsHistoryScreen,#profileScreen) .bottom-nav{
+  padding-bottom:calc(10px + var(--uaps-safe-bottom));
+}
+#adminScreen,.feature-screen,.detail-screen{scroll-padding-bottom:calc(24px + var(--uaps-safe-bottom))}
+#adminScreen .admin-panel-heading,#profileScreen .profile-card,#calendarScreen .calendar-card,#recordsHistoryScreen .record-card{
+  border-radius:var(--ds-radius-card,18px);
+}
+#profileScreen .profile-header-text h1,#calendarScreen .calendar-header h1,#recordsHistoryScreen .records-history-header h1{
+  line-height:1.2;letter-spacing:-.02em;
+}
+@media(max-width:360px){
+  :is(#homeScreen,#calendarScreen,#recordsHistoryScreen,#profileScreen) > main{
+    padding-bottom:var(--uaps-bottom-content-space);
+  }
+}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -7800,6 +7825,7 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 
     function showScreen(screen){
       const splashVisible=splashScreen&&!splashScreen.classList.contains('hidden');
+      if(!splashVisible&&pendingSplashTimer){clearTimeout(pendingSplashTimer);pendingSplashTimer=null;}
       if(screen&&screen!==splashScreen&&splashVisible){
         pendingSplashTarget=screen;
         const elapsed=performance.now()-splashStartedAt;
@@ -7811,12 +7837,14 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
           return;
         }
 
+        clearTimeout(pendingSplashTimer);
+        pendingSplashTimer=null;
         splashScreen.classList.add('is-leaving');
         setTimeout(()=>{
           const target=pendingSplashTarget||screen;
           splashScreen.classList.remove('is-leaving');
-          applyScreen(target);
           pendingSplashTarget=null;
+          applyScreen(target);
         },SPLASH_EXIT_MS);
         return;
       }
@@ -9424,8 +9452,9 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       });container.appendChild(section)})}
 
     function openHistory(){
+      const alreadyVisible=currentVisibleScreen===recordsHistoryScreen;
       showScreen(recordsHistoryScreen);
-      requestAnimationFrame(()=>{if(currentVisibleScreen===recordsHistoryScreen)buildHistoryPage()});
+      if(!alreadyVisible)requestAnimationFrame(()=>{if(currentVisibleScreen===recordsHistoryScreen)buildHistoryPage()});
       if(navigator.onLine)refreshSharedChildData().then(()=>{
         if(currentVisibleScreen===recordsHistoryScreen)buildHistoryPage();
       }).catch(err=>console.error('Falha ao atualizar histórico compartilhado:',err));
@@ -11296,7 +11325,10 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
     }
     function buildHome(){
       const responsible=JSON.parse(localStorage.getItem('responsavel')),child=JSON.parse(localStorage.getItem('criancaAtual'));
-      if(!responsible||!child)return;
+      if(!responsible||!child){
+        if(currentVisibleScreen===homeScreen&&currentAuthUser)setHomeLoading(true);
+        return;
+      }
       setHomeLoading(false);
       document.getElementById('homeResponsibleName').textContent=getFirstName(responsible.nome);
       refreshProfilePhoto();
@@ -11398,10 +11430,15 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       }
     }
 
-    function goHome(){showScreen(homeScreen);requestAnimationFrame(()=>{if(currentVisibleScreen===homeScreen){refreshNotifications(false);buildHome()}})}
+    function goHome(){
+      const alreadyHome=currentVisibleScreen===homeScreen;
+      showScreen(homeScreen);
+      if(!alreadyHome)requestAnimationFrame(()=>{if(currentVisibleScreen===homeScreen){refreshNotifications(false);buildHome()}});
+    }
     async function openProfile(){
+      const alreadyVisible=currentVisibleScreen===profileScreen;
       showScreen(profileScreen);
-      requestAnimationFrame(()=>{if(currentVisibleScreen===profileScreen){refreshNotifications(false);buildProfilePage()}});
+      if(!alreadyVisible)requestAnimationFrame(()=>{if(currentVisibleScreen===profileScreen){refreshNotifications(false);buildProfilePage()}});
       if(navigator.onLine)refreshCurrentUserRole().then(()=>{if(currentVisibleScreen===profileScreen)buildProfilePage()}).catch(error=>console.error('Falha ao atualizar permissão:',error));
     }
 
