@@ -7808,18 +7808,14 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       }));
       const saved=screenScrollPositions.get(screen.id);
       const shouldAnimate=screen!==splashScreen&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Remover a classe antes do próximo quadro dispensa a leitura síncrona
-      // de offsetWidth (que forçava o recálculo de layout na navegação).
+      // Nenhuma leitura de geometria (scrollY/offsetWidth) no quadro de entrada.
+      // A transição visual não deve competir com a primeira renderização da Home.
       if(shouldAnimate)screen.classList.remove('screen-entering');
       requestAnimationFrame(()=>{
-        // Uma navegação mais recente pode ter substituído esta tela.
         if(currentVisibleScreen!==screen)return;
-        // Não forçar layout na primeira visita: a página já inicia em zero.
-        // Restaurar apenas quando existe posição efetivamente salva.
-        const targetScroll=saved??0;
-        if(Math.abs(window.scrollY-targetScroll)>1){
-          window.scrollTo({top:targetScroll,behavior:'instant'});
-        }
+        // Restaurar a posição conhecida sem consultar layout sincronamente.
+        // Ao abrir uma tela pela primeira vez, retornar ao topo.
+        window.scrollTo({top:saved??0,behavior:'instant'});
         if(shouldAnimate){
           requestAnimationFrame(()=>{
             if(currentVisibleScreen===screen)screen.classList.add('screen-entering');
