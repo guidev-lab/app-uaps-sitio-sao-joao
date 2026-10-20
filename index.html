@@ -6829,6 +6829,26 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
 #profileScreen .profile-action{min-height:48px}
 @media(prefers-reduced-motion:reduce){#profileScreen .profile-details-heading span{transition:none}}
 </style>
+<style id="uaps-ui-states">
+/* Issue #5 — sistema visual compartilhado de loading, vazio e erro */
+:root{--state-surface:var(--ds-color-surface,#fff);--state-border:var(--ds-color-border,#C7D8EA);--state-text:var(--ds-color-text,#0B1F3A);--state-muted:var(--ds-color-muted,#44536A)}
+:is(.notification-empty,.children-empty,.linked-empty,.records-empty,.audit-empty-state,.state-feedback){
+  box-sizing:border-box;padding:var(--ds-space-5,20px)!important;
+  border:1px solid var(--state-border)!important;border-radius:var(--ds-radius-card,18px)!important;
+  background:var(--state-surface)!important;color:var(--state-muted)!important;
+  line-height:var(--ds-line-height-body,1.5)!important;font-size:var(--ds-font-size-body,14px)!important;
+  text-align:center;overflow-wrap:anywhere
+}
+.state-feedback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ds-space-2,8px);min-height:76px}
+.state-feedback strong{color:var(--state-text);font-size:15px}
+.state-feedback p{font-size:13px;line-height:1.5;margin:0}
+.state-feedback[data-state="loading"]::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--state-border);border-top-color:var(--ds-color-primary-highlight,#1351B4);animation:stateLoadingSpin .7s linear infinite}
+.state-feedback[data-state="error"]{border-color:var(--ds-color-danger,#FF2C2C)!important}
+.state-feedback[data-state="error"] strong{color:var(--ds-color-danger,#FF2C2C)}
+.state-feedback button{min-height:44px}
+@keyframes stateLoadingSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.state-feedback[data-state="loading"]::before{animation:none}}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -9487,7 +9507,7 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       if(current&&!children.some(item=>item.id===current.id)){children.push(current);localStorage.setItem('criancas',JSON.stringify(children))}
       const list=document.getElementById('childrenList');
       list.innerHTML='';
-      if(!children.length){list.innerHTML='<div class="children-empty">Nenhuma criança cadastrada ainda.</div>';return}
+      if(!children.length){list.innerHTML='<div class="children-empty state-feedback" data-state="empty"><strong>Nenhuma criança cadastrada</strong><p>Adicione uma criança para acompanhar o calendário vacinal.</p></div>';return}
       children.forEach(child=>{
         const late=(child.historicoInicial||[]).filter(item=>item.status==='atrasada').length;
         const isActive=current&&child.id===current.id;
@@ -9579,8 +9599,8 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       showScreen(linkedResponsiblesScreen);
       document.getElementById('linkedChildName').textContent=child.nome||'-';
       document.getElementById('linkedResponsibleCount').textContent='…';
-      document.getElementById('linkedResponsibleList').innerHTML='<div class="linked-empty">Carregando responsáveis...</div>';
-      document.getElementById('pendingInviteList').innerHTML='<div class="linked-empty">Carregando convites...</div>';
+      document.getElementById('linkedResponsibleList').innerHTML='<div class="linked-empty state-feedback" data-state="loading" role="status">Carregando responsáveis...</div>';
+      document.getElementById('pendingInviteList').innerHTML='<div class="linked-empty state-feedback" data-state="loading" role="status">Carregando convites...</div>';
       try{
         const data=await loadLinkedResponsiblesData(child);
         if(currentVisibleScreen!==linkedResponsiblesScreen)return;
@@ -11212,19 +11232,19 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
         box.innerHTML='<p class="audit-empty-state">Acesso restrito.</p>';
         return;
       }
-      box.innerHTML='<p class="audit-empty-state">Carregando atividades...</p>';
+      box.innerHTML='<div class="audit-empty-state state-feedback" data-state="loading" role="status">Carregando atividades...</div>';
       const {data,error}=await supabaseClient.from('audit_log')
         .select('action,created_at,user_id,child_id,entity_type')
         .order('created_at',{ascending:false}).limit(30);
       if(sequence!==auditRequestSequence||currentUserRole!=='admin')return;
       if(error){
         console.error('Erro ao carregar histórico de atividades:',error);
-        box.innerHTML='<p class="audit-empty-state">Não foi possível carregar as atividades. Feche e abra este painel para tentar novamente.</p>';
+        box.innerHTML='<div class="audit-empty-state state-feedback" data-state="error" role="alert">Não foi possível carregar as atividades. Feche e abra este painel para tentar novamente.</div>';
         return;
       }
       const items=data||[];
       if(!items.length){
-        box.innerHTML='<p class="audit-empty-state">Nenhuma atividade registrada ainda.</p>';
+        box.innerHTML='<div class="audit-empty-state state-feedback" data-state="empty">Nenhuma atividade registrada ainda.</div>';
         return;
       }
       const actorIds=[...new Set(items.map(item=>item.user_id).filter(Boolean))];
