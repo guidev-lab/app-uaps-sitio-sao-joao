@@ -17,4 +17,4 @@ A implementação funcional pertence à Issue #5. Auditorias completas de segura
 A entrega push em horário exato depende da execução do cron e do provedor. Não declarar QA final concluído com base no deploy.
 
 ## Sincronização
-O código executável da Edge Function e a função SQL são mantidos no Supabase. Registrar versão e migration no GitHub; a exportação do código-fonte completo permanece pendente.
+O código executável da Edge Function e a função SQL são mantidos no Supabase. Código-fonte e migrations registrados no GitHub em supabase/functions/send-vaccine-push/index.ts, supabase/migrations/20261020_issue5_grouped_vaccine_push.sql e supabase/migrations/20261020_issue5_push_atomic_claims.sql.
