@@ -11001,7 +11001,9 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       });
       document.getElementById('adminVaccineNoResults')?.classList.toggle('hidden',matches!==0);
     }
+    let adminVaccineRenderVersion=0;
     function buildAdminVaccines(){
+      const renderVersion=++adminVaccineRenderVersion;
       const list=document.getElementById('adminVaccineList');
       if(!list)return;
       const expandedAges=new Set([...list.querySelectorAll('.admin-age-group[open]')].map(group=>group.dataset.age));
@@ -11020,7 +11022,11 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       const active=document.getElementById('adminActiveVaccines');
       if(total)total.textContent=String(vaccineSchedule.length);
       if(active)active.textContent=String(activeCount);
-      groups.forEach((vaccines,age)=>{
+      const groupEntries=[...groups.entries()];
+      const renderBatch=(from=0)=>{
+        if(renderVersion!==adminVaccineRenderVersion)return;
+        const fragment=document.createDocumentFragment();
+        groupEntries.slice(from,from+3).forEach(([age,vaccines])=>{
         const section=document.createElement('details');
         section.className='admin-age-group';
         section.dataset.age=age.toLocaleLowerCase('pt-BR');
@@ -11045,9 +11051,13 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
           items.appendChild(item);
         });
         section.appendChild(items);
-        list.appendChild(section);
-      });
-      filterAdminVaccines();
+        fragment.appendChild(section);
+        });
+        list.appendChild(fragment);
+        filterAdminVaccines();
+        if(from+3<groupEntries.length)requestAnimationFrame(()=>renderBatch(from+3));
+      };
+      renderBatch();
     }
     async function toggleVaccineActive(id,active){
       if(!(await ensureAdmin())){alert('Acesso administrativo necessário.');await loadSystemConfigurationFromSupabase();buildAdminVaccines();return}
