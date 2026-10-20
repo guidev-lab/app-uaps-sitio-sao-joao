@@ -6896,6 +6896,12 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
   padding-bottom:var(--ds-space-4,16px)!important;
 }
 </style>
+<style id="viewport-bottom-navigation">
+/* Barra ancorada diretamente à viewport, independente do scroll das telas. */
+body > nav.bottom-nav { position:fixed!important; left:50%!important; right:auto!important; bottom:max(10px,env(safe-area-inset-bottom))!important; transform:translateX(-50%)!important; z-index:100!important; }
+body > nav.bottom-nav:not(.bottom-nav-visible) { display:none!important; }
+body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
@@ -7763,6 +7769,16 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
     ['pointerup','pointercancel'].forEach(type=>document.addEventListener(type,()=>{
       document.querySelectorAll('.bottom-nav .is-pressing').forEach(el=>el.classList.remove('is-pressing'));
     },{passive:true}));
+    // Navegação inferior fora das telas roláveis: position:fixed relativo à viewport.
+    // Preservar os botões/handlers originais e manter um menu por tela.
+    const viewportBottomNavs=new Map();
+    document.querySelectorAll('.screen > .bottom-nav').forEach(nav=>{
+      const owner=nav.closest('.screen');
+      if(!owner?.id)return;
+      viewportBottomNavs.set(owner.id,nav);
+      nav.classList.remove('bottom-nav-visible');
+      document.body.appendChild(nav);
+    });
     function applyScreen(screen){
       if(!screen)return;
       if(currentVisibleScreen===screen)return;
@@ -7779,6 +7795,11 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       [splashScreen,loginScreen,responsibleScreen,childScreen,vaccineHistoryScreen,homeScreen,calendarScreen,recordsHistoryScreen,childrenScreen,linkedResponsiblesScreen,inviteResponsibleScreen,profileScreen,whereToVaccinateScreen,vaccineDetailScreen,completionScreen,consistencyScreen,editRecordScreen,notificationScreen,adminScreen].forEach(s=>s&&s.classList.add('hidden'));
       screen.classList.remove('hidden');
       currentVisibleScreen=screen;
+      // Mostrar exclusivamente o menu da tela atual; nenhum ancestral rolável
+      // pode alterar o referencial de position:fixed.
+      viewportBottomNavs.forEach((nav,ownerId)=>{
+        nav.classList.toggle('bottom-nav-visible',ownerId===screen.id);
+      });
       document.querySelectorAll('.bottom-nav').forEach(nav=>nav.querySelectorAll('.nav-button').forEach((button,index)=>{
         const active=tabNames[index]===screen.id;
         button.classList.toggle('active',active);
