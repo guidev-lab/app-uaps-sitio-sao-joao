@@ -10411,16 +10411,28 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
           supabaseClient.from('holidays').select('holiday_date,name,active,date_type,scope,notes').eq('active',true).order('holiday_date',{ascending:true}),
           supabaseClient.from('influenza_seasons').select('season_year,start_date,end_date,active,source').eq('active',true).order('season_year',{ascending:true})
         ]);
-        if(catalogError)throw catalogError;
-        if(holidayError)throw holidayError;
-        if(influenzaSeasonsError)throw influenzaSeasonsError;
-        const config={};
-        (catalog||[]).forEach(item=>{config[item.code]={ativo:item.active!==false}});
-        localStorage.setItem('configCalendarioVacinal',JSON.stringify(config));
-        setDependencyRulesFromCatalog(catalog||[]);
-        localStorage.setItem('datasEspeciaisUaps',JSON.stringify((holidays||[]).map(item=>({data:item.holiday_date,nome:item.name,ativo:item.active!==false,tipo:item.date_type||'holiday',escopo:item.scope||'unit',observacao:item.notes||''}))));
-        localStorage.setItem('temporadasInfluenza',JSON.stringify(influenzaSeasons||[]));
-        localStorage.removeItem('feriadosUaps');
+        // As três fontes são independentes. Um 403 em feriados não deve
+        // descartar o catálogo e as temporadas que foram carregados com êxito.
+        if(catalogError){
+          console.warn('Catálogo vacinal indisponível; preservando regras em cache:',catalogError);
+          ensureDependencyRulesCache();
+        }else{
+          const config={};
+          (catalog||[]).forEach(item=>{config[item.code]={ativo:item.active!==false}});
+          localStorage.setItem('configCalendarioVacinal',JSON.stringify(config));
+          setDependencyRulesFromCatalog(catalog||[]);
+        }
+        if(holidayError){
+          console.warn('Feriados indisponíveis; preservando as datas já sincronizadas:',holidayError);
+        }else{
+          localStorage.setItem('datasEspeciaisUaps',JSON.stringify((holidays||[]).map(item=>({data:item.holiday_date,nome:item.name,ativo:item.active!==false,tipo:item.date_type||'holiday',escopo:item.scope||'unit',observacao:item.notes||''}))));
+          localStorage.removeItem('feriadosUaps');
+        }
+        if(influenzaSeasonsError){
+          console.warn('Temporadas de influenza indisponíveis; preservando o cache:',influenzaSeasonsError);
+        }else{
+          localStorage.setItem('temporadasInfluenza',JSON.stringify(influenzaSeasons||[]));
+        }
       }catch(err){
         console.error('Falha ao carregar configuração do sistema:',err);
         ensureDependencyRulesCache();
