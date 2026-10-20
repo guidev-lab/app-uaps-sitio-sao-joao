@@ -11620,10 +11620,17 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
       }
     });
 
-    window.addEventListener('DOMContentLoaded',async()=>{
-      await loadAppConfig();
+    window.addEventListener('DOMContentLoaded',()=>{
+      // Não bloquear o primeiro quadro visível por uma consulta de configuração.
+      // A identidade inicial já tem valores locais; a busca ajusta os rótulos depois.
+      loadAppConfig().catch(error=>console.warn('Configuração não disponível:',error));
       updateInstallPwaButton();
-      updatePushNotificationStatus().catch(()=>{});
+      const afterFirstPaint=callback=>{
+        requestAnimationFrame(()=>setTimeout(callback,0));
+      };
+      afterFirstPaint(()=>{
+        updatePushNotificationStatus().catch(()=>{});
+      });
 
       if('serviceWorker' in navigator){
         const AUTO_UPDATE_INTERVAL_MS=5*60*1000;
@@ -11675,7 +11682,9 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
               });
             });
 
-            requestServiceWorkerUpdate();
+            // Instalação está pronta; consulta de atualização não compete
+            // com a primeira renderização nem com a restauração da sessão.
+            afterFirstPaint(()=>requestServiceWorkerUpdate());
             scheduleServiceWorkerChecks();
           })
           .catch(error=>{
