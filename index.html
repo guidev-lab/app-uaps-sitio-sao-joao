@@ -7816,8 +7816,9 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
         if(currentVisibleScreen!==screen)return;
         // Não forçar layout na primeira visita: a página já inicia em zero.
         // Restaurar apenas quando existe posição efetivamente salva.
-        if(saved!=null&&Math.abs(window.scrollY-saved)>1){
-          window.scrollTo({top:saved,behavior:'instant'});
+        const targetScroll=saved??0;
+        if(Math.abs(window.scrollY-targetScroll)>1){
+          window.scrollTo({top:targetScroll,behavior:'instant'});
         }
         if(shouldAnimate){
           requestAnimationFrame(()=>{
