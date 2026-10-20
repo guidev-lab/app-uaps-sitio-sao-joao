@@ -8199,7 +8199,24 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
       });
     }
 
+    // Uma única avaliação de convites por conta, mesmo se a inicialização disparar em paralelo.
+    const pendingInviteProcessingByUser=new Map();
     async function processPendingGuardianInvites(user){
+      const processingKey=String(user?.id||'');
+      if(processingKey&&pendingInviteProcessingByUser.has(processingKey)){
+        return pendingInviteProcessingByUser.get(processingKey);
+      }
+      const processing=(async()=>processPendingGuardianInvitesOnce(user))();
+      if(processingKey)pendingInviteProcessingByUser.set(processingKey,processing);
+      try{return await processing}
+      finally{
+        if(processingKey&&pendingInviteProcessingByUser.get(processingKey)===processing){
+          pendingInviteProcessingByUser.delete(processingKey);
+        }
+      }
+    }
+
+    async function processPendingGuardianInvitesOnce(user){
       const email=String(user?.email||'').trim().toLowerCase();
       if(!user?.id||!email)return {accepted:0,declined:0,failed:0,childIds:[]};
 
@@ -8697,7 +8714,7 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
           if(invitedFlow){
             const refreshedInvites=await getMatchingPendingInvites(session.user);
             if(refreshedInvites.length){
-              alert('Existe um convite pendente para esta conta. Aceite o convite para acessar a criança vinculada.');
+              // O modal já informa sobre o convite: não mostrar alerta nativo redundante.
               const inviteResult=await processPendingGuardianInvites(session.user);
               children=await loadChildrenFromSupabase();
               if(inviteResult.accepted>0&&children.length){
@@ -11234,6 +11251,8 @@ body #profilePhotoMenu .profile-photo-menu-action:focus-visible{outline:2px soli
     function showPwaToast(message,timeout=3200){
       const toast=document.getElementById('pwaToast');
       if(!toast)return;
+      // Não reiniciar o mesmo aviso enquanto já está visível.
+      if(!toast.classList.contains('hidden')&&toast.textContent===message)return;
       toast.textContent=message;
       toast.classList.remove('hidden');
       clearTimeout(window.__pwaToastTimer);
