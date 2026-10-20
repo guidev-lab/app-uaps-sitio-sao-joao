@@ -7814,7 +7814,11 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       requestAnimationFrame(()=>{
         // Uma navegação mais recente pode ter substituído esta tela.
         if(currentVisibleScreen!==screen)return;
-        window.scrollTo({top:saved??0,behavior:'instant'});
+        // Não forçar layout na primeira visita: a página já inicia em zero.
+        // Restaurar apenas quando existe posição efetivamente salva.
+        if(saved!=null&&Math.abs(window.scrollY-saved)>1){
+          window.scrollTo({top:saved,behavior:'instant'});
+        }
         if(shouldAnimate){
           requestAnimationFrame(()=>{
             if(currentVisibleScreen===screen)screen.classList.add('screen-entering');
@@ -8344,7 +8348,16 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
         return child;
       });
 
-      for(let i=0;i<merged.length;i++){try{merged[i]=await syncVaccinationHistory(merged[i])}catch(err){console.error('Falha ao sincronizar histórico vacinal:',err)}}
+      // Os históricos pertencem a crianças independentes: sincronizar em paralelo
+      // preserva a ordem da lista e mantém as políticas RLS em cada consulta.
+      const syncedChildren=await Promise.all(merged.map(async child=>{
+        try{return await syncVaccinationHistory(child)}
+        catch(err){
+          console.error('Falha ao sincronizar histórico vacinal:',err);
+          return child;
+        }
+      }));
+      merged.splice(0,merged.length,...syncedChildren);
       purgeRemovedChildrenLocalArtifacts(localChildren,merged);
       localStorage.setItem('criancas',JSON.stringify(merged));
       const previousCurrent=currentLocal&&merged.find(item=>localChildMatchesRow(currentLocal,{id:item.id,cpf:item.cpf,birth_date:item.dataNascimento}));
