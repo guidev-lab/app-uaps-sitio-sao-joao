@@ -8368,8 +8368,10 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       // preserva a ordem da lista e mantém as políticas RLS em cada consulta.
       const syncedChildren=await Promise.all(merged.map(async (child,index)=>{
         const embedded=rows[index];
-        if(Array.isArray(embedded?.vaccination_records)&&Array.isArray(embedded?.influenza_annual_records)&&Array.isArray(embedded?.child_covid_schedule)){
-          child.covidProduct=embedded.child_covid_schedule[0]?.product||null;
+        if(Array.isArray(embedded?.vaccination_records)&&Array.isArray(embedded?.influenza_annual_records)&&Object.prototype.hasOwnProperty.call(embedded,'child_covid_schedule')){
+          const covidRelation=embedded.child_covid_schedule;
+          const covidItem=Array.isArray(covidRelation)?covidRelation[0]:covidRelation;
+          child.covidProduct=covidItem?.product||null;
           child.historicoInicial=[
             ...embedded.vaccination_records.map(vaccinationDbToLocal),
             ...embedded.influenza_annual_records.map(influenzaAnnualDbToLocal)
