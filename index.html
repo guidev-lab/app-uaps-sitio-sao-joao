@@ -7784,12 +7784,18 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
         else button.removeAttribute('aria-current');
       }));
       const saved=screenScrollPositions.get(screen.id);
+      const shouldAnimate=screen!==splashScreen&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Remover a classe antes do próximo quadro dispensa a leitura síncrona
+      // de offsetWidth (que forçava o recálculo de layout na navegação).
+      if(shouldAnimate)screen.classList.remove('screen-entering');
       requestAnimationFrame(()=>{
+        // Uma navegação mais recente pode ter substituído esta tela.
+        if(currentVisibleScreen!==screen)return;
         window.scrollTo({top:saved??0,behavior:'instant'});
-        if(screen!==splashScreen&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-          screen.classList.remove('screen-entering');
-          void screen.offsetWidth;
-          screen.classList.add('screen-entering');
+        if(shouldAnimate){
+          requestAnimationFrame(()=>{
+            if(currentVisibleScreen===screen)screen.classList.add('screen-entering');
+          });
         }
       });
     }
