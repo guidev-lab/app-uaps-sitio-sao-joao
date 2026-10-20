@@ -8330,11 +8330,24 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       if(childIds.length){
         const {data,error}=await supabaseClient
           .from('children')
-          .select('id,full_name,cpf,birth_date,address,cns,sex,unit_name,created_by,created_at,updated_at')
+          .select('id,full_name,cpf,birth_date,address,cns,sex,unit_name,created_by,created_at,updated_at,vaccination_records(*),influenza_annual_records(*),child_covid_schedule(child_id,product)')
           .in('id',childIds)
           .order('created_at',{ascending:true});
-        if(error)throw error;
-        rows=data||[];
+        if(error){
+          // Fallback compatível para projetos com relacionamento PostgREST
+          // ainda não exposto no schema cache. Preserva RLS e o fluxo anterior.
+          console.warn('Consulta agregada indisponível; usando histórico individual:',error);
+          const fallback=await supabaseClient.from('children')
+            .select('id,full_name,cpf,birth_date,address,cns,sex,unit_name,created_by,created_at,updated_at')
+            .in('id',childIds).order('created_at',{ascending:true});
+          if(fallback.error)throw fallback.error;
+          rows=fallback.data||[];
+        }else{
+          rows=(data||[]).map(row=>({...row,
+            vaccination_records:(row.vaccination_records||[]).slice().sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||''))),
+            influenza_annual_records:(row.influenza_annual_records||[]).slice().sort((a,b)=>Number(a.season_year)-Number(b.season_year))
+          }));
+        }
       }
 
       const localChildren=JSON.parse(localStorage.getItem('criancas')||'[]');
@@ -8353,7 +8366,16 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
 
       // Os históricos pertencem a crianças independentes: sincronizar em paralelo
       // preserva a ordem da lista e mantém as políticas RLS em cada consulta.
-      const syncedChildren=await Promise.all(merged.map(async child=>{
+      const syncedChildren=await Promise.all(merged.map(async (child,index)=>{
+        const embedded=rows[index];
+        if(Array.isArray(embedded?.vaccination_records)&&Array.isArray(embedded?.influenza_annual_records)&&Array.isArray(embedded?.child_covid_schedule)){
+          child.covidProduct=embedded.child_covid_schedule[0]?.product||null;
+          child.historicoInicial=[
+            ...embedded.vaccination_records.map(vaccinationDbToLocal),
+            ...embedded.influenza_annual_records.map(influenzaAnnualDbToLocal)
+          ];
+          return child;
+        }
         try{return await syncVaccinationHistory(child)}
         catch(err){
           console.error('Falha ao sincronizar histórico vacinal:',err);
