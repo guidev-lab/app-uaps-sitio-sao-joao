@@ -6874,6 +6874,26 @@ button:active,[role="button"]:active,summary:active{filter:brightness(.97)}
   }
 }
 </style>
+<style id="uaps-bottom-nav-flow-restore">
+/* Solicitação do usuário: barra de abas volta a acompanhar o fluxo da página,
+   em vez de permanecer fixa sobre o conteúdo na borda inferior da tela. */
+#homeScreen .bottom-nav,
+#calendarScreen .bottom-nav,
+#recordsHistoryScreen .bottom-nav,
+#profileScreen .bottom-nav{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  top:auto!important;
+  transform:none!important;
+  margin:var(--ds-space-4,16px) auto calc(16px + env(safe-area-inset-bottom))!important;
+  z-index:1!important;
+}
+:is(#homeScreen,#calendarScreen,#recordsHistoryScreen,#profileScreen) > main{
+  padding-bottom:var(--ds-space-4,16px)!important;
+}
+</style>
 </head>
 <body>
 <section class="screen splash-screen" id="splashScreen" aria-label="Tela de abertura do aplicativo">
