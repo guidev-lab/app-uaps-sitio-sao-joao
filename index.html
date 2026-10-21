@@ -12010,16 +12010,26 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
     });
 
     window.addEventListener('DOMContentLoaded',()=>{
-      // Não bloquear o primeiro quadro visível por uma consulta de configuração.
-      // A identidade inicial já tem valores locais; a busca ajusta os rótulos depois.
-      loadAppConfig().catch(error=>console.warn('Configuração não disponível:',error));
+      // Trabalho secundário só após o primeiro quadro e quando a thread estiver livre.
+      // Um limite garante que configurações e preferências não fiquem indefinidamente pendentes.
+      // Login/OAuth, restauração de sessão e a primeira tela não dependem desse agendamento.
       updateInstallPwaButton();
       const afterFirstPaint=callback=>{
         requestAnimationFrame(()=>setTimeout(callback,0));
       };
-      afterFirstPaint(()=>{
+      const afterStartupIdle=(callback,timeout=2500)=>{
+        afterFirstPaint(()=>{
+          if('requestIdleCallback' in window){
+            window.requestIdleCallback(callback,{timeout});
+          }else{
+            setTimeout(callback,Math.min(timeout,450));
+          }
+        });
+      };
+      afterStartupIdle(()=>{
+        loadAppConfig().catch(error=>console.warn('Configuração não disponível:',error));
         updatePushNotificationStatus().catch(()=>{});
-      });
+      },1500);
 
       if('serviceWorker' in navigator){
         const AUTO_UPDATE_INTERVAL_MS=5*60*1000;
@@ -12049,10 +12059,10 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
           },AUTO_UPDATE_INTERVAL_MS);
         };
 
-        navigator.serviceWorker.register('/sw.js',{
+        afterStartupIdle(()=>navigator.serviceWorker.register('/sw.js',{
           scope:'/',
           updateViaCache:'none'
-        })
+        }),2200)
           .then(registration=>{
             swRegistration=registration;
 
