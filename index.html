@@ -9344,7 +9344,8 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
         showScreen(loginScreen);
       }
     }
-    window.__uapsGoogleLoginReady=true;\n    async function loginSocial(provider){
+    window.__uapsGoogleLoginReady=true;
+    async function loginSocial(provider){
       if(provider!=='google')return;
       if(location.protocol==='file:'){alert('Para testar o login Google, abra o app por http://localhost ou por uma URL publicada, como a Vercel.');return}
 
