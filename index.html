@@ -8045,13 +8045,18 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
     // Navegação inferior fora das telas roláveis: position:fixed relativo à viewport.
     // Preservar os botões/handlers originais e manter um menu por tela.
     const viewportBottomNavs=new Map();
-    document.querySelectorAll('.screen > .bottom-nav').forEach(nav=>{
-      const owner=nav.closest('.screen');
-      if(!owner?.id)return;
-      viewportBottomNavs.set(owner.id,nav);
+    // Preparar somente a navegação da tela efetivamente visitada.
+    // Evita percorrer, modificar e reinserir barras das outras telas no boot.
+    function getScreenBottomNav(screen){
+      if(!screen?.id)return null;
+      if(viewportBottomNavs.has(screen.id))return viewportBottomNavs.get(screen.id);
+      const nav=screen.querySelector(':scope > .bottom-nav');
+      if(!nav)return null;
       nav.classList.remove('bottom-nav-visible');
       document.body.appendChild(nav);
-    });
+      viewportBottomNavs.set(screen.id,nav);
+      return nav;
+    }
     function applyScreen(screen){
       if(!screen)return;
       if(currentVisibleScreen===screen)return;
@@ -8079,7 +8084,7 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       currentVisibleScreen=screen;
       // As barras continuam diretamente no body, fora de contêineres roláveis.
       const previousNav=previous?viewportBottomNavs.get(previous.id):null;
-      const currentNav=viewportBottomNavs.get(screen.id);
+      const currentNav=getScreenBottomNav(screen);
       if(previousNav&&previousNav!==currentNav)previousNav.classList.remove('bottom-nav-visible');
       if(currentNav){
         currentNav.classList.add('bottom-nav-visible');
