@@ -7795,6 +7795,63 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
   },BOOT_TIMEOUT_MS);
 })();
 </script>
+<script>
+/* Login de recuperação desacoplado do bootstrap: um erro no script principal
+   não deixa o botão Google sem resposta. O fluxo normal continua prioritário. */
+(function(){
+  var loginBusy=false;
+  document.addEventListener('click',function(event){
+    var button=event.target.closest && event.target.closest('#loginScreen .vacinsus-google-btn');
+    if(!button || window.__uapsGoogleLoginReady)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(loginBusy)return;
+    loginBusy=true;
+    button.disabled=true;
+    var original=button.innerHTML;
+    button.setAttribute('aria-busy','true');
+    button.insertAdjacentText('beforeend',' · Abrindo Google…');
+    (async function(){
+      if(location.protocol==='file:')throw new Error('Abra o aplicativo pela URL publicada para usar o Google.');
+      if(!window.supabase || !window.supabase.createClient){
+        await new Promise(function(resolve,reject){
+          var script=document.createElement('script');
+          script.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';
+          script.onload=resolve;
+          script.onerror=function(){reject(new Error('Não foi possível carregar a conexão de autenticação. Verifique sua internet.'))};
+          document.head.appendChild(script);
+        });
+      }
+      if(!window.supabase || !window.supabase.createClient)throw new Error('Serviço de login indisponível.');
+      var redirect=new URL('https://app-uaps-sitio-sao-joao.vercel.app/');
+      var current=new URL(location.href);
+      ['invite','email','notification','open','child','vaccine'].forEach(function(key){
+        if(current.searchParams.has(key))redirect.searchParams.set(key,current.searchParams.get(key));
+      });
+      var queryParams={prompt:'select_account'};
+      if(current.searchParams.get('email'))queryParams.login_hint=current.searchParams.get('email');
+      var client=window.supabase.createClient(
+        'https://zlxrunrniwwsttixnqws.supabase.co',
+        'sb_publishable_s0o0mFOJpJEJ1xt5WbFOGA_mDiLvaEi',
+        {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
+      );
+      var result=await Promise.race([
+        client.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect.toString(),queryParams:queryParams}}),
+        new Promise(function(_,reject){setTimeout(function(){reject(new Error('A conexão com o Google demorou demais. Tente novamente.'))},12000)})
+      ]);
+      if(result.error)throw result.error;
+    })().catch(function(error){
+      console.error('[UAPS] Falha no login Google de recuperação:',error);
+      alert(error.message || 'Não foi possível abrir o Google. Tente novamente.');
+    }).finally(function(){
+      button.disabled=false;
+      button.removeAttribute('aria-busy');
+      button.innerHTML=original;
+      loginBusy=false;
+    });
+  },true);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
     let APP_NAME='Aplicativo';
@@ -9287,7 +9344,7 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
         showScreen(loginScreen);
       }
     }
-    async function loginSocial(provider){
+    window.__uapsGoogleLoginReady=true;\n    async function loginSocial(provider){
       if(provider!=='google')return;
       if(location.protocol==='file:'){alert('Para testar o login Google, abra o app por http://localhost ou por uma URL publicada, como a Vercel.');return}
 
