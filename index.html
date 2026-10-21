@@ -7770,6 +7770,23 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
     const SPLASH_EXIT_MS=140;
     let pendingSplashTarget=null;
     let pendingSplashTimer=null;
+    // O splash nunca pode bloquear indefinidamente o uso do aplicativo.
+    // Se a autenticação/rede ficar pendente, oferecer recuperação explícita
+    // sem presumir logout nem apagar dados autenticados locais.
+    const splashRecoveryTimer=setTimeout(()=>{
+      if(splashScreen.classList.contains('hidden'))return;
+      console.warn('Inicialização excedeu o limite de 8 segundos.');
+      let action=document.getElementById('splashRetryButton');
+      if(action)return;
+      const container=splashScreen.querySelector('.splash-mascot-wrap')||splashScreen;
+      action=document.createElement('button');
+      action.id='splashRetryButton';
+      action.type='button';
+      action.textContent='Não foi possível concluir a abertura. Tentar novamente';
+      action.style.cssText='position:relative;z-index:1000;display:block;max-width:310px;margin:18px auto;padding:12px 16px;border:0;border-radius:12px;background:#fff;color:#1d4ed8;font-weight:700;cursor:pointer';
+      action.addEventListener('click',()=>location.reload());
+      container.appendChild(action);
+    },8000);
 
     const screenScrollPositions=new Map();
     const navigationTrail=[];
@@ -7810,6 +7827,13 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       // Apenas a tela anterior e a nova tela mudam de visibilidade.
       // Evita reescrever classes em todas as 19 telas a cada navegação.
       if(previous&&previous!==screen)previous.classList.add('hidden');
+      // A primeira entrada pode ocorrer antes de currentVisibleScreen ser definido.
+      // Nesse caso, o splash ainda está visível no DOM e precisa ser ocultado.
+      if(screen!==splashScreen){
+        splashScreen.classList.add('hidden');
+        splashScreen.classList.remove('is-leaving');
+        clearTimeout(splashRecoveryTimer);
+      }
       screen.classList.remove('hidden');
       currentVisibleScreen=screen;
       // As barras continuam diretamente no body, fora de contêineres roláveis.
