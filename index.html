@@ -12017,15 +12017,16 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       const afterFirstPaint=callback=>{
         requestAnimationFrame(()=>setTimeout(callback,0));
       };
-      const afterStartupIdle=(callback,timeout=2500)=>{
+      const afterStartupIdle=(callback,timeout=2500)=>new Promise((resolve,reject)=>{
         afterFirstPaint(()=>{
+          const run=()=>Promise.resolve().then(callback).then(resolve,reject);
           if('requestIdleCallback' in window){
-            window.requestIdleCallback(callback,{timeout});
+            window.requestIdleCallback(run,{timeout});
           }else{
-            setTimeout(callback,Math.min(timeout,450));
+            setTimeout(run,Math.min(timeout,450));
           }
         });
-      };
+      });
       afterStartupIdle(()=>{
         loadAppConfig().catch(error=>console.warn('Configuração não disponível:',error));
         updatePushNotificationStatus().catch(()=>{});
