@@ -9354,7 +9354,7 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
     // Recuperação de boot: uma chamada de autenticação/rede pendente não pode
     // manter a apresentação inicial indefinidamente. Não apaga a sessão.
     const SPLASH_BOOT_TIMEOUT_MS=12000;
-    const splashRecoveryTimer=setTimeout(()=>{
+    const bootSessionRecoveryTimer=setTimeout(()=>{
       if(currentVisibleScreen||splashScreen.classList.contains('hidden'))return;
       console.warn('Inicialização excedeu o limite; exibindo acesso para nova tentativa.');
       pendingSplashTarget=null;
@@ -9371,7 +9371,7 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
         showScreen(loginScreen);
       }
     }).finally(()=>{
-      clearTimeout(splashRecoveryTimer);
+      clearTimeout(bootSessionRecoveryTimer);
     });
 
     function validateName(v){return /^[A-Za-zÀ-ÖØ-öø-ÿ'´`.-]+(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ'´`.-]+)+$/.test(v.trim())}
