@@ -8942,7 +8942,13 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
     async function routeInitialSession(){
       let session=null;
       try{
-        const {data:{session:storedSession},error}=await supabaseClient.auth.getSession();
+        // Não aguardar indefinidamente uma resposta do SDK de autenticação.
+        // O timeout não apaga tokens ou dados locais; o catch mostra o login.
+        const authResult=await Promise.race([
+          supabaseClient.auth.getSession(),
+          new Promise((_,reject)=>setTimeout(()=>reject(new Error('Tempo limite para restaurar sessão.')),6500))
+        ]);
+        const {data:{session:storedSession},error}=authResult;
         if(error)throw error;
         session=storedSession;
 
