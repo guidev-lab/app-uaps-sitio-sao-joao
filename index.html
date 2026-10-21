@@ -9137,7 +9137,28 @@ body > nav.bottom-nav.bottom-nav-visible { display:grid!important; }
       if(document.visibilityState==='visible'&&currentAuthUser)reconcileGuardianAccess({navigate:true});
     });
 
-    routeInitialSession();
+    // Recuperação de boot: uma chamada de autenticação/rede pendente não pode
+    // manter a apresentação inicial indefinidamente. Não apaga a sessão.
+    const SPLASH_BOOT_TIMEOUT_MS=12000;
+    const splashRecoveryTimer=setTimeout(()=>{
+      if(currentVisibleScreen||splashScreen.classList.contains('hidden'))return;
+      console.warn('Inicialização excedeu o limite; exibindo acesso para nova tentativa.');
+      pendingSplashTarget=null;
+      if(pendingSplashTimer){
+        clearTimeout(pendingSplashTimer);
+        pendingSplashTimer=null;
+      }
+      splashScreen.classList.remove('is-leaving');
+      applyScreen(loginScreen);
+    },SPLASH_BOOT_TIMEOUT_MS);
+    Promise.resolve().then(()=>routeInitialSession()).catch(error=>{
+      console.error('Erro inesperado ao iniciar sessão:',error);
+      if(!currentVisibleScreen&&splashScreen&&!splashScreen.classList.contains('hidden')){
+        showScreen(loginScreen);
+      }
+    }).finally(()=>{
+      clearTimeout(splashRecoveryTimer);
+    });
 
     function validateName(v){return /^[A-Za-zÀ-ÖØ-öø-ÿ'´`.-]+(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ'´`.-]+)+$/.test(v.trim())}
     function validateEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())}
