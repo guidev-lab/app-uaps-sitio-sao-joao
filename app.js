@@ -105,8 +105,13 @@
 
     function renderMascots(){
       document.querySelectorAll('[data-mascot-size]').forEach(node=>{
-        const size=Number(node.dataset.mascotSize||40);
-        node.innerHTML=Mascot(size);
+        // Os mascotes principais já possuem o SVG no HTML. Recriá-los
+        // durante o boot causa parsing, mutação de DOM e recálculo de estilo
+        // sem alterar o desenho apresentado.
+        if(!node.querySelector('svg')){
+          const size=Number(node.dataset.mascotSize||40);
+          node.innerHTML=Mascot(size);
+        }
         node.setAttribute('role','img');
         node.setAttribute('aria-label',`Mascote do ${APP_NAME}`);
       });
