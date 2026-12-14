@@ -36,7 +36,7 @@ ol{padding-left:20px}li{margin:9px 0}@media(max-width:720px){.cards{grid-templat
 <div class="cards"><div class="card"><strong id="usersCount">—</strong><span>Contas</span></div><div class="card"><strong id="profilesCount">—</strong><span>Perfis</span></div><div class="card"><strong id="childrenCount">—</strong><span>Crianças vinculadas</span></div><div class="card"><strong id="vaccinationsCount">—</strong><span>Registros de vacinação</span></div></div>
 <section class="panel"><div class="bar"><h2>Perfis cadastrados</h2><button class="secondary" id="refreshBtn">Atualizar</button></div><p class="muted">Dados mínimos para gestão de acesso. Não exibe CPF, endereço, CNS ou informações clínicas.</p>
 <div class="tablewrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Último login</th><th>Crianças</th><th>Operações registradas</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div></section>
-<section class="panel" id="activitiesArea" hidden><h2 id="activityTitle">Atividades</h2><p class="muted">Histórico de alterações registradas pelo sistema. Eventos associados aparecem agrupados quando identificáveis; não representa todos os acessos ou telas visitadas.</p><ol id="activityList"></ol></section>
+<section class="panel" id="activitiesArea" hidden><h2 id="activityTitle">Atividades</h2><p class="muted">Histórico de operações. Os nomes das vacinas aparecem quando registrados na auditoria; eventos associados podem ser agrupados. Não representa todos os acessos ou telas visitadas.</p><ol id="activityList"></ol></section>
 </div>
 </main>
 <script>
@@ -72,6 +72,24 @@ async function refresh(){
 
 function describeActivity(e){
  const a=String(e.action||'').toLowerCase(),t=String(e.entity_type||'').toLowerCase();
+ const vaccine=e.vaccine_name?String(e.vaccine_name).trim():'';
+ const dose=e.vaccine_dose?String(e.vaccine_dose).trim():'';
+ const label=vaccine?(vaccine+(dose?' — '+dose:'')):'vacina não identificada';
+ if(t==='vaccination_records'){
+  const previous=String(e.status_before||'').toLowerCase();
+  const current=String(e.status_after||'').toLowerCase();
+  if(a==='vaccination_record_created'||a==='insert'){
+   if(current==='realizada')return 'Vacinação registrada como realizada: '+label;
+   if(current==='pendente_revisao')return 'Vacinação registrada para revisão: '+label;
+   return 'Registro de vacinação criado: '+label;
+  }
+  if(a==='vaccination_record_deleted'||a==='delete')return 'Registro de vacinação removido: '+label;
+  if(a==='vaccination_record_updated'||a==='update'){
+   if(previous!=='realizada'&&current==='realizada')return 'Vacinação marcada como realizada: '+label;
+   return 'Registro de vacinação atualizado: '+label;
+  }
+  return 'Operação em registro de vacinação: '+label;
+ }
  const map={
   'invite_accepted:guardian_invites':'Convite aceito para acompanhar uma criança',
   'invite_rejected:guardian_invites':'Convite para acompanhar uma criança recusado',
@@ -82,15 +100,10 @@ function describeActivity(e){
   'update:children':'Cadastro de criança atualizado',
   'delete:children':'Cadastro de criança excluído',
   'update:profiles':'Informações ou preferências do perfil atualizadas',
-  'insert:profiles':'Perfil cadastrado',
-  'insert:vaccination_records':'Registro de vacinação adicionado',
-  'update:vaccination_records':'Registro de vacinação atualizado',
-  'delete:vaccination_records':'Registro de vacinação removido'
+  'insert:profiles':'Perfil cadastrado'
  };
  return map[a+':'+t]||'Operação registrada no sistema';
 }
-// Apenas combina um convite aceito com o vínculo gerado no mesmo instante.
-// A consulta de atividades já filtra o usuário selecionado.
 function friendlyActivities(events){
  const used=new Set(),result=[];
  for(let i=0;i<events.length;i++){
