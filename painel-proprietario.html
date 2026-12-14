@@ -35,7 +35,7 @@ ol{padding-left:20px}li{margin:9px 0}@media(max-width:720px){.cards{grid-templat
 <div id="appArea" hidden>
 <div class="cards"><div class="card"><strong id="usersCount">—</strong><span>Contas</span></div><div class="card"><strong id="profilesCount">—</strong><span>Perfis</span></div><div class="card"><strong id="childrenCount">—</strong><span>Crianças vinculadas</span></div><div class="card"><strong id="vaccinationsCount">—</strong><span>Registros de vacinação</span></div></div>
 <section class="panel"><div class="bar"><h2>Perfis cadastrados</h2><button class="secondary" id="refreshBtn">Atualizar</button></div><p class="muted">Dados mínimos para gestão de acesso. Não exibe CPF, endereço, CNS ou informações clínicas.</p>
-<div class="tablewrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Crianças</th><th>Operações registradas</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+<div class="tablewrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Último login</th><th>Crianças</th><th>Operações registradas</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div></section>
 <section class="panel" id="activitiesArea" hidden><h2 id="activityTitle">Atividades</h2><p class="muted">Somente operações já registradas em auditoria; navegação por tela não é monitorada nesta versão.</p><ol id="activityList"></ol></section>
 </div>
 </main>
@@ -61,7 +61,7 @@ async function refresh(){
   const body=$('userRows');body.replaceChildren();
   for(const user of (data?.users||[])){
     const row=document.createElement('tr');
-    cell(row,user.name);cell(row,user.email);cell(row,date(user.created_at));
+    cell(row,user.name);cell(row,user.email);cell(row,date(user.created_at));cell(row,date(user.last_login));
     cell(row,user.children_count);cell(row,user.activity_count);
     const td=document.createElement('td'),btn=document.createElement('button');
     btn.textContent='Ver atividades';btn.addEventListener('click',()=>openActivity(user.id,user.name));
