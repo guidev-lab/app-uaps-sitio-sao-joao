@@ -70,3 +70,13 @@ revoke all on function public.owner_dashboard_user_activity(uuid) from public, a
 grant execute on function public.owner_dashboard_user_activity(uuid) to authenticated;
 -- Segurança: NÃO inserir usuário em owner_dashboard_access até confirmar a identidade.
 commit;
+
+-- CONTA EXCLUSIVA CONFIRMADA PELO PROPRIETÁRIO EM 14/12/2026:
+-- guilhermeserpa1010@gmail.com
+-- Após homologar a RPC e confirmar a identidade no Google OAuth, executar
+-- separadamente a ativação abaixo com acesso administrativo:
+-- insert into private.owner_dashboard_access(user_id,enabled)
+-- select id,true from auth.users
+-- where lower(email)='guilhermeserpa1010@gmail.com'
+-- on conflict(user_id) do update set enabled=excluded.enabled;
+-- Não conceder acesso a guilhermeserpa2607@gmail.com só por ser dono da organização.
