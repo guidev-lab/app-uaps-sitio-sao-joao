@@ -33,7 +33,7 @@ begin
         select p.created_at, jsonb_build_object(
           'id',p.user_id,'name',p.full_name,'email',p.email,
           'created_at',p.created_at,
-          'children_count',(select count(*) from public.child_guardians g where g.guardian_user_id=p.user_id),
+          'children_count',(select count(*) from public.child_guardians g where g.user_id=p.user_id),
           'activity_count',(select count(*) from public.audit_log a where coalesce(a.user_id,a.actor_id_snapshot)=p.user_id)
         ) as row_data
         from public.profiles p
