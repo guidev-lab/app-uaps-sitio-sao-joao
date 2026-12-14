@@ -36,7 +36,7 @@ ol{padding-left:20px}li{margin:9px 0}@media(max-width:720px){.cards{grid-templat
 <div class="cards"><div class="card"><strong id="usersCount">—</strong><span>Contas</span></div><div class="card"><strong id="profilesCount">—</strong><span>Perfis</span></div><div class="card"><strong id="childrenCount">—</strong><span>Crianças vinculadas</span></div><div class="card"><strong id="vaccinationsCount">—</strong><span>Registros de vacinação</span></div></div>
 <section class="panel"><div class="bar"><h2>Perfis cadastrados</h2><button class="secondary" id="refreshBtn">Atualizar</button></div><p class="muted">Dados mínimos para gestão de acesso. Não exibe CPF, endereço, CNS ou informações clínicas.</p>
 <div class="tablewrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Último login</th><th>Crianças</th><th>Operações registradas</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div></section>
-<section class="panel" id="activitiesArea" hidden><h2 id="activityTitle">Atividades</h2><p class="muted">Somente operações já registradas em auditoria; navegação por tela não é monitorada nesta versão.</p><ol id="activityList"></ol></section>
+<section class="panel" id="activitiesArea" hidden><h2 id="activityTitle">Atividades</h2><p class="muted">Histórico de alterações registradas pelo sistema. Eventos associados aparecem agrupados quando identificáveis; não representa todos os acessos ou telas visitadas.</p><ol id="activityList"></ol></section>
 </div>
 </main>
 <script>
@@ -69,14 +69,59 @@ async function refresh(){
   }
   setStatus('Dados atualizados. Acesso somente leitura.');
 }
+
+function describeActivity(e){
+ const a=String(e.action||'').toLowerCase(),t=String(e.entity_type||'').toLowerCase();
+ const map={
+  'invite_accepted:guardian_invites':'Convite aceito para acompanhar uma criança',
+  'invite_rejected:guardian_invites':'Convite para acompanhar uma criança recusado',
+  'invite_cancelled:guardian_invites':'Convite cancelado',
+  'insert:child_guardians':'Responsável vinculado a uma criança',
+  'delete:child_guardians':'Vínculo de responsável removido',
+  'insert:children':'Criança cadastrada',
+  'update:children':'Cadastro de criança atualizado',
+  'delete:children':'Cadastro de criança excluído',
+  'update:profiles':'Informações ou preferências do perfil atualizadas',
+  'insert:profiles':'Perfil cadastrado',
+  'insert:vaccination_records':'Registro de vacinação adicionado',
+  'update:vaccination_records':'Registro de vacinação atualizado',
+  'delete:vaccination_records':'Registro de vacinação removido'
+ };
+ return map[a+':'+t]||'Operação registrada no sistema';
+}
+// Apenas combina um convite aceito com o vínculo gerado no mesmo instante.
+// A consulta de atividades já filtra o usuário selecionado.
+function friendlyActivities(events){
+ const used=new Set(),result=[];
+ for(let i=0;i<events.length;i++){
+  if(used.has(i))continue;
+  const e=events[i],a=e.action,t=e.entity_type;
+  const accept=a==='invite_accepted'&&t==='guardian_invites';
+  const link=a==='insert'&&t==='child_guardians';
+  let pair=-1;
+  if(accept||link){
+   const ts=Date.parse(e.date);
+   if(Number.isFinite(ts))for(let j=i+1;j<events.length;j++){
+    if(used.has(j))continue;
+    const x=events[j];
+    const match=accept?(x.action==='insert'&&x.entity_type==='child_guardians'):(x.action==='invite_accepted'&&x.entity_type==='guardian_invites');
+    const diff=Math.abs(ts-Date.parse(x.date));
+    if(match&&Number.isFinite(diff)&&diff<=2000){pair=j;break}
+   }
+  }
+  if(pair!==-1){used.add(pair);result.push({date:e.date,label:'Convite aceito e responsável vinculado à criança'})}
+  else result.push({date:e.date,label:describeActivity(e)});
+ }
+ return result;
+}
 async function openActivity(id,name){
   const {data,error}=await client.rpc('owner_dashboard_user_activity',{p_user_id:id});
   if(error){setStatus('Não foi possível consultar as atividades.');return}
   $('activityTitle').textContent='Últimas atividades — '+(name||'Perfil');
   const list=$('activityList');list.replaceChildren();
-  const items=data?.activities||[];
+  const items=friendlyActivities(data?.activities||[]);
   if(!items.length){const li=document.createElement('li');li.textContent='Nenhuma operação registrada.';list.appendChild(li)}
-  else for(const item of items){const li=document.createElement('li');li.textContent=date(item.date)+' — '+String(item.action||'Operação')+' ('+String(item.entity_type||'sistema')+')';list.appendChild(li)}
+  else for(const item of items){const li=document.createElement('li');li.textContent=date(item.date)+' — '+item.label;list.appendChild(li)}
   $('activitiesArea').hidden=false;
   $('activitiesArea').scrollIntoView({behavior:'smooth',block:'start'});
 }
